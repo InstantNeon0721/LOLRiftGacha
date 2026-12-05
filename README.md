@@ -14,11 +14,13 @@ RiftGacha 是一个**手机优先、纯前端、无后端、无账号、无内�
 ## 截图
 
 <p align="center">
-  <img src="docs/preview-home.png" width="280" alt="RiftGacha 首页：卡包与撕包入口">
+  <img src="docs/preview-home.png" width="240" alt="RiftGacha 首页：卡包与撕包入口">
   &nbsp;
-  <img src="docs/preview-dex.png" width="280" alt="RiftGacha 选手图鉴与重复卡合成工坊">
+  <img src="docs/preview-card.png" width="240" alt="RiftGacha 单张翻牌：卡面数据与六维雷达">
   &nbsp;
-  <img src="docs/preview-reveal.png" width="280" alt="RiftGacha 开包翻牌与结算">
+  <img src="docs/preview-levelup.png" width="240" alt="RiftGacha 升级弹层：等级与掉率变化">
+  &nbsp;
+  <img src="docs/preview-dex.png" width="240" alt="RiftGacha 选手图鉴与重复卡合成工坊">
 </p>
 
 ## 特性
@@ -26,7 +28,7 @@ RiftGacha 是一个**手机优先、纯前端、无后端、无账号、无内�
 - **单列手机界面**：480px 纸感方格画布、2px 描边、硬阴影；桌面端居中展示，移动端全宽适配。
 - **顶部状态栏**：邮件/更新日志（红点）、等级与 10 段经验、掉率详情、升级宝箱、金币/重复卡/收藏数、音效与设置。
 - **双层 Dock**：上层为仅首页显示的卡包库存条，下层为常驻的主页 / 图鉴 / 奖杯 / 市场导航。
-- **完整开包体验**：3D 卡包翻转看卡池掉率、按住右滑撕包（或直接撕开）、逐张翻牌、NEW 标记、稀有度音效、结算汇总与“再开一包”。
+- **完整开包体验**：3D 卡包翻转看卡池掉率、按住右滑撕包（或直接撕开）、单张大卡逐张翻开、“下一张 / 收下全部”流程、NEW 标记、稀有度音效与结算面板；升级时弹出 **LEVEL UP** 面板，对照升级前后的五档掉率。
 - **库存与十连**：卡包按库存管理，同种卡包 ≥10 时可十连开 ×10；库存耗尽时引导到市场补给。
 - **五档稀有度**：N / R / SR / SSR / UR，基础概率公开；等级每级提升高稀有度权重，跨卡包共享 R/SR/SSR/UR 保底。
 - **19 种卡包**：入门、稀有、等级限定、全球总决赛、五大赛区、五个位置、上古卷轴、全明星、神话召唤，以及工坊合成的精炼/紫晶/黄金包。
@@ -36,7 +38,7 @@ RiftGacha 是一个**手机优先、纯前端、无后端、无账号、无内�
 - **奖杯**：全部、快达成、收藏、阵容羁绊、选手全集、里程碑、欧非运气、彩蛋八类；成就与羁绊均奖励经验与金币。
 - **市场**：周期补给倒计时、每 6 小时免费基础包×5、Lv.10 等级限定包、15 种卡包直购。
 - **本地优先**：localStorage 自动存档、gzip + base64url 压缩分享码、JSON 导出/导入、一键清档；没有任何网络请求。
-- **零运行时依赖**：TypeScript + 原生 DOM + WebAudio，构建后 JS 约 127 KB（gzip 约 41 KB）。
+- **零运行时依赖**：TypeScript + 原生 DOM + WebAudio，构建后 JS 约 132 KB（gzip 约 42 KB），CSS 约 52 KB（gzip 约 11 KB）。
 
 ## 快速开始
 

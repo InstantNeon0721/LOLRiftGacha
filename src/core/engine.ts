@@ -32,6 +32,8 @@ export interface OpenOutcome {
   newAchievements: AchievementDef[];
   newLineups: LineupDef[];
   leveledTo: number | null;
+  /** 本次开包前的等级；未升级时为 null */
+  leveledFrom: number | null;
   xpGained: number;
   remaining: number;
   chests: number;
@@ -202,6 +204,7 @@ export function openPack(packId: PackId, count = 1): OpenResult {
     s.packs[packId] = (s.packs[packId] ?? 0) + packsToOpen;
 
     const cards: PullResult[] = [];
+    const levelBefore = s.level;
     const now = Date.now();
     let xpGain = 0;
     let index = 0;
@@ -245,6 +248,7 @@ export function openPack(packId: PackId, count = 1): OpenResult {
     const leveledTo = addXp(s, xpGain);
     const newLineups = grantLineups(s);
     const newAchievements = grantAchievements(s);
+    const levelAfter = s.level;
 
     result = {
       ok: true,
@@ -252,7 +256,8 @@ export function openPack(packId: PackId, count = 1): OpenResult {
         opening: { packId, cards, at: now },
         newAchievements,
         newLineups,
-        leveledTo,
+        leveledTo: levelAfter > levelBefore ? levelAfter : leveledTo,
+        leveledFrom: levelAfter > levelBefore ? levelBefore : null,
         xpGained: xpGain,
         remaining: left,
         chests: s.chests,
