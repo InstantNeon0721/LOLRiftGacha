@@ -2103,3 +2103,49 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 
 
 
+
+/* year version bits */
+.pc-year {
+  margin-left: 4px;
+  padding: 1px 4px;
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 3px;
+  font: 700 8px/1.2 var(--mono);
+  letter-spacing: .04em;
+  color: var(--muted);
+  vertical-align: 1px;
+}
+.showcase-versions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin: 0 auto 10px;
+  padding: 0 10px;
+}
+.sv-tab {
+  min-width: 42px;
+  padding: 6px 9px;
+  border: 1.5px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  background: transparent;
+  color: #cfc7b8;
+  font: 700 10px/1 var(--mono);
+  letter-spacing: .03em;
+  cursor: pointer;
+}
+.sv-tab.on {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+}
+.sv-tab:disabled {
+  opacity: .3;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.workshop-side { display: flex; align-items: center; gap: 10px; }
+.workshop-side .text-link { display: inline-flex; align-items: center; gap: 3px; font: 700 9px var(--mono); }
+.workshop:not(.open) { padding-bottom: 12px; }
+.workshop:not(.open) h2 { font-size: 26px; }

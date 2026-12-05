@@ -2,11 +2,10 @@ import { effectiveOdds, openPack, type OpenOutcome } from '../core/engine';
 import { getSave } from '../core/persistence';
 import { sfx } from '../core/sounds';
 import { PACK_BY_ID } from '../data/packs';
-import { ERA_META, RARITY_META, RARITY_ORDER, ROLE_META, flagEmoji } from '../data/meta';
-import { PLAYER_NUMBER, getStats } from '../data/players';
-import type { PackId, Player, PlayerStats, PullResult, Rarity } from '../data/types';
+import { RARITY_META, RARITY_ORDER } from '../data/meta';
+import type { PackId, PullResult, Rarity } from '../data/types';
 import { icon } from './icons';
-import { handleCardAction, radarHTML, rankText, teamMeta } from './card';
+import { handleCardAction, showcaseHTML } from './card';
 import { toast } from './shell';
 
 interface RevealOptions {
@@ -16,20 +15,6 @@ interface RevealOptions {
   /** 一次连开几包，1-10，默认 1 */
   count?: number;
 }
-
-interface StatLabel {
-  key: keyof PlayerStats;
-  label: string;
-}
-
-const STATS: StatLabel[] = [
-  { key: 'honor', label: '荣誉' },
-  { key: 'major', label: '大赛' },
-  { key: 'lane', label: '对线' },
-  { key: 'team', label: '团战' },
-  { key: 'intl', label: '国际' },
-  { key: 'exp', label: '资历' },
-];
 
 const RARITY_RANK: Record<Rarity, number> = { N: 0, R: 1, SR: 2, SSR: 3, UR: 4 };
 
@@ -330,78 +315,8 @@ function fmtPct(value: number): string {
   return `${(value * 100).toFixed(4)}%`;
 }
 
-function statRarity(value: number): Rarity {
-  if (value >= 90) return 'UR';
-  if (value >= 82) return 'SSR';
-  if (value >= 72) return 'SR';
-  if (value >= 62) return 'R';
-  return 'N';
-}
-
-function tagList(player: Player): string[] {
-  return [
-    `[${player.rarity}] ${ROLE_META[player.role].label}`,
-    `[${player.rarity}] ${player.region}`,
-    `[${player.rarity}] ${player.country}`,
-  ];
-}
-
 function oneCardHTML(card: PullResult): string {
-  const p = card.player;
-  const meta = RARITY_META[p.rarity];
-  const team = teamMeta(p.team);
-  const stats = getStats(p.id);
-  const num = String(PLAYER_NUMBER.get(p.id) ?? 0).padStart(3, '0');
-  const stars = `${'★'.repeat(meta.stars)}<i>${'★'.repeat(5 - meta.stars)}</i>`;
-  const orbit = STATS.map((s, i) => {
-    const value = stats[s.key];
-    const rar = statRarity(value);
-    return `<div class="orbit-item o${i}">
-      <span>${s.label}</span>
-      <b>${value}</b>
-      <em class="mini-rar r-${rar}">${rar}</em>
-    </div>`;
-  }).join('');
-
-  return `<article class="one-card-inner r-${p.rarity}" style="--accent:${meta.color};--soft:${meta.soft};--team:${team.color}">
-    <header class="one-top">
-      <div class="one-toprow">
-        <div class="one-topl"><span>NO.${num}</span>${card.isNew ? '<span class="one-new">NEW!</span>' : ''}</div>
-        <div class="one-tools">
-          <button class="one-tool" data-act="wiki" data-player="${p.id}" title="Leaguepedia 词条" aria-label="Leaguepedia 词条">${icon('book', 'w-3 h-3')}</button>
-          <button class="one-tool" data-act="share" data-player="${p.id}" title="分享这张卡" aria-label="分享这张卡">${icon('share', 'w-3 h-3')}</button>
-          <button class="one-tool" data-act="fav" data-player="${p.id}" title="收藏" aria-label="收藏">${icon('heart', 'w-3 h-3')}</button>
-        </div>
-      </div>
-      <div class="one-headline">
-        <span class="one-ovr">${p.ovr}<small>OVR</small></span>
-        <div class="one-name">
-          <strong>${p.name}</strong>
-          <span>${team.short} · ${p.country}</span>
-        </div>
-        <span class="one-flag">${flagEmoji(p.country)}</span>
-      </div>
-      <div class="one-subline">
-        <span class="one-rar">${p.rarity}</span>
-        <span class="one-stars">${stars}</span>
-        <span class="one-era">${ERA_META[p.era].label}</span>
-      </div>
-    </header>
-    <div class="one-body">
-      <div class="one-ident">${p.realName} · ${p.region} · ${ROLE_META[p.role].label}</div>
-      <div class="one-boxes">
-        <div><span>主要荣誉</span><b>${p.titles.length}</b></div>
-        <div><span>全池排名</span><b>${rankText(p.id)}</b></div>
-        <div><span>当前状态</span><b>${p.status === 'active' ? '现役' : '退役'}</b></div>
-      </div>
-      <div class="one-radar">
-        <div class="one-radar-svg">${radarHTML(stats)}</div>
-        ${orbit}
-      </div>
-      <div class="one-tags">${tagList(p).map((t) => `<span>${t}</span>`).join('')}</div>
-      <div class="one-champs">招牌 · ${p.champs.slice(0, 3).join(' / ')}</div>
-    </div>
-  </article>`;
+  return showcaseHTML(card.version, { isNew: card.isNew });
 }
 
 function bestOf(cards: PullResult[]): Rarity {

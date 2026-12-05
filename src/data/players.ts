@@ -2,7 +2,7 @@ import { computeStats } from './meta';
 import type { Player, PlayerStats } from './types';
 
 /**
- * 选手数据库（截至 2024 赛季）。
+ * 选手数据库（基础荣誉截至 2024 赛季；S16 2026 结果由 versions.ts 追加）。
  *
  * 贡献指南：
  * - id 一旦发布就不要修改，存档依赖它；
@@ -943,6 +943,14 @@ export const PLAYERS: Player[] = [
     titles: ['S3 世界八强', 'C9 辅助'],
     tags: ['C9', '数据分析先驱'],
     mods: { team: 87, exp: 86 },
+  },
+  {
+    id: 'xun', name: 'Xun', realName: '彭立勋', country: 'CN', region: 'LPL', role: 'JUG',
+    team: 'BLG', era: 'MODERN', rarity: 'SR', ovr: 89, status: 'active',
+    champs: ['千珏', '奈德丽', '孙悟空'],
+    titles: ['LPL ×2', 'MSI 2024 亚军'],
+    tags: ['野区节奏', 'BLG 冠军拼图', '进攻型打野'],
+    mods: { team: 90, lane: 88, major: 86 },
   },
 ];
 

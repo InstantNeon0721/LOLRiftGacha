@@ -1,5 +1,6 @@
 import type { Rarity } from './types';
 import type { SaveData } from '../core/persistence';
+import { ownsPlayer } from './versions';
 
 export interface AchievementCtx {
   save: SaveData;
@@ -72,19 +73,19 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     progress: (c) => ({ cur: Math.min(rarityCount(c.save, 'UR'), 2), total: 2 }),
   },
   {
-    id: 'collect-25', name: '图鉴入门', desc: '图鉴收集 25 位选手。', icon: 'album', tier: 'bronze',
+    id: 'collect-25', name: '图鉴入门', desc: '图鉴收集 25 张赛季卡。', icon: 'album', tier: 'bronze',
     gold: 300, essence: 40,
     check: (c) => c.dexCount >= 25,
     progress: (c) => ({ cur: Math.min(c.dexCount, 25), total: 25 }),
   },
   {
-    id: 'collect-50', name: '收藏家', desc: '图鉴收集 50 位选手。', icon: 'book', tier: 'silver',
+    id: 'collect-50', name: '收藏家', desc: '图鉴收集 50 张赛季卡。', icon: 'book', tier: 'silver',
     gold: 800, essence: 120,
     check: (c) => c.dexCount >= 50,
     progress: (c) => ({ cur: Math.min(c.dexCount, 50), total: 50 }),
   },
   {
-    id: 'collect-100', name: '图鉴大师', desc: '图鉴收集 100 位选手。', icon: 'layers', tier: 'gold',
+    id: 'collect-100', name: '图鉴大师', desc: '图鉴收集 100 张赛季卡。', icon: 'layers', tier: 'gold',
     gold: 2500, essence: 400,
     check: (c) => c.dexCount >= 100,
     progress: (c) => ({ cur: Math.min(c.dexCount, 100), total: 100 }),
@@ -92,14 +93,14 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'faker', name: '大魔王认证', desc: '获得 Faker。', icon: 'spark', tier: 'gold',
     gold: 1000, essence: 150,
-    check: (c) => !!c.save.dex.faker,
+    check: (c) => ownsPlayer(c.save.dex, 'faker'),
   },
   {
     id: 'zofgk', name: 'ZOFGK 合体', desc: '集齐 Zeus / Oner / Faker / Gumayusi / Keria。', icon: 'trophy', tier: 'gold',
     gold: 3000, essence: 500,
-    check: (c) => ['zeus', 'oner', 'faker', 'gumayusi', 'keria'].every((id) => !!c.save.dex[id]),
+    check: (c) => ['zeus', 'oner', 'faker', 'gumayusi', 'keria'].every((id) => ownsPlayer(c.save.dex, id)),
     progress: (c) => ({
-      cur: ['zeus', 'oner', 'faker', 'gumayusi', 'keria'].filter((id) => !!c.save.dex[id]).length,
+      cur: ['zeus', 'oner', 'faker', 'gumayusi', 'keria'].filter((id) => ownsPlayer(c.save.dex, id)).length,
       total: 5,
     }),
   },

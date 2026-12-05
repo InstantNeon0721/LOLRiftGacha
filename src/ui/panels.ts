@@ -11,6 +11,7 @@ import {
 } from '../core/persistence';
 import { collectionSummary, pityStatus } from '../core/engine';
 import { BASE_ODDS, PACKS } from '../data/packs';
+import { PLAYERS } from '../data/players';
 import { RARITY_META, RARITY_ORDER } from '../data/meta';
 import { icon } from './icons';
 import { closeOverlay, confirmDialog, openOverlay, toast } from './shell';
@@ -57,7 +58,7 @@ export function openSettings(): void {
 
     <div class="sheet-block">
       <h3>分享战绩</h3>
-      <div class="share-text" data-share-text>我在 RiftGacha 收集了 ${summary.owned}/114 位英雄联盟职业选手，最高稀有度 ${best}，已开 ${save.stats.packsOpened} 包。来撕一包？</div>
+      <div class="share-text" data-share-text>我在 RiftGacha 收集了 ${summary.owned}/${summary.total} 张英雄联盟赛季卡，最高稀有度 ${best}，已开 ${save.stats.packsOpened} 包。来撕一包？</div>
       <div class="row-actions">
         <button class="btn primary small" data-copy-share>${icon('copy', 'w-4 h-4')}复制战绩</button>
         <button class="btn ghost small" data-copy-code>${icon('gift', 'w-4 h-4')}生成存档码</button>
@@ -88,7 +89,7 @@ export function openSettings(): void {
     <div class="about-box">
       <b>关于 RiftGacha</b>
       <p>一个开源的英雄联盟职业选手抽卡收藏小游戏。TypeScript + Vite + 原生 DOM，无后端、无账号、无内购；卡面全部由代码生成。</p>
-      <p>数据截至 2024 赛季，评分与卡面数值是社区向的娱乐性设计，不代表官方立场。英雄联盟及相关名称、战队标识归 Riot Games 与各俱乐部所有；本项目为非商业粉丝作品。</p>
+      <p>数据截至 S16 总决赛（2026），评分与卡面数值是社区向的娱乐性设计，不代表官方立场。英雄联盟及相关名称、战队标识归 Riot Games 与各俱乐部所有；本项目为非商业粉丝作品。</p>
       <p class="hint">SAVE ${MAIL_ID} · 经验 ${save.xp}/${xpNeeded(save.level)} · MIT License</p>
     </div>
   </div>`, { onClose: () => undefined });
@@ -191,16 +192,16 @@ export function openMail(): void {
   openOverlay(`<div class="sheet mail-sheet">
     <div class="sheet-head"><span>INBOX / 公告</span><button class="icon-btn tiny" data-close>${icon('x', 'w-4 h-4')}</button></div>
     <h2>峡谷邮局</h2>
-    <p class="sheet-sub">版本 ${MAIL_ID} · 数据截至 2024 赛季</p>
+    <p class="sheet-sub">版本 ${MAIL_ID} · 数据截至 S16 总决赛</p>
     <div class="mail-item">
       <span class="mail-tag">更新</span>
-      <b>RiftGacha v2：手机端重置</b>
-      <p>布局改为居中竖屏，新增卡包库存、十连、3D 翻面、跨卡包共享保底、图鉴三视图、重复卡合成工坊、奖杯分类与市场货架。</p>
+      <b>RiftGacha v3：逐年赛季卡</b>
+      <p>每位选手按赛季拆成独立卡牌，稀有度由当年成就决定；新增赛季图鉴、年份筛选与详情年份切换。2026 年 BLG 夺冠、Knight 获 FMVP 已收录。</p>
     </div>
     <div class="mail-item">
       <span class="mail-tag">数据</span>
-      <b>114 位选手 · 19 种卡包</b>
-      <p>覆盖 LCK / LPL / LEC / LCS / PCS / VCS 六个赛区，13 个主题卡池 + 6 个通用卡池。所有卡面均由程序生成。</p>
+      <b>${PLAYERS.length} 位选手 · ${collectionSummary().total} 张赛季卡 · 19 种卡包</b>
+      <p>覆盖 2011–2026 赛季与 LCK / LPL / LEC / LCS / PCS / VCS 六个赛区；战队展示为生涯代表战队，卡面按年份区分。</p>
     </div>
     <div class="mail-item">
       <span class="mail-tag">提示</span>

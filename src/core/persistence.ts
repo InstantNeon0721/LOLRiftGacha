@@ -1,4 +1,5 @@
 import type { PackId, PullRecord, Rarity } from '../data/types';
+import { VERSION_BY_ID, latestVersion } from '../data/versions';
 
 /** 单张卡牌的收藏记录 */
 export interface DexEntry {
@@ -75,10 +76,10 @@ export interface SaveData {
   mailRead: string;
 }
 
-export const SAVE_KEY = 'riftgacha:save:v2';
-export const SAVE_VERSION = 2;
+export const SAVE_KEY = 'riftgacha:save:v3';
+export const SAVE_VERSION = 3;
 export const MAX_RECENT = 40;
-export const MAIL_ID = '2026-12-06-v2';
+export const MAIL_ID = '2026-12-06-v3';
 
 const emptyRarity = (): Record<Rarity, number> => ({ N: 0, R: 0, SR: 0, SSR: 0, UR: 0 });
 
@@ -156,6 +157,22 @@ function sanitize(raw: unknown): SaveData {
     pity: legacyPity ?? { ...base.pity, ...(typeof src.pity === 'object' && src.pity ? src.pity : {}) },
   };
   merged.version = SAVE_VERSION;
+  // v2 -> v3：把以 playerId 为键的旧收藏迁移到该选手最新赛季版本。
+  const migratedDex: Record<string, DexEntry> = {};
+  for (const [key, entry] of Object.entries(merged.dex)) {
+    if (VERSION_BY_ID.has(key)) {
+      migratedDex[key] = entry;
+    } else {
+      const version = latestVersion(key);
+      if (version) migratedDex[version.id] = { ...entry, rarity: version.rarity };
+    }
+  }
+  merged.dex = migratedDex;
+  merged.favorites = [...new Set(merged.favorites.map((id) => (VERSION_BY_ID.has(id) ? id : latestVersion(id)?.id)).filter((id): id is string => !!id))];
+  merged.recent = merged.recent.map((record) => ({
+    ...record,
+    versionId: record.versionId || latestVersion(record.playerId)?.id || record.playerId,
+  }));
   merged.chests = Math.max(0, Math.floor(merged.chests || 0));
   merged.freePackAt = Number(merged.freePackAt) || 0;
   merged.shelfAt = Number(merged.shelfAt) || Date.now();
@@ -173,8 +190,12 @@ export function loadSave(): SaveData {
   if (loaded) return current;
   loaded = true;
   try {
-    const raw = localStorage.getItem(SAVE_KEY) ?? localStorage.getItem('riftgacha:save:v1');
-    if (raw) current = sanitize(JSON.parse(raw));
+    const raw = localStorage.getItem(SAVE_KEY) ?? localStorage.getItem('riftgacha:save:v2') ?? localStorage.getItem('riftgacha:save:v1');
+    if (raw) {
+      current = sanitize(JSON.parse(raw));
+      // 旧版存档迁移后立即写入 v3，避免每次启动重复迁移。
+      if (!localStorage.getItem(SAVE_KEY)) persist();
+    }
   } catch (err) {
     console.warn('[riftgacha] 读档失败，使用新存档', err);
     current = createSave();

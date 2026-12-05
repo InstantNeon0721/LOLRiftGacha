@@ -50,6 +50,29 @@ export interface Player {
   mods?: Partial<PlayerStats>;
 }
 
+/** 同一选手的某个赛季版本，一张卡对应一个赛季 */
+export interface PlayerVersion {
+  /** 稳定 id：`${playerId}-${year}` */
+  id: string;
+  playerId: string;
+  year: number;
+  /** 该赛季代表战队（TEAMS 的 key） */
+  team: string;
+  region: Region;
+  role: Role;
+  rarity: Rarity;
+  ovr: number;
+  status: PlayerStatus;
+  era: Era;
+  /** 该赛季取得的荣誉 */
+  titles: string[];
+  champs: string[];
+  /** 该赛季六维 */
+  stats: PlayerStats;
+  /** 是否生涯巅峰赛季 */
+  isPeak: boolean;
+}
+
 export type PackId =
   | 'basic'
   | 'rare'
@@ -74,6 +97,7 @@ export type PackId =
 /** 卡包内一张卡的产出 */
 export interface PullResult {
   player: Player;
+  version: PlayerVersion;
   rarity: Rarity;
   isNew: boolean;
   /** 重复卡转化成的精粹 */
@@ -109,6 +133,7 @@ export interface Achievement {
 
 export interface PullRecord {
   playerId: string;
+  versionId: string;
   rarity: Rarity;
   isNew: boolean;
   at: number;

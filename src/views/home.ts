@@ -1,11 +1,11 @@
 import { PACKS, PACK_BY_ID, type PackDef } from '../data/packs';
-import { PLAYERS, getPlayer } from '../data/players';
+import { PLAYER_VERSION_COUNT, getVersion, latestVersion } from '../data/versions';
+import { getPlayer } from '../data/players';
 import { RARITY_META, RARITY_ORDER } from '../data/meta';
 import type { PackId } from '../data/types';
 import { buyPack, canClaimDaily, claimDaily, collectionSummary, effectiveOdds } from '../core/engine';
 import { getSave, xpNeeded } from '../core/persistence';
 import { startPackOpening } from '../ui/reveal';
-import { cardHTML } from '../ui/card';
 import { icon } from '../ui/icons';
 import { fmt, setPackDock, toast, updateShell } from '../ui/shell';
 
@@ -73,7 +73,7 @@ function stageHTML(): string {
       <div class="stage-meta">
         <span>${pack.cards} 张 / 包</span>
         <span>${pack.guarantee ? `保底 ${pack.guarantee}` : '共享保底'}</span>
-        <span>${PLAYERS.length} 人共享卡池</span>
+        <span>${PLAYER_VERSION_COUNT} 张赛季卡共享卡池</span>
       </div>
     </div>
   </div>`;
@@ -110,7 +110,7 @@ function collectionHTML(): string {
   const sum = collectionSummary();
   return `<div class="collection-card">
     <div class="daily-head"><span class="eyebrow">COLLECTION / 图鉴</span><span class="daily-status">${sum.pct}%</span></div>
-    <b>${sum.owned} / ${sum.total} 位选手</b>
+    <b>${sum.owned} / ${sum.total} 张赛季卡</b>
     <div class="progress"><i style="width:${sum.pct}%"></i></div>
     <div class="collection-mini">
       ${RARITY_ORDER.map((r) => `<span class="r-${r}"><i>${r}</i>${sum.byRarity[r].owned}/${sum.byRarity[r].total}</span>`).join('')}
@@ -126,13 +126,15 @@ function recentHTML(): string {
   }
   return `<div class="recent-strip">
     ${save.recent.slice(0, 10).map((r) => {
-      const p = getPlayer(r.playerId);
-      if (!p) return '';
-      return `<button class="recent-card r-${r.rarity}" data-player="${p.id}" style="--accent:${RARITY_META[r.rarity].color}">
+      const version = getVersion(r.versionId) ?? latestVersion(r.playerId);
+      if (!version) return '';
+      const player = getPlayer(version.playerId);
+      if (!player) return '';
+      return `<button class="recent-card r-${r.rarity}" data-version="${version.id}" style="--accent:${RARITY_META[r.rarity].color}">
         <span>${r.rarity}</span>
-        <div class="rc-mono">${p.name.slice(0, 2).toUpperCase()}</div>
-        <b>${p.name}</b>
-        <small>${p.team}</small>
+        <div class="rc-mono">${player.name.slice(0, 2).toUpperCase()}</div>
+        <b>${player.name}</b>
+        <small>${version.team} · ${version.year}</small>
         ${r.isNew ? '<i class="rc-new">NEW</i>' : ''}
       </button>`;
     }).join('')}
@@ -146,7 +148,7 @@ export const homeView = {
       <section class="home-cards">${dailyHTML()}${collectionHTML()}</section>
       <section class="section-head"><div><span class="eyebrow">RECENT / 最近抽到</span><h2>今日手气</h2></div><a href="#/dex" class="text-link">全部图鉴 ${icon('chevron-right', 'w-3.5 h-3.5')}</a></section>
       ${recentHTML()}
-      <p class="footnote">卡面与评分由程序生成 · 数据截至 2024 赛季 · 本作与 Riot Games 无隶属关系</p>
+      <p class="footnote">卡面与评分由程序生成 · 数据截至 S16 总决赛 · 本作与 Riot Games 无隶属关系</p>
     </div>`;
   },
 
@@ -243,11 +245,4 @@ function openPackFlow(packId: PackId, count: number, repaint: () => void): void 
 
 export function recentCount(): number {
   return getSave().recent.length;
-}
-
-/** 供其他视图复用的迷你卡 */
-export function miniCard(playerId: string): string {
-  const p = getPlayer(playerId);
-  if (!p) return '';
-  return cardHTML(p, { compact: true });
 }

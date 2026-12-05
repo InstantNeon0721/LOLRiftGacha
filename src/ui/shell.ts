@@ -1,6 +1,7 @@
 import { icon } from './icons';
 import { getSave, MAIL_ID, xpNeeded } from '../core/persistence';
 import { PLAYERS } from '../data/players';
+import { PLAYER_VERSION_COUNT } from '../data/versions';
 
 /** 底部 Dock：主页 / 图鉴 / 奖杯 / 市场 */
 export const NAV_ITEMS = [
@@ -44,7 +45,7 @@ export function renderShell(): void {
 
       <div class="page-heading">
         <h1>峡谷抽卡</h1>
-        <p data-shell="summary">114 位职业选手 · 114 张卡 · 已开 0 包</p>
+        <p data-shell="summary">${PLAYERS.length} 位职业选手 · ${PLAYER_VERSION_COUNT} 张赛季卡 · 已开 0 包</p>
       </div>
 
       <div class="level-row">
@@ -83,7 +84,7 @@ export function updateShell(): void {
     document.querySelectorAll<HTMLElement>(`[data-shell="${key}"]`).forEach((el) => { el.textContent = text; });
   };
   set('level', `Lv.${save.level}`);
-  set('summary', `${PLAYERS.length} 位职业选手 · ${PLAYERS.length} 张卡 · 已开 ${save.stats.packsOpened} 包`);
+  set('summary', `${PLAYERS.length} 位职业选手 · ${PLAYER_VERSION_COUNT} 张赛季卡 · 已开 ${save.stats.packsOpened} 包`);
   set('gold', fmt(save.gold));
   const dupes = Object.values(save.dex).reduce((sum, d) => sum + Math.max(0, d.count - 1), 0);
   set('dupes', String(dupes));

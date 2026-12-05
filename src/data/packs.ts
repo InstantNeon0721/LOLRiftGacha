@@ -1,5 +1,5 @@
-import type { PackId, Player, Rarity } from './types';
-import { PLAYERS } from './players';
+import type { PackId, PlayerVersion, Rarity } from './types';
+import { PLAYER_VERSIONS } from './versions';
 
 /** 参考站基础掉率（Lv.1，基础包） */
 export const BASE_ODDS: Record<Rarity, number> = {
@@ -25,8 +25,8 @@ export interface PackDef {
   cards: number;
   /** 基础概率（引擎会随等级做微调） */
   odds: Record<Rarity, number>;
-  /** 卡池筛选 */
-  filter?: (p: Player) => boolean;
+  /** 卡池筛选（按赛季版本） */
+  filter?: (v: PlayerVersion) => boolean;
   /** 角标文案 */
   tag?: string;
   /** 保底稀有度（这一包内至少一张） */
@@ -42,8 +42,8 @@ const roleOdds: Record<Rarity, number> = { N: 0.7, R: 0.24, SR: 0.05, SSR: 0.009
 const rareOdds: Record<Rarity, number> = { N: 0.6, R: 0.3, SR: 0.08, SSR: 0.018, UR: 0.002 };
 const allstarOdds: Record<Rarity, number> = { N: 0.4, R: 0.35, SR: 0.18, SSR: 0.06, UR: 0.01 };
 
-const byRole = (role: string) => (p: Player) => p.role === role;
-const byEra = (era: string) => (p: Player) => p.era === era;
+const byRole = (role: string) => (v: PlayerVersion) => v.role === role;
+const byEra = (era: string) => (v: PlayerVersion) => v.era === era;
 
 export const PACKS: PackDef[] = [
   {
@@ -317,8 +317,8 @@ export const PACKS: PackDef[] = [
 
 export const PACK_BY_ID: ReadonlyMap<string, PackDef> = new Map(PACKS.map((p) => [p.id, p]));
 
-export function poolOf(pack: PackDef): Player[] {
-  return pack.filter ? PLAYERS.filter(pack.filter) : PLAYERS.slice();
+export function poolOf(pack: PackDef): PlayerVersion[] {
+  return pack.filter ? PLAYER_VERSIONS.filter(pack.filter) : PLAYER_VERSIONS.slice();
 }
 
 export const PACK_POOL_SIZE: ReadonlyMap<string, number> = new Map(PACKS.map((p) => [p.id, poolOf(p).length]));

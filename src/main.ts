@@ -12,7 +12,7 @@ import { marketView } from './views/market';
 
 const ROUTES: Record<RouteName, { view: { render(): string; mount(root: HTMLElement): void }; title: string }> = {
   home: { view: homeView, title: '峡谷抽卡' },
-  dex: { view: dexView, title: '选手图鉴' },
+  dex: { view: dexView, title: '赛季图鉴' },
   trophies: { view: trophiesView, title: '成就与羁绊' },
   market: { view: marketView, title: '峡谷市场' },
 };
@@ -79,13 +79,18 @@ function onClick(e: MouseEvent): void {
     if (handleCardAction(target)) return;
   }
 
+  const version = target.closest<HTMLElement>('[data-version]');
+  if (version?.dataset.version) {
+    openPlayerDetail(version.dataset.version);
+    return;
+  }
   const card = target.closest<HTMLElement>('[data-player]');
   if (card?.dataset.player) {
     openPlayerDetail(card.dataset.player);
     return;
   }
 
-  const interactive = target.closest('.btn, .seg, .dock-item, .dock-pack, .market-pack, .pack-3d, .recent-card, .recipe, .ach-card, .lineup-card');
+  const interactive = target.closest('.btn, .seg, .dock-item, .dock-pack, .market-pack, .pack-3d, .recent-card, .recipe, .ach-card, .lineup-card, .dcard');
   if (interactive && !target.closest('[data-close]')) sfx.click();
 }
 

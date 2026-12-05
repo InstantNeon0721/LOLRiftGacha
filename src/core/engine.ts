@@ -7,8 +7,9 @@ import {
 import { LINEUPS, LINEUP_XP, type LineupDef } from '../data/lineups';
 import { RARITY_META, RARITY_ORDER } from '../data/meta';
 import { CRAFT_RECIPES, PACK_BY_ID, poolOf, type CraftRecipe } from '../data/packs';
-import { PLAYERS } from '../data/players';
-import type { PackId, PackOpening, Player, PullResult, Rarity } from '../data/types';
+import { getPlayer } from '../data/players';
+import type { PackId, PackOpening, PlayerVersion, PullResult, Rarity } from '../data/types';
+import { PLAYER_VERSIONS, VERSION_BY_ID, ownsPlayer } from '../data/versions';
 import { getSave, patchSave, todayKey, xpNeeded, type SaveData } from './persistence';
 
 /** 等级带来的高稀有度加成上限（每级 +2%，最高 +58%） */
@@ -80,7 +81,7 @@ function pityForced(pity: SaveData['pity']): Rarity | null {
 }
 
 /** 只在本池实际存在的稀有度上滚点，避免出现池子里没有的稀有度 */
-function rollRarity(packId: PackId, level: number, pity: SaveData['pity'], pool: Player[]): Rarity {
+function rollRarity(packId: PackId, level: number, pity: SaveData['pity'], pool: PlayerVersion[]): Rarity {
   const pack = PACK_BY_ID.get(packId);
   if (!pack) return 'N';
   const present = new Set(pool.map((p) => p.rarity));
@@ -99,11 +100,11 @@ function rollRarity(packId: PackId, level: number, pity: SaveData['pity'], pool:
   return pool[0]?.rarity ?? 'N';
 }
 
-/** 在卡池里找指定稀有度的选手；若该稀有度为空则向下兼容 */
-function pickPlayer(pool: Player[], rarity: Rarity): Player {
+/** 在卡池里找指定稀有度的赛季版本；若该稀有度为空则向下兼容 */
+function pickVersion(pool: PlayerVersion[], rarity: Rarity): PlayerVersion {
   let idx = rankOf(rarity);
   while (idx >= 0) {
-    const candidates = pool.filter((p) => p.rarity === RARITY_ORDER[idx]);
+    const candidates = pool.filter((v) => v.rarity === RARITY_ORDER[idx]);
     if (candidates.length > 0) {
       const picked = candidates[Math.floor(Math.random() * candidates.length)];
       if (picked) return picked;
@@ -112,9 +113,9 @@ function pickPlayer(pool: Player[], rarity: Rarity): Player {
   }
   const fallback = pool[Math.floor(Math.random() * pool.length)];
   if (fallback) return fallback;
-  const anyPlayer = PLAYERS[Math.floor(Math.random() * PLAYERS.length)];
-  if (!anyPlayer) throw new Error('选手数据库为空');
-  return anyPlayer;
+  const anyVersion = PLAYER_VERSIONS[0];
+  if (!anyVersion) throw new Error('选手版本数据库为空');
+  return anyVersion;
 }
 
 function pullXp(rarity: Rarity): number {
@@ -172,7 +173,7 @@ function grantLineups(save: SaveData): LineupDef[] {
   const unlocked: LineupDef[] = [];
   for (const lineup of LINEUPS) {
     if (save.lineups.includes(lineup.id)) continue;
-    if (!lineup.requires.every((id) => !!save.dex[id])) continue;
+    if (!lineup.requires.every((id) => ownsPlayer(save.dex, id))) continue;
     save.lineups.push(lineup.id);
     save.gold += lineup.gold;
     save.stats.goldEarned += lineup.gold;
@@ -225,22 +226,24 @@ export function openPack(packId: PackId, count = 1): OpenResult {
       }
 
       for (const rarity of rarities) {
-        const player = pickPlayer(pool, rarity);
-        const actual = player.rarity;
-        const entry = s.dex[player.id];
+        const version = pickVersion(pool, rarity);
+        const player = getPlayer(version.playerId);
+        if (!player) continue;
+        const actual = version.rarity;
+        const entry = s.dex[version.id];
         const isNew = !entry;
         if (entry) {
           entry.count += 1;
           entry.lastAt = now;
         } else {
-          s.dex[player.id] = { count: 1, firstAt: now, lastAt: now, rarity: actual };
+          s.dex[version.id] = { count: 1, firstAt: now, lastAt: now, rarity: actual };
         }
         bumpPity(s.pity, actual);
         s.stats.totalPulls += 1;
         s.stats.byRarity[actual] += 1;
         xpGain += pullXp(actual);
-        cards.push({ player, rarity: actual, isNew, essence: 0, packId, index: index++ });
-        s.recent.unshift({ playerId: player.id, rarity: actual, isNew, at: now, packId });
+        cards.push({ player, version, rarity: actual, isNew, essence: 0, packId, index: index++ });
+        s.recent.unshift({ playerId: player.id, versionId: version.id, rarity: actual, isNew, at: now, packId });
       }
     }
 
@@ -404,21 +407,21 @@ export function craftPack(recipeId: string): { ok: boolean; msg: string } {
   return { ok: true, msg: `${recipe.name} 已放入库存` };
 }
 
-export function toggleFavorite(playerId: string): boolean {
+export function toggleFavorite(versionId: string): boolean {
   let active = false;
   patchSave((s) => {
-    const idx = s.favorites.indexOf(playerId);
+    const idx = s.favorites.indexOf(versionId);
     if (idx >= 0) s.favorites.splice(idx, 1);
     else {
-      s.favorites.push(playerId);
+      s.favorites.push(versionId);
       active = true;
     }
   });
   return active;
 }
 
-export function isFavorite(playerId: string): boolean {
-  return getSave().favorites.includes(playerId);
+export function isFavorite(versionId: string): boolean {
+  return getSave().favorites.includes(versionId);
 }
 
 /** 图鉴概览 */
@@ -434,16 +437,17 @@ export function collectionSummary(): {
   const save = getSave();
   const byRarity = {} as Record<Rarity, { owned: number; total: number }>;
   RARITY_ORDER.forEach((r) => { byRarity[r] = { owned: 0, total: 0 }; });
-  for (const p of PLAYERS) byRarity[p.rarity].total += 1;
+  for (const v of PLAYER_VERSIONS) byRarity[v.rarity].total += 1;
   let duplicates = 0;
   for (const [id, entry] of Object.entries(save.dex)) {
-    const player = PLAYERS.find((p) => p.id === id);
-    if (!player) continue;
-    byRarity[player.rarity].owned += 1;
+    const version = VERSION_BY_ID.get(id);
+    const rarity = entry.rarity ?? version?.rarity;
+    if (!rarity) continue;
+    byRarity[rarity].owned += 1;
     if (entry.count > 1) duplicates += entry.count - 1;
   }
   const owned = Object.keys(save.dex).length;
-  const total = PLAYERS.length;
+  const total = PLAYER_VERSIONS.length;
   const best = RARITY_ORDER.filter((r) => byRarity[r].owned > 0).pop() ?? 'N';
   return {
     owned,

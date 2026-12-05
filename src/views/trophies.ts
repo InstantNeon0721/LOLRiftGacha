@@ -9,6 +9,7 @@ import {
 } from '../data/achievements';
 import { LINEUPS } from '../data/lineups';
 import { getPlayer } from '../data/players';
+import { ownsPlayer } from '../data/versions';
 import { getSave } from '../core/persistence';
 import { icon } from '../ui/icons';
 import { updateShell } from '../ui/shell';
@@ -67,12 +68,12 @@ function lineupHTML(): string {
   const save = getSave();
   const list = LINEUPS.filter((l) => {
     if (filter !== 'near') return true;
-    const owned = l.requires.filter((id) => save.dex[id]).length;
+    const owned = l.requires.filter((id) => ownsPlayer(save.dex, id)).length;
     return !save.lineups.includes(l.id) && owned >= 3;
   });
   if (!list.length) return `<div class="empty-state">${icon('trophy', 'w-6 h-6')}<b>暂无接近完成的阵容</b><span>先收集同一套阵容的 3 位以上选手。</span></div>`;
   return `<div class="lineup-list">${list.map((l) => {
-    const owned = l.requires.filter((id) => save.dex[id]).length;
+    const owned = l.requires.filter((id) => ownsPlayer(save.dex, id)).length;
     const done = save.lineups.includes(l.id);
     return `<article class="lineup-card ${done ? 'done' : ''}" style="--lineup:${l.color}">
       <div class="lineup-top"><span class="lineup-tag">${l.tag}</span><span class="lineup-state">${done ? '已激活' : `${owned}/${l.requires.length}`}</span></div>
@@ -81,7 +82,7 @@ function lineupHTML(): string {
       <div class="lineup-members">
         ${l.requires.map((id) => {
           const p = getPlayer(id);
-          const has = !!save.dex[id];
+          const has = ownsPlayer(save.dex, id);
           return `<button class="lu-member ${has ? 'owned' : ''}" ${has ? `data-player="${id}"` : 'disabled'} title="${p?.name ?? id}">
             <span>${has ? (p?.name.slice(0, 2).toUpperCase() ?? '??') : '?'}</span>
             <i>${p?.role ?? ''}</i>
