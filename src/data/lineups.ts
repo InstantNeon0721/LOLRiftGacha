@@ -126,3 +126,6 @@ export function lineupPlayerNames(ids: string[]): string[] {
   const map = new Map(PLAYERS.map((p) => [p.id, p.name]));
   return ids.map((id) => map.get(id) ?? id);
 }
+
+/** 激活一套阵容羁绊获得的经验值 */
+export const LINEUP_XP = 200;

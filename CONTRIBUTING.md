@@ -60,15 +60,16 @@ pnpm build
 
 ## 卡包 / 阵容 / 成就
 
-- 卡包：`src/data/packs.ts`，`odds` 的键必须覆盖五种稀有度，`cards` 为张数。
-- 阵容：`src/data/lineups.ts`，`requires` 使用选手 `id`，成员按 `ROLE_ORDER` 展示。
-- 成就：`src/data/achievements.ts`，实现 `check(ctx)` 与可选的 `progress(ctx)`，并给出金币/精粹奖励。
+- 卡包：`src/data/packs.ts`，`odds` 的键必须覆盖五种稀有度，`cards` 为单包张数；`guarantee` 为包内保底，`level` 为解锁等级，`source` 区分市场 / 工坊 / 等级 / 奖励。
+- 阵容：`src/data/lineups.ts`，`requires` 使用选手 `id`，成员按 `ROLE_ORDER` 展示；激活奖励金币 + 200 经验。
+- 成就：`src/data/achievements.ts`，实现 `check(ctx)` 与可选的 `progress(ctx)`，奖励为金币 + 经验（铜 40 / 银 80 / 金 150），并补充 `AchievementCategory` 分类。
 
 ## 代码约定
 
 - TypeScript 严格模式；不要引入 `any`，公共函数写清返回类型。
-- 不新增运行时依赖；UI 使用原生 DOM、CSS 变量与现有 `.btn/.panel/.tag` 等类。
-- 新增样式优先放进 `src/styles.css` 对应区块，颜色使用 `--ink/--gold/--red/--card-accent` 等变量。
+- 不新增运行时依赖；UI 使用原生 DOM、CSS 变量与现有 `.btn/.sheet/.pcard/.tag` 等类。
+- 新增样式优先放进 `src/styles.css` 对应区块，颜色使用 `--ink/--gold/--red/--accent` 等变量。
+- 界面以 480px 单列手机画布为基准，改动后请在 390px 与 480px 宽度下检查溢出与 Dock 遮挡。
 - 交互要同时考虑键盘与触屏；动画需兼容 `reduce-motion`。
 - 不要提交 `node_modules/`、`dist/`、`.shots/`、浏览器用户数据或本地存档。
 

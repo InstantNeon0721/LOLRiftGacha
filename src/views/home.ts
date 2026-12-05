@@ -1,226 +1,253 @@
-import { RARITY_META, RARITY_ORDER } from '../data/meta';
-import { PACKS } from '../data/packs';
+import { PACKS, PACK_BY_ID, type PackDef } from '../data/packs';
 import { PLAYERS, getPlayer } from '../data/players';
+import { RARITY_META, RARITY_ORDER } from '../data/meta';
+import type { PackId } from '../data/types';
+import { buyPack, canClaimDaily, claimDaily, collectionSummary, effectiveOdds } from '../core/engine';
 import { getSave, xpNeeded } from '../core/persistence';
-import { canClaimDaily, claimDaily, collectionSummary, effectiveOdds } from '../core/engine';
-import { sfx } from '../core/sounds';
 import { startPackOpening } from '../ui/reveal';
-import { fmt, toast } from '../ui/shell';
+import { cardHTML } from '../ui/card';
 import { icon } from '../ui/icons';
+import { fmt, setPackDock, toast, updateShell } from '../ui/shell';
 
-const PACK_GROUP_A = ['worlds', 'lpl', 'lck', 'lec', 'lcs', 'legends'];
-const PACK_GROUP_B = ['top', 'jug', 'mid', 'adc', 'sup'];
-const PACK_GROUP_C = ['allstar', 'mythic'];
+let selected: PackId | null = null;
 
-function packCardHTML(packId: string): string {
+function ownedPacks(): PackDef[] {
   const save = getSave();
-  const pack = PACKS.find((p) => p.id === packId);
-  if (!pack) return '';
-  const odds = effectiveOdds(pack.id, save.level);
-  const srPlus = (odds.SR + odds.SSR + odds.UR) * 100;
-  const ur = odds.UR * 100;
-  const affordable = save.gold >= pack.price;
-  const times = save.packs[pack.id] ?? 0;
-
-  return `
-  <article class="pack-card" style="--pack-color:${pack.color}">
-    <div class="pack-art" data-label="${pack.id.toUpperCase()}" style="--pack-color:${pack.color}">
-      <div class="pack-emblem">${icon(pack.cover, 'w-8 h-8')}</div>
-      <span class="pack-star">${pack.cards} 张</span>
-    </div>
-    <div class="pack-meta">
-      <div class="pack-name">${pack.name}<span class="badge r-${ur >= 100 ? 'UR' : 'SSR'}" style="border-color:${ur >= 100 ? '#d92d20' : '#d97706'};color:${ur >= 100 ? '#d92d20' : '#d97706'}">${ur >= 100 ? '必出UR' : `UR ${ur.toFixed(1)}%`}</span></div>
-      <div class="pack-sub">${pack.subtitle}</div>
-      <div class="pack-desc">${pack.desc}</div>
-      <div class="pack-odds">
-        <span>SR+ <b>${srPlus.toFixed(0)}%</b></span>
-        <span>·</span>
-        <span>${pack.filter ? '精选卡池' : '全卡池'}</span>
-        ${times > 0 ? `<span>· 已开 ${times} 次</span>` : ''}
-      </div>
-    </div>
-    <div class="pack-foot">
-      <span class="pack-price"><span class="coin"></span>${fmt(pack.price)}</span>
-      <button class="btn small ${affordable ? 'primary' : ''}" data-open-pack="${pack.id}" ${affordable ? '' : 'disabled'}>
-        ${affordable ? '开包' : '金币不足'}
-      </button>
-    </div>
-  </article>`;
+  return PACKS.filter((p) => (save.inventory[p.id] ?? 0) > 0);
 }
 
-function recentHTML(): string {
-  const save = getSave();
-  if (save.recent.length === 0) {
-    return `<div class="empty"><span>${icon('box', 'w-8 h-8')}</span><strong>还没有抽卡记录</strong><p>从下方选一个卡包，撕开你的第一包，开启峡谷收藏之旅。</p></div>`;
-  }
-  return `<div class="recent-strip">${save.recent
-    .slice(0, 10)
-    .map((rec) => {
-      const p = getPlayer(rec.playerId);
-      if (!p) return '';
-      const meta = RARITY_META[rec.rarity];
-      return `<button class="recent-item" data-player="${p.id}" style="border-top:4px solid ${meta.color}">
-        <div class="rn"><span style="color:${meta.color}">${meta.en}</span><span>${new Date(rec.at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</span></div>
-        <div class="rname">${p.name}${rec.isNew ? '<span class="tl-new">NEW</span>' : ''}</div>
-        <div class="rteam">${p.role} · ${p.team}</div>
-      </button>`;
-    })
-    .join('')}</div>`;
+function currentPack(): PackDef {
+  const list = ownedPacks();
+  const found = list.find((p) => p.id === selected);
+  return found ?? list[0] ?? PACK_BY_ID.get('basic')!;
 }
 
-function render(): string {
+function oddsRows(pack: PackDef): string {
+  const odds = effectiveOdds(pack.id);
+  const keys = RARITY_ORDER.filter((r) => (odds[r] ?? 0) > 0);
+  return keys
+    .map((r) => `<div class="pb-row r-${r}"><span>${r}</span><b>${(odds[r] * 100).toFixed(r === 'UR' || r === 'SSR' ? 2 : 1)}%</b></div>`)
+    .join('');
+}
+
+function stageHTML(): string {
   const save = getSave();
-  const summary = collectionSummary();
-  const dailyReady = canClaimDaily();
-  const xpTarget = xpNeeded(save.level);
-  const xpPct = Math.min(100, Math.round((save.xp / xpTarget) * 100));
-  const urOwned = summary.byRarity.UR.owned;
-  const bestCalc = RARITY_ORDER.filter((r) => summary.byRarity[r].owned > 0).pop() ?? 'N';
-  const groups: [string, string, string[]][] = [
-    ['赛季卡包', '跟着版本走，抽历史最强的那一面', PACK_GROUP_A],
-    ['位置卡包', '只想要一个位置？按角色定向开包', PACK_GROUP_B],
-    ['典藏卡包', '全明星与神话，为收藏家准备', PACK_GROUP_C],
-  ];
-
-  return `
-  <section class="hero">
-    <div class="hero-main">
-      <span class="hero-eyebrow">RIFTGACHA · OPEN SOURCE · 2024 DATA</span>
-      <h1 class="hero-title">撕开卡包，<br>收集<em>整个峡谷</em>。</h1>
-      <p class="hero-desc">114 位传奇选手、12 套历史阵容、22 项成就。每一次撕包，都是与一段电竞记忆的重新相遇。</p>
-      <div class="hero-actions">
-        <button class="btn primary" data-scroll-packs>${icon('box', 'w-4 h-4')} 开第一包</button>
-        <a class="btn ghost" href="#/dex">${icon('album', 'w-4 h-4')} 查看图鉴</a>
-      </div>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat highlight"><b>${summary.owned}<small style="font-size:13px">/114</small></b><span>已收集选手</span></div>
-      <div class="hero-stat"><b>${save.stats.packsOpened}</b><span>开包次数</span></div>
-      <div class="hero-stat"><b>${urOwned}</b><span>UR 收藏</span></div>
-      <div class="hero-stat"><b>${save.level}<small style="font-size:12px"> 级</small></b><span>收藏家等级</span></div>
-    </div>
-  </section>
-
-  <div class="section-head">
-    <h2>卡包商店</h2>
-    <span class="sub">共 ${PACKS.length} 种卡包 · 每级提升高稀有度概率</span>
-  </div>
-  ${groups
-    .map(
-      ([title, desc, ids]) => `
-    <div style="margin-bottom:22px">
-      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px">
-        <strong style="font-size:13px">${title}</strong>
-        <span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-faint)">${desc}</span>
-      </div>
-      <div class="pack-grid">${ids.map((id) => packCardHTML(id)).join('')}</div>
-    </div>`,
-    )
-    .join('')}
-
-  <div class="home-cols" style="margin-top:26px">
-    <div>
-      <div class="section-head" style="margin-top:0">
-        <h2>最近抽到</h2>
-        <span class="sub">RECENT PULLS</span>
-      </div>
-      ${recentHTML()}
-      <div class="panel" style="margin-top:18px">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-          <strong style="font-size:13px">收藏家等级</strong>
-          <span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-faint)">Lv.${save.level} · ${save.xp}/${xpTarget} XP</span>
+  const pack = currentPack();
+  const stock = save.inventory[pack.id] ?? 0;
+  const odds = effectiveOdds(pack.id);
+  const top = RARITY_ORDER.filter((r) => (odds[r] ?? 0) > 0).pop() ?? 'N';
+  return `<div class="stage-grid">
+    <div class="pack-3d" data-pack-card>
+      <div class="pack-3d-inner">
+        <div class="pack-face pack-front" style="--pack:${pack.color}">
+          <div class="pf-top"><span>${pack.tag ?? 'SUPPLY'} / ${String(pack.cards).padStart(2, '0')} CARDS</span><b>库存 ${stock}</b></div>
+          <div class="pf-emblem">${icon(pack.cover, 'w-12 h-12')}</div>
+          <div class="pf-title"><strong>${pack.name}</strong><small>${pack.subtitle}</small></div>
+          <div class="pf-foot"><span>${pack.cards} 张 · ${top} 最高</span><span>${fmt(pack.price)} 金</span></div>
+          <div class="pf-stripes"></div>
         </div>
-        <div class="meter gold"><i style="width:${xpPct}%"></i></div>
-        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:10.5px;color:var(--ink-soft)">
-          <span>每级提升 SR / SSR / UR 掉率，最高 +58%</span>
-          <span style="font-family:var(--font-mono)">${xpPct}%</span>
+        <div class="pack-face pack-back">
+          <div class="pb-head"><b>卡池掉率</b><small>Lv.${save.level} 加成</small></div>
+          <div class="pb-rows">${oddsRows(pack)}</div>
+          <div class="pb-note">
+            <span>${pack.guarantee ? `保底 ${RARITY_META[pack.guarantee].label}` : '无额外保底'}</span>
+            <span>跨包共享保底 ${save.pity.r}/10 · ${save.pity.sr}/30</span>
+          </div>
+          <small class="pb-tip">点击 ↻ 翻回正面</small>
         </div>
       </div>
+      <button class="flip-btn" data-flip aria-label="翻转卡包">${icon('rotate', 'w-4 h-4')}</button>
     </div>
 
-    <div style="display:flex;flex-direction:column;gap:18px">
-      <div class="daily-panel">
-        <h3>${icon('gift', 'w-5 h-5')} 每日峡谷补给</h3>
-        <p>每天登录可领取 300 金币 + 40 精粹，用于开包或定向合成心仪选手。</p>
-        <div class="daily-row">
-          <span class="daily-reward">${icon('coins', 'w-4 h-4')} 300 · ${icon('gem', 'w-4 h-4')} 40</span>
-          ${
-            dailyReady
-              ? `<button class="btn small gold" data-claim-daily>领取补给</button>`
-              : `<span class="badge" style="border-color:#8b8674;color:#8b8674">今日已领取</span>`
-          }
-        </div>
+    <div class="stage-info">
+      <span class="eyebrow">SELECTED / 卡包</span>
+      <h2>${pack.name}</h2>
+      <p class="stage-desc">${pack.desc}</p>
+      <div class="stage-actions">
+        ${stock > 0
+          ? `<button class="btn primary block" data-pull="${pack.id}">${icon('bolt', 'w-4 h-4')}撕开一包 · 库存 ${stock}</button>`
+          : `<a class="btn primary block" href="#/market">${icon('store', 'w-4 h-4')}去市场补充卡包</a>`}
+        ${stock >= 10 ? `<button class="btn ghost block" data-ten="${pack.id}">${icon('layers', 'w-4 h-4')}十连开 ×10 · 库存 ${stock}</button>` : ''}
+        ${pack.source === 'market' ? `<button class="btn ghost small block" data-buy="${pack.id}">购买一包 · ${fmt(pack.price)} 金币</button>` : ''}
       </div>
-
-      <div class="panel">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-          <strong style="font-size:13px">图鉴完成度</strong>
-          <span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-faint)">${summary.pct}%</span>
-        </div>
-        <div class="mini-dex">
-          ${RARITY_ORDER.map((r) => {
-            const item = summary.byRarity[r];
-            return `<div class="mini-dex-cell" style="border-color:${RARITY_META[r].color}40">
-              <b style="color:${RARITY_META[r].color}">${item.owned}</b>
-              <span>${r} / ${item.total}</span>
-            </div>`;
-          }).join('')}
-        </div>
-        <div style="margin-top:10px;font-size:11px;color:var(--ink-soft);line-height:1.6">
-          当前最高收藏稀有度：<b class="r-${bestCalc}">${RARITY_META[bestCalc].name}</b> · 距离全图鉴还差 <b>${summary.total - summary.owned}</b> 位
-        </div>
-      </div>
-
-      <div class="panel">
-        <strong style="font-size:13px;display:flex;align-items:center;gap:8px">${icon('info', 'w-4 h-4')} 怎么玩</strong>
-        <ul style="display:flex;flex-direction:column;gap:7px;margin-top:10px;font-size:11.5px;color:var(--ink-soft);line-height:1.5">
-          <li>· 撕开卡包获得选手，重复卡自动转化为精粹</li>
-          <li>· 凑齐指定选手即可激活历史阵容羁绊，领取奖励</li>
-          <li>· 在商店用精粹定向合成，或用金币兑换精粹</li>
-          <li>· 图鉴进度、成就与存档都保存在本地浏览器</li>
-        </ul>
+      <div class="stage-meta">
+        <span>${pack.cards} 张 / 包</span>
+        <span>${pack.guarantee ? `保底 ${pack.guarantee}` : '共享保底'}</span>
+        <span>${PLAYERS.length} 人共享卡池</span>
       </div>
     </div>
   </div>`;
 }
 
+function dockHTML(): string {
+  const save = getSave();
+  const list = ownedPacks();
+  if (!list.length) return '';
+  const active = currentPack();
+  return `<div class="pack-dock-inner">
+    ${list.map((p) => `<button class="dock-pack ${p.id === active.id ? 'active' : ''}" data-pack-select="${p.id}" style="--pack:${p.color}">
+      <i>${icon(p.cover, 'w-4 h-4')}</i>
+      <span>${p.name}</span>
+      <b>×${save.inventory[p.id] ?? 0}</b>
+    </button>`).join('')}
+    <a class="dock-pack market-link" href="#/market"><i>${icon('plus', 'w-4 h-4')}</i><span>补充</span></a>
+  </div>`;
+}
+
+function dailyHTML(): string {
+  const save = getSave();
+  const can = canClaimDaily();
+  return `<div class="daily-card">
+    <div class="daily-head"><span class="eyebrow">DAILY / 补给</span><span class="daily-status">${can ? '可领取' : '今日已领'}</span></div>
+    <b>峡谷每日补给</b>
+    <p>每天一次，300 金币。连签与任务不在本期范围。</p>
+    <button class="btn ${can ? 'primary' : 'ghost'} small block" data-claim-daily ${can ? '' : 'disabled'}>${icon('gift', 'w-4 h-4')}${can ? '领取 300 金币' : '明天再来'}</button>
+    <small class="hint">等级 ${save.level} · 经验 ${save.xp}/${xpNeeded(save.level)}</small>
+  </div>`;
+}
+
+function collectionHTML(): string {
+  const sum = collectionSummary();
+  return `<div class="collection-card">
+    <div class="daily-head"><span class="eyebrow">COLLECTION / 图鉴</span><span class="daily-status">${sum.pct}%</span></div>
+    <b>${sum.owned} / ${sum.total} 位选手</b>
+    <div class="progress"><i style="width:${sum.pct}%"></i></div>
+    <div class="collection-mini">
+      ${RARITY_ORDER.map((r) => `<span class="r-${r}"><i>${r}</i>${sum.byRarity[r].owned}/${sum.byRarity[r].total}</span>`).join('')}
+    </div>
+    <a class="btn ghost small block" href="#/dex">打开图鉴</a>
+  </div>`;
+}
+
+function recentHTML(): string {
+  const save = getSave();
+  if (!save.recent.length) {
+    return `<div class="recent-empty">${icon('box', 'w-6 h-6')}<b>还没有抽卡记录</b><span>从上面的卡包开始你的第一次撕包。</span></div>`;
+  }
+  return `<div class="recent-strip">
+    ${save.recent.slice(0, 10).map((r) => {
+      const p = getPlayer(r.playerId);
+      if (!p) return '';
+      return `<button class="recent-card r-${r.rarity}" data-player="${p.id}" style="--accent:${RARITY_META[r.rarity].color}">
+        <span>${r.rarity}</span>
+        <div class="rc-mono">${p.name.slice(0, 2).toUpperCase()}</div>
+        <b>${p.name}</b>
+        <small>${p.team}</small>
+        ${r.isNew ? '<i class="rc-new">NEW</i>' : ''}
+      </button>`;
+    }).join('')}
+  </div>`;
+}
+
 export const homeView = {
-  render,
+  render(): string {
+    return `<div class="home">
+      <section class="pack-stage" data-stage>${stageHTML()}</section>
+      <section class="home-cards">${dailyHTML()}${collectionHTML()}</section>
+      <section class="section-head"><div><span class="eyebrow">RECENT / 最近抽到</span><h2>今日手气</h2></div><a href="#/dex" class="text-link">全部图鉴 ${icon('chevron-right', 'w-3.5 h-3.5')}</a></section>
+      ${recentHTML()}
+      <p class="footnote">卡面与评分由程序生成 · 数据截至 2024 赛季 · 本作与 Riot Games 无隶属关系</p>
+    </div>`;
+  },
+
   mount(root: HTMLElement): void {
-    const paint = (): void => {
-      root.innerHTML = render();
-      homeView.mount(root);
+    const list = ownedPacks();
+    selected = list.find((p) => p.id === selected)?.id ?? list[0]?.id ?? 'basic';
+    setPackDock(dockHTML());
+
+    const dock = document.querySelector<HTMLElement>('#pack-dock');
+    if (dock) {
+      dock.onclick = (e) => {
+        const pick = (e.target as HTMLElement).closest<HTMLElement>('[data-pack-select]');
+        if (!pick?.dataset.packSelect) return;
+        selected = pick.dataset.packSelect as PackId;
+        const stage = root.querySelector<HTMLElement>('[data-stage]');
+        if (stage) stage.innerHTML = stageHTML();
+        setPackDock(dockHTML());
+      };
+    }
+
+    const repaint = (): void => {
+      const stage = root.querySelector<HTMLElement>('[data-stage]');
+      if (stage) stage.innerHTML = stageHTML();
+      setPackDock(dockHTML());
+      updateShell();
     };
 
-    root.querySelector('[data-scroll-packs]')?.addEventListener('click', () => {
-      sfx.click();
-      root.querySelector('.section-head')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    root.querySelectorAll<HTMLElement>('[data-open-pack]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const packId = btn.dataset.openPack;
-        if (!packId) return;
-        sfx.click();
-        startPackOpening(packId as never, { onFinish: paint });
-      });
-    });
-
-    root.querySelector('[data-claim-daily]')?.addEventListener('click', () => {
-      const result = claimDaily();
-      if (result.ok) {
-        sfx.coin();
-        toast(`补给到账：${result.gold} 金币 + ${result.essence} 精粹`, 'success');
-        paint();
-      } else {
-        toast(result.msg, 'error');
+    root.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const pick = t.closest<HTMLElement>('[data-pack-select]');
+      if (pick?.dataset.packSelect) {
+        selected = pick.dataset.packSelect as PackId;
+        repaint();
+        return;
+      }
+      if (t.closest('[data-flip]')) {
+        root.querySelector('[data-pack-card]')?.classList.toggle('flipped');
+        return;
+      }
+      const pull = t.closest<HTMLElement>('[data-pull]');
+      if (pull?.dataset.pull) {
+        openPackFlow(pull.dataset.pull as PackId, 1, repaint);
+        return;
+      }
+      const ten = t.closest<HTMLElement>('[data-ten]');
+      if (ten?.dataset.ten) {
+        openPackFlow(ten.dataset.ten as PackId, 10, repaint);
+        return;
+      }
+      const buy = t.closest<HTMLElement>('[data-buy]');
+      if (buy?.dataset.buy) {
+        const id = buy.dataset.buy as PackId;
+        const res = buyPack(id, 1);
+        toast(res.msg, res.ok ? 'success' : 'error');
+        repaint();
+        return;
+      }
+      if (t.closest('[data-claim-daily]')) {
+        const res = claimDaily();
+        toast(res.msg, res.ok ? 'gold' : 'info');
+        repaint();
       }
     });
   },
 };
 
-/** 首页提示用：最近抽到的选手数 */
+function openPackFlow(packId: PackId, count: number, repaint: () => void): void {
+  const save = getSave();
+  const stock = save.inventory[packId] ?? 0;
+  if (stock < count) {
+    toast(`库存不足（剩 ${stock} 包）`, 'error');
+    return;
+  }
+  const marketPack = PACK_BY_ID.get(packId)?.source === 'market';
+  const start = (n: number): void => {
+    startPackOpening(packId, {
+      count: n,
+      onFinish: repaint,
+      onAgain: marketPack ? () => {
+        const now = getSave();
+        if ((now.inventory[packId] ?? 0) < n) {
+          const res = buyPack(packId, n);
+          if (!res.ok) {
+            toast(res.msg, 'error');
+            return;
+          }
+        }
+        start(n);
+      } : undefined,
+    });
+  };
+  start(count);
+}
+
 export function recentCount(): number {
-  return Math.min(getSave().recent.length, PLAYERS.length);
+  return getSave().recent.length;
+}
+
+/** 供其他视图复用的迷你卡 */
+export function miniCard(playerId: string): string {
+  const p = getPlayer(playerId);
+  if (!p) return '';
+  return cardHTML(p, { compact: true });
 }

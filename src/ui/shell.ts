@@ -1,66 +1,71 @@
 import { icon } from './icons';
+import { getSave, MAIL_ID, xpNeeded } from '../core/persistence';
+import { PLAYERS } from '../data/players';
 
-/** 侧边导航条目 */
+/** 底部 Dock：主页 / 图鉴 / 奖杯 / 市场 */
 export const NAV_ITEMS = [
-  { route: 'home', label: '卡包', icon: 'box' },
+  { route: 'home', label: '主页', icon: 'home' },
   { route: 'dex', label: '图鉴', icon: 'album' },
-  { route: 'lineups', label: '阵容', icon: 'users' },
-  { route: 'market', label: '商店', icon: 'store' },
-  { route: 'stats', label: '战绩', icon: 'chart' },
-  { route: 'settings', label: '设置', icon: 'settings' },
+  { route: 'trophies', label: '奖杯', icon: 'trophy' },
+  { route: 'market', label: '市场', icon: 'store' },
 ] as const;
 
 export type RouteName = (typeof NAV_ITEMS)[number]['route'];
 
-/** 应用外框：侧栏 + 主舞台 + 浮层/提示根节点 */
+/** 应用外框：居中手机栏 + 顶栏 + 底部 Dock */
 export function renderShell(): void {
   const app = document.getElementById('app');
   if (!app) return;
 
-  const nav = NAV_ITEMS.map(
+  const dock = NAV_ITEMS.map(
     (item) =>
-      `<a class="nav-item" href="#/${item.route}" data-route="${item.route}">
+      `<a class="dock-item" href="#/${item.route}" data-route="${item.route}">
          ${icon(item.icon, 'w-5 h-5')}<span>${item.label}</span>
        </a>`,
   ).join('');
 
+  const xpSegments = Array.from({ length: 10 }, (_, i) => `<i data-xp-seg="${i}"></i>`).join('');
+
   app.innerHTML = `
-    <div class="app-shell">
-      <aside class="sidebar">
-        <a class="brand" href="#/home" aria-label="RiftGacha 首页">
-          <span class="brand-mark">${icon('logo', 'w-6 h-6')}</span>
-          <span class="brand-text"><strong>RiftGacha</strong><small>峡谷抽卡 · 选手图鉴</small></span>
-        </a>
-        <nav class="nav" aria-label="主导航">${nav}</nav>
-        <div class="sidebar-foot">
-          <div class="mini-meter" title="收集进度">
-            <span class="mini-meter-label">图鉴进度</span>
-            <div class="meter"><i data-shell="progress"></i></div>
-            <span class="mini-meter-value" data-shell="progress-text">0%</span>
-          </div>
-          <p class="sidebar-tip">开源项目 · 数据截至 2024 赛季</p>
+    <div class="app-frame">
+      <header class="topbar">
+        <button class="icon-btn mail-btn" data-mail aria-label="公告与更新日志">
+          ${icon('mail', 'w-5 h-5')}<i class="mail-dot" data-shell="mail-dot" hidden></i>
+        </button>
+        <div class="brand-block">
+          <div class="wordmark">RIFT<span>GACHA</span></div>
+          <small>选手卡收藏 · FAN PROJECT</small>
         </div>
-      </aside>
+        <div class="top-actions">
+          <button class="icon-btn" data-action="toggle-sound" aria-label="音效开关" title="音效开关">${icon('volume', 'w-5 h-5')}</button>
+          <button class="icon-btn" data-settings aria-label="设置与关于" title="设置与关于">${icon('settings', 'w-5 h-5')}</button>
+        </div>
+      </header>
 
-      <div class="stage">
-        <header class="topbar">
-          <div class="topbar-left">
-            <span class="topbar-chip" data-shell="level">Lv.1</span>
-            <span class="topbar-chip gold" data-shell="gold">0 金币</span>
-            <span class="topbar-chip violet" data-shell="essence">0 精粹</span>
-          </div>
-          <div class="topbar-right">
-            <button class="icon-btn" data-action="toggle-sound" title="音效开关" aria-label="音效开关">${icon('volume', 'w-5 h-5')}</button>
-            <a class="btn small" href="#/stats" aria-label="查看战绩">${icon('trophy', 'w-4 h-4')}<span>我的战绩</span></a>
-          </div>
-        </header>
-        <main class="view" id="view" tabindex="-1"></main>
+      <div class="page-heading">
+        <h1>峡谷抽卡</h1>
+        <p data-shell="summary">114 位职业选手 · 114 张卡 · 已开 0 包</p>
       </div>
+
+      <div class="level-row">
+        <span class="level-chip" data-shell="level">Lv.1</span>
+        <button class="icon-btn tiny odds-btn" data-odds aria-label="掉率与保底说明" title="掉率与保底说明">${icon('info', 'w-3.5 h-3.5')}</button>
+        <div class="xp-segs" data-shell="xp" aria-label="经验进度">${xpSegments}</div>
+        <button class="chest-btn" data-chest hidden>${icon('gift', 'w-3.5 h-3.5')}<span data-shell="chest-text">宝箱</span></button>
+      </div>
+
+      <div class="wallet-row">
+        <span class="wallet-chip gold">${icon('coins', 'w-3.5 h-3.5')}<b data-shell="gold">0</b><i>金币</i></span>
+        <span class="wallet-chip">${icon('cards', 'w-3.5 h-3.5')}<b data-shell="dupes">0</b><i>重复卡</i></span>
+        <span class="wallet-chip">${icon('heart', 'w-3.5 h-3.5')}<b data-shell="favs">0</b><i>收藏</i></span>
+      </div>
+
+      <main class="view" id="view" tabindex="-1"></main>
     </div>
 
-    <div class="mobile-nav" role="navigation" aria-label="底部导航">
-      ${NAV_ITEMS.map((i) => `<a class="mobile-nav-item" href="#/${i.route}" data-route="${i.route}">${icon(i.icon, 'w-5 h-5')}<span>${i.label}</span></a>`).join('')}
-    </div>
+    <div class="pack-dock" id="pack-dock" hidden></div>
+
+    <nav class="dock" aria-label="底部导航">${dock}</nav>
   `;
 }
 
@@ -71,19 +76,48 @@ export function setActiveRoute(route: RouteName): void {
   });
 }
 
-/** 顶栏与侧栏的实时数据 */
-export function updateShellStats(data: { level: number; gold: number; essence: number; collected: number; total: number }): void {
-  const set = (key: string, text: string) => {
-    const el = document.querySelector<HTMLElement>(`[data-shell="${key}"]`);
-    if (el) el.textContent = text;
+/** 刷新顶栏：等级、经验、宝箱、开包数、邮件红点 */
+export function updateShell(): void {
+  const save = getSave();
+  const set = (key: string, text: string): void => {
+    document.querySelectorAll<HTMLElement>(`[data-shell="${key}"]`).forEach((el) => { el.textContent = text; });
   };
-  set('level', `Lv.${data.level}`);
-  set('gold', `${fmt(data.gold)} 金币`);
-  set('essence', `${fmt(data.essence)} 精粹`);
-  const pct = data.total > 0 ? Math.round((data.collected / data.total) * 100) : 0;
-  set('progress-text', `${pct}%`);
-  const bar = document.querySelector<HTMLElement>('[data-shell="progress"]');
-  if (bar) bar.style.width = `${pct}%`;
+  set('level', `Lv.${save.level}`);
+  set('summary', `${PLAYERS.length} 位职业选手 · ${PLAYERS.length} 张卡 · 已开 ${save.stats.packsOpened} 包`);
+  set('gold', fmt(save.gold));
+  const dupes = Object.values(save.dex).reduce((sum, d) => sum + Math.max(0, d.count - 1), 0);
+  set('dupes', String(dupes));
+  set('favs', String(save.favorites.length));
+
+  const target = xpNeeded(save.level);
+  const ratio = Math.max(0, Math.min(1, save.xp / target));
+  const filled = Math.round(ratio * 10);
+  document.querySelectorAll<HTMLElement>('[data-xp-seg]').forEach((seg, i) => {
+    seg.classList.toggle('on', i < filled);
+  });
+
+  const chest = document.querySelector<HTMLElement>('[data-chest]');
+  if (chest) {
+    chest.hidden = save.chests < 1;
+    set('chest-text', `宝箱 ×${save.chests}`);
+  }
+
+  const dot = document.querySelector<HTMLElement>('[data-shell="mail-dot"]');
+  if (dot) dot.hidden = save.mailRead === MAIL_ID;
+
+  const soundBtn = document.querySelector<HTMLElement>('[data-action="toggle-sound"]');
+  if (soundBtn) soundBtn.innerHTML = icon(save.settings.sound ? 'volume' : 'volume-off', 'w-5 h-5');
+}
+
+/** 兼容旧调用名 */
+export const refreshShell = updateShell;
+
+/** 主页卡包 Dock 的内容（其他路由传 null 隐藏） */
+export function setPackDock(html: string | null): void {
+  const dock = document.getElementById('pack-dock');
+  if (!dock) return;
+  dock.innerHTML = html ?? '';
+  dock.hidden = !html;
 }
 
 export function fmt(n: number): string {
@@ -94,22 +128,24 @@ export function fmt(n: number): string {
 
 /* ───────────────────────────── 浮层 & Toast ───────────────────────────── */
 
-export function openOverlay(html: string, opts: { onClose?: () => void } = {}): void {
+export function openOverlay(html: string, opts: { onClose?: () => void; wide?: boolean } = {}): void {
   const root = document.getElementById('overlay-root');
   if (!root) return;
-  root.innerHTML = `<div class="overlay-backdrop" data-close="1"><div class="overlay-panel" role="dialog" aria-modal="true">${html}</div></div>`;
+  root.innerHTML = `<div class="overlay-backdrop" data-close="1"><div class="overlay-panel ${opts.wide ? 'wide' : ''}" role="dialog" aria-modal="true">${html}</div></div>`;
   root.style.pointerEvents = 'auto';
   root.classList.add('open');
   const backdrop = root.querySelector<HTMLElement>('.overlay-backdrop');
-  const close = () => {
+  const close = (): void => {
     root.classList.remove('open');
     root.style.pointerEvents = 'none';
     opts.onClose?.();
   };
   backdrop?.addEventListener('click', (e) => {
-    if (e.target === backdrop || (e.target as HTMLElement).closest('[data-close]') && !(e.target as HTMLElement).closest('.overlay-panel')) close();
+    if (e.target === backdrop) close();
   });
-  root.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', close));
+  root.querySelectorAll('[data-close]').forEach((b) => {
+    if (b !== backdrop) b.addEventListener('click', close);
+  });
 }
 
 export function closeOverlay(): void {
@@ -152,5 +188,5 @@ export function toast(message: string, kind: ToastKind = 'info'): void {
   setTimeout(() => {
     el.classList.remove('show');
     setTimeout(() => el.remove(), 260);
-  }, 2400);
+  }, 2600);
 }

@@ -1,294 +1,142 @@
-import { RARITY_META } from '../data/meta';
-import { PLAYERS, PLAYER_NUMBER, getPlayer } from '../data/players';
-import { PACKS } from '../data/packs';
-import type { Rarity } from '../data/types';
-import { getSave } from '../core/persistence';
+import { MARKET_PACKS, PACK_BY_ID, type PackDef } from '../data/packs';
 import {
-  CRAFT_COST,
-  EXCHANGE_ESSENCE,
-  EXCHANGE_GOLD,
-  canClaimDaily,
-  claimDaily,
-  collectionSummary,
-  craft,
-  dustDuplicates,
-  exchangeGoldToEssence,
+  buyLevelPack,
+  buyPack,
+  canClaimFreePack,
+  claimFreePacks,
+  freePackRemaining,
+  refreshShelf,
+  shelfRemaining,
 } from '../core/engine';
+import { getSave } from '../core/persistence';
 import { startPackOpening } from '../ui/reveal';
-import { cardHTML } from '../ui/card';
 import { icon } from '../ui/icons';
-import { fmt, toast } from '../ui/shell';
-import { sfx } from '../core/sounds';
+import { fmt, toast, updateShell } from '../ui/shell';
 
-type CraftRarity = Exclude<Rarity, 'N'>;
-let craftRarity: CraftRarity = 'SR';
-let craftId = '';
+let timer: number | null = null;
 
-const FEATURED: string[] = ['worlds', 'allstar', 'mythic'];
-
-function craftCandidates(rarity: CraftRarity): typeof PLAYERS {
-  return PLAYERS.filter((p) => p.rarity === rarity).sort((a, b) => (PLAYER_NUMBER.get(a.id) ?? 0) - (PLAYER_NUMBER.get(b.id) ?? 0));
+function remain(ms: number): string {
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-function ensureCraftSelection(): void {
-  const list = craftCandidates(craftRarity);
-  if (!list.some((p) => p.id === craftId)) craftId = list[0]?.id ?? '';
-}
-
-function craftPanelHTML(): string {
-  ensureCraftSelection();
+function packCard(pack: PackDef): string {
   const save = getSave();
-  const list = craftCandidates(craftRarity);
-  const cost = CRAFT_COST[craftRarity];
-  const selected = getPlayer(craftId);
-  const owned = selected ? save.dex[selected.id]?.count ?? 0 : 0;
-  const affordable = save.essence >= cost;
-
-  return `
-  <div class="market-panel">
-    <div>
-      <div class="mp-kicker">Targeted Craft</div>
-      <h3>${icon('target', 'w-5 h-5')} 定向合成</h3>
+  const stock = save.inventory[pack.id] ?? 0;
+  const locked = Boolean(pack.level && save.level < pack.level);
+  const canBuy = !locked && save.gold >= pack.price;
+  return `<article class="market-pack" style="--pack:${pack.color}">
+    <div class="mp-art">
+      ${icon(pack.cover, 'w-6 h-6')}
+      <span class="mp-tag">${pack.tag ?? 'SUPPLY'}</span>
+      ${stock > 0 ? `<b class="mp-stock">×${stock}</b>` : ''}
     </div>
-    <p>用精粹直接合成指定稀有度的选手。合成同样会计入图鉴，并可能激活阵容羁绊与成就。</p>
-    <div class="filter-group">
-      ${(['R', 'SR', 'SSR', 'UR'] as CraftRarity[])
-        .map((r) => `<button class="chip ${craftRarity === r ? 'on' : ''}" data-craft-rarity="${r}" style="${craftRarity === r ? '' : `color:${RARITY_META[r].color};border-color:${RARITY_META[r].color}55`}">${r} · ${CRAFT_COST[r]} 精粹</button>`)
-        .join('')}
-    </div>
-    <div class="craft-select">
-      <select data-craft-player aria-label="选择合成选手">
-        ${list
-          .map((p) => {
-            const n = save.dex[p.id]?.count ?? 0;
-            return `<option value="${p.id}" ${p.id === craftId ? 'selected' : ''}>${p.name} · ${p.team}${n > 0 ? `（已拥有 ×${n}）` : ''}</option>`;
-          })
-          .join('')}
-      </select>
-      <div class="craft-cost">
-        <span>合成花费</span>
-        <span style="color:${affordable ? 'var(--ink)' : 'var(--red)'}">${icon('gem', 'w-3 h-3')} ${cost}（持有 ${fmt(save.essence)}）</span>
-      </div>
-      <button class="btn primary block" data-craft ${affordable && selected ? '' : 'disabled'}>
-        ${selected ? `合成 ${selected.name}${owned > 0 ? `（第 ${owned + 1} 张）` : ''}` : '请选择选手'}
-      </button>
-    </div>
-  </div>`;
-}
-
-function packRowHTML(packId: string): string {
-  const pack = PACKS.find((p) => p.id === packId);
-  if (!pack) return '';
-  const save = getSave();
-  const affordable = save.gold >= pack.price;
-  return `<div class="market-pack-row">
-    <div class="mp-art" style="background:${pack.color}">${icon(pack.cover, 'w-4 h-4')}</div>
     <div class="mp-info">
       <b>${pack.name}</b>
-      <span>${pack.cards} 张 · ${pack.subtitle}</span>
+      <small>${pack.cards} 张 · ${pack.guarantee ? `保底 ${pack.guarantee}` : '共享保底'}</small>
+      <div class="mp-buy">
+        <span class="price">${icon('coins', 'w-3.5 h-3.5')}${fmt(pack.price)}</span>
+        <button class="btn small ${canBuy ? 'primary' : 'ghost'}" data-buy-pack="${pack.id}" ${canBuy ? '' : 'disabled'}>购买</button>
+      </div>
+      ${stock > 0 ? `<button class="btn ghost small block" data-open-pack="${pack.id}">开一包</button>` : ''}
     </div>
-    <div style="display:flex;align-items:center;gap:8px">
-      <span class="market-price">${icon('coins', 'w-3 h-3')} ${fmt(pack.price)}</span>
-      <button class="btn small ${affordable ? 'primary' : ''}" data-market-pack="${pack.id}" ${affordable ? '' : 'disabled'}>开</button>
+  </article>`;
+}
+
+function shelfHTML(): string {
+  const save = getSave();
+  const free = canClaimFreePack();
+  const levelReady = save.level >= 10 && save.levelPackClaimed === 0;
+  return `<section class="shelf">
+    <div class="shelf-head">
+      <div><span class="eyebrow">SHELF / 货架</span><h2>本周期补给</h2></div>
+      <span class="shelf-timer">${icon('clock', 'w-3.5 h-3.5')}<b data-market-timer>${remain(shelfRemaining())}</b></span>
     </div>
-  </div>`;
+    <div class="shelf-grid">
+      <div class="shelf-item ${free ? 'ready' : ''}">
+        <span class="si-icon">${icon('box', 'w-5 h-5')}</span>
+        <b>基础包 ×5</b>
+        <small>${free ? '免费补给已刷新' : `下次刷新 ${remain(freePackRemaining())}`}</small>
+        <button class="btn small ${free ? 'primary' : 'ghost'} block" data-free-pack ${free ? '' : 'disabled'}>${free ? '免费领取' : '已领取'}</button>
+      </div>
+      <div class="shelf-item ${levelReady ? 'ready' : ''}">
+        <span class="si-icon">${icon('medal', 'w-5 h-5')}</span>
+        <b>等级限定包</b>
+        <small>${save.level < 10 ? 'Lv.10 解锁' : save.levelPackClaimed ? '已购买' : '保底 SSR · 一次性'}</small>
+        <button class="btn small ${levelReady && save.gold >= 3000 ? 'primary' : 'ghost'} block" data-level-pack ${levelReady && save.gold >= 3000 ? '' : 'disabled'}>${save.level < 10 ? '未解锁' : save.levelPackClaimed ? '已购买' : `购买 · 3000 金`}</button>
+      </div>
+    </div>
+  </section>`;
 }
 
 export const marketView = {
   render(): string {
     const save = getSave();
-    const summary = collectionSummary();
-    const dailyReady = canClaimDaily();
-    const exchangeTimes = [1, 5];
-    const packRows = FEATURED.map((id) => packRowHTML(id)).join('');
-
-    return `
-    <div class="view-head">
-      <div class="view-title">
-        <span class="view-kicker">STORE / 商店</span>
-        <h1>峡谷商店</h1>
-        <p>用每日补给、金币兑换与重复卡分解来支撑你的收藏计划。所有交易只影响本地存档，没有内购，也没有概率付费墙。</p>
-      </div>
-      <div class="view-actions">
-        <span class="badge" style="border-color:#c8a24a;color:#9a7b2f">${icon('coins', 'w-3 h-3')} ${fmt(save.gold)}</span>
-        <span class="badge" style="border-color:#6d3f9e;color:#6d3f9e">${icon('gem', 'w-3 h-3')} ${fmt(save.essence)}</span>
-      </div>
-    </div>
-
-    <div class="market-grid">
-      <div class="market-panel">
-        <div>
-          <div class="mp-kicker">Daily Supply</div>
-          <h3>${icon('gift', 'w-5 h-5')} 每日补给</h3>
-        </div>
-        <p>每天 00:00（本地时间）刷新。金币可用于开包；精粹用于定向合成。</p>
-        <div class="market-row" style="border-top:none">
-          <div class="mr-label">
-            <b>峡谷补给包</b>
-            <span>300 金币 + 40 精粹</span>
-          </div>
-          ${dailyReady ? `<button class="btn small gold" data-market-daily>领取</button>` : `<span class="badge" style="border-color:#8b8674;color:#8b8674">已领取</span>`}
-        </div>
-        <div class="market-row">
-          <div class="mr-label">
-            <b>今日概率状态</b>
-            <span>等级 Lv.${save.level} · 距上次 UR 已 ${save.pity} 抽</span>
-          </div>
-          <span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-faint)">${save.pity}/40 保底</span>
-        </div>
-      </div>
-
-      <div class="market-panel">
-        <div>
-          <div class="mp-kicker">Exchange</div>
-          <h3>${icon('repeat', 'w-5 h-5')} 金币兑换精粹</h3>
-        </div>
-        <p>把用不完的金币换成精粹，用于合成心仪选手。兑换比例固定，没有浮动汇率。</p>
-        ${exchangeTimes
-          .map(
-            (times) => `<div class="market-row">
-              <div class="mr-label">
-                <b>${fmt(EXCHANGE_GOLD * times)} 金币 → ${EXCHANGE_ESSENCE * times} 精粹</b>
-                <span>${times === 1 ? '单次兑换' : '批量兑换 · 更省点击'}</span>
-              </div>
-              <button class="btn small" data-exchange="${times}" ${save.gold >= EXCHANGE_GOLD * times ? '' : 'disabled'}>兑换</button>
-            </div>`,
-          )
-          .join('')}
-      </div>
-
-      <div class="market-panel">
-        <div>
-          <div class="mp-kicker">Dust Duplicates</div>
-          <h3>${icon('layers', 'w-5 h-5')} 重复卡分解</h3>
-        </div>
-        <p>分解所有重复卡（每张仅保留 1 张），按稀有度返还精粹。这个操作不可撤销，适合图鉴后期。</p>
-        <div class="market-row" style="border-top:none">
-          <div class="mr-label">
-            <b>当前重复卡</b>
-            <span>共 ${summary.duplicates} 张可分解</span>
-          </div>
-          <button class="btn small ${summary.duplicates > 0 ? '' : ''}" data-dust ${summary.duplicates > 0 ? '' : 'disabled'}>全部分解</button>
-        </div>
-        <div class="market-row">
-          <div class="mr-label">
-            <b>预计获得</b>
-            <span>按重复卡稀有度折算</span>
-          </div>
-          <span class="market-price">${icon('gem', 'w-3 h-3')} ${summary.duplicates > 0 ? '按卡计算' : '暂无'}</span>
-        </div>
-      </div>
-
-      ${craftPanelHTML()}
-
-      <div class="market-panel" style="grid-column:span 1">
-        <div>
-          <div class="mp-kicker">Quick Open</div>
-          <h3>${icon('box', 'w-5 h-5')} 热门卡包</h3>
-        </div>
-        <p>不想回首页？这里可以直接开限定卡包。价格与首页一致。</p>
-        <div style="display:flex;flex-direction:column;gap:8px">${packRows}</div>
-      </div>
-    </div>
-
-    <div class="panel" style="margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-      ${cardHTML(getPlayer('faker')!, {
-        size: 'mini',
-        showNumber: false,
-        count: save.dex.faker?.count ?? 0,
-        locked: !save.dex.faker,
-      })}
-      <div style="flex:1;min-width:240px">
-        <strong style="font-size:13px">收藏小贴士</strong>
-        <p style="font-size:11.5px;color:var(--ink-soft);line-height:1.6;margin-top:4px">UR 与 SSR 的重复卡返还精粹最多。若想定向补齐某个阵容，优先在图鉴里筛选“未拥有”，再对比商店合成价格与开包期望。</p>
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-          <a class="btn tiny" href="#/dex">打开图鉴</a>
-          <a class="btn tiny ghost" href="#/lineups">查看阵容</a>
-        </div>
-      </div>
+    refreshShelf();
+    const packs = MARKET_PACKS.map((id) => PACK_BY_ID.get(id)).filter((p): p is PackDef => Boolean(p));
+    return `<div class="market">
+      <header class="market-head">
+        <span class="eyebrow">MARKET / 市场</span>
+        <h1>峡谷市场</h1>
+        <p>金币购买卡包；每个周期可免费领取基础包。所有交易只影响本地存档，没有内购。</p>
+        <div class="wallet-line"><span>${icon('coins', 'w-4 h-4')}${fmt(save.gold)} 金币</span><span>${icon('cards', 'w-4 h-4')}库存 ${Object.values(save.inventory).reduce((a, b) => a + (b ?? 0), 0)} 包</span></div>
+      </header>
+      ${shelfHTML()}
+      <div class="section-head"><div><span class="eyebrow">SHELF / 主题货架</span><h2>全部卡包</h2></div><span class="muted">${packs.length} 种</span></div>
+      <div class="market-grid">${packs.map(packCard).join('')}</div>
+      <p class="footnote">价格与掉率为设计值 · 无概率付费墙 · 保底跨卡包共享</p>
     </div>`;
   },
 
   mount(root: HTMLElement): void {
-    const paint = (): void => {
-      root.innerHTML = marketView.render();
-      marketView.mount(root);
+    if (timer) window.clearInterval(timer);
+    timer = window.setInterval(() => {
+      root.querySelectorAll<HTMLElement>('[data-market-timer]').forEach((el) => { el.textContent = remain(shelfRemaining()); });
+    }, 1000);
+
+    const repaint = (): void => {
+      const host = root.closest<HTMLElement>('#view');
+      if (!host) return;
+      updateShell();
+      const scroll = window.scrollY;
+      window.dispatchEvent(new CustomEvent('rg:refresh'));
+      window.scrollTo({ top: scroll });
     };
 
-    root.querySelector('[data-market-daily]')?.addEventListener('click', () => {
-      const r = claimDaily();
-      if (r.ok) {
-        sfx.coin();
-        toast(`补给到账：${r.gold} 金币 + ${r.essence} 精粹`, 'success');
-        paint();
-      } else {
-        toast(r.msg, 'error');
+    root.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('[data-free-pack]')) {
+        const res = claimFreePacks();
+        toast(res.msg, res.ok ? 'success' : 'info');
+        repaint();
+        return;
       }
-    });
-
-    root.querySelectorAll<HTMLElement>('[data-exchange]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const times = Number(btn.dataset.exchange ?? '1');
-        const r = exchangeGoldToEssence(times);
-        if (r.ok) {
-          sfx.coin();
-          toast(r.msg, 'success');
-          paint();
-        } else {
-          toast(r.msg, 'error');
+      if (t.closest('[data-level-pack]')) {
+        const res = buyLevelPack();
+        toast(res.msg, res.ok ? 'success' : 'error');
+        repaint();
+        return;
+      }
+      const buy = t.closest<HTMLElement>('[data-buy-pack]');
+      if (buy?.dataset.buyPack) {
+        const res = buyPack(buy.dataset.buyPack as never, 1);
+        toast(res.msg, res.ok ? 'success' : 'error');
+        repaint();
+        return;
+      }
+      const open = t.closest<HTMLElement>('[data-open-pack]');
+      if (open?.dataset.openPack) {
+        const id = open.dataset.openPack as never;
+        const stock = getSave().inventory[id] ?? 0;
+        if (stock < 1) {
+          toast('库存不足，请先购买', 'error');
+          return;
         }
-      });
-    });
-
-    root.querySelector('[data-dust]')?.addEventListener('click', () => {
-      const result = dustDuplicates();
-      if (result.count > 0) {
-        sfx.coin();
-        toast(`分解 ${result.count} 张重复卡，获得 ${result.essence} 精粹`, 'success');
-      } else {
-        toast('没有可分解的重复卡', 'info');
+        startPackOpening(id, { count: 1, onFinish: repaint });
       }
-      paint();
-    });
-
-    root.querySelectorAll<HTMLElement>('[data-craft-rarity]').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        craftRarity = (chip.dataset.craftRarity ?? 'SR') as CraftRarity;
-        craftId = '';
-        paint();
-        sfx.click();
-      });
-    });
-
-    root.querySelector<HTMLSelectElement>('[data-craft-player]')?.addEventListener('change', (e) => {
-      craftId = (e.target as HTMLSelectElement).value;
-      const btn = root.querySelector<HTMLButtonElement>('[data-craft]');
-      const p = getPlayer(craftId);
-      if (btn && p) {
-        const owned = getSave().dex[p.id]?.count ?? 0;
-        btn.textContent = `合成 ${p.name}${owned > 0 ? `（第 ${owned + 1} 张）` : ''}`;
-      }
-    });
-
-    root.querySelector('[data-craft]')?.addEventListener('click', () => {
-      if (!craftId) return;
-      const r = craft(craftId);
-      if (r.ok) {
-        sfx.achievement();
-        toast(r.msg, 'success');
-        paint();
-      } else {
-        sfx.error();
-        toast(r.msg, 'error');
-      }
-    });
-
-    root.querySelectorAll<HTMLElement>('[data-market-pack]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const packId = btn.dataset.marketPack;
-        if (!packId) return;
-        startPackOpening(packId as never, { onFinish: paint });
-      });
     });
   },
 };

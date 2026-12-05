@@ -142,8 +142,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'all-packs', name: '全池体验官', desc: '每一种卡包都至少开过一包。', icon: 'grid', tier: 'gold',
     gold: 1200, essence: 200,
-    check: (c) => Object.keys(c.save.packs).length >= 13,
-    progress: (c) => ({ cur: Math.min(Object.keys(c.save.packs).length, 13), total: 13 }),
+    check: (c) => Object.keys(c.save.packs).length >= 19,
+    progress: (c) => ({ cur: Math.min(Object.keys(c.save.packs).length, 19), total: 19 }),
   },
   {
     id: 'share', name: '欧皇认证', desc: '复制过一次分享文本。', icon: 'share', tier: 'bronze',
@@ -165,3 +165,48 @@ export function achievementProgress(def: AchievementDef, ctx: AchievementCtx): {
   }
   return { cur: done ? 1 : 0, total: 1, done };
 }
+
+export type AchievementCategory = 'collection' | 'lineup' | 'player' | 'milestone' | 'luck' | 'egg';
+
+const CATEGORY_MAP: Record<string, AchievementCategory> = {
+  'collect-25': 'collection',
+  'collect-50': 'collection',
+  'collect-100': 'collection',
+  'first-lineup': 'lineup',
+  'three-lineups': 'lineup',
+  zofgk: 'lineup',
+  faker: 'player',
+  'ur-two': 'player',
+  'first-pack': 'milestone',
+  'ten-packs': 'milestone',
+  'fifty-packs': 'milestone',
+  'hundred-packs': 'milestone',
+  'level-10': 'milestone',
+  'level-25': 'milestone',
+  'gold-10000': 'milestone',
+  'essence-500': 'milestone',
+  'all-packs': 'milestone',
+  'first-sr': 'luck',
+  'first-ssr': 'luck',
+  'first-ur': 'luck',
+  share: 'egg',
+  sound: 'egg',
+};
+
+export function achievementCategory(def: AchievementDef): AchievementCategory {
+  return CATEGORY_MAP[def.id] ?? 'milestone';
+}
+
+/** 成就奖励的经验值 */
+export function achievementXp(def: AchievementDef): number {
+  return { bronze: 40, silver: 80, gold: 150 }[def.tier];
+}
+
+export const ACHIEVEMENT_CATEGORY_LABELS: Record<AchievementCategory, string> = {
+  collection: '收藏',
+  lineup: '阵容羁绊',
+  player: '选手全集',
+  milestone: '里程碑',
+  luck: '欧非运气',
+  egg: '彩蛋',
+};

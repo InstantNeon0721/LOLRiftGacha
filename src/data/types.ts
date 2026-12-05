@@ -51,6 +51,12 @@ export interface Player {
 }
 
 export type PackId =
+  | 'basic'
+  | 'rare'
+  | 'level'
+  | 'refined'
+  | 'violet'
+  | 'golden'
   | 'worlds'
   | 'lpl'
   | 'lck'

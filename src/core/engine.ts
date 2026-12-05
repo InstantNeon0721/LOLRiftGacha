@@ -1,7 +1,12 @@
-import { ACHIEVEMENTS, type AchievementCtx, type AchievementDef } from '../data/achievements';
-import { LINEUPS, type LineupDef } from '../data/lineups';
+import {
+  ACHIEVEMENTS,
+  achievementXp,
+  type AchievementCtx,
+  type AchievementDef,
+} from '../data/achievements';
+import { LINEUPS, LINEUP_XP, type LineupDef } from '../data/lineups';
 import { RARITY_META, RARITY_ORDER } from '../data/meta';
-import { PACK_BY_ID, poolOf } from '../data/packs';
+import { CRAFT_RECIPES, PACK_BY_ID, poolOf, type CraftRecipe } from '../data/packs';
 import { PLAYERS } from '../data/players';
 import type { PackId, PackOpening, Player, PullResult, Rarity } from '../data/types';
 import { getSave, patchSave, todayKey, xpNeeded, type SaveData } from './persistence';
@@ -9,14 +14,27 @@ import { getSave, patchSave, todayKey, xpNeeded, type SaveData } from './persist
 /** 等级带来的高稀有度加成上限（每级 +2%，最高 +58%） */
 const LEVEL_BONUS = 0.02;
 const LEVEL_CAP = 30;
-/** 40 抽必出 UR（若该卡池含 UR） */
-const PITY_UR = 40;
+
+/** 跨卡包共享保底阈值（抽数） */
+export const PITY_THRESHOLDS: Record<Rarity, number> = {
+  N: 0,
+  R: 10,
+  SR: 30,
+  SSR: 100,
+  UR: 300,
+};
+
+/** 每 6 小时刷新一次货架 / 免费基础包 */
+export const FREE_INTERVAL = 6 * 60 * 60 * 1000;
 
 export interface OpenOutcome {
   opening: PackOpening;
   newAchievements: AchievementDef[];
   newLineups: LineupDef[];
   leveledTo: number | null;
+  xpGained: number;
+  remaining: number;
+  chests: number;
 }
 
 export type OpenResult = { ok: true; outcome: OpenOutcome } | { ok: false; error: string };
@@ -47,26 +65,43 @@ export function effectiveOdds(packId: PackId, level = getSave().level): Record<R
   return out;
 }
 
-function rollRarity(packId: PackId, level: number, pity: number): Rarity {
+function rankOf(rarity: Rarity): number {
+  return RARITY_ORDER.indexOf(rarity);
+}
+
+function pityForced(pity: SaveData['pity']): Rarity | null {
+  if (pity.ur >= PITY_THRESHOLDS.UR - 1) return 'UR';
+  if (pity.ssr >= PITY_THRESHOLDS.SSR - 1) return 'SSR';
+  if (pity.sr >= PITY_THRESHOLDS.SR - 1) return 'SR';
+  if (pity.r >= PITY_THRESHOLDS.R - 1) return 'R';
+  return null;
+}
+
+/** 只在本池实际存在的稀有度上滚点，避免出现池子里没有的稀有度 */
+function rollRarity(packId: PackId, level: number, pity: SaveData['pity'], pool: Player[]): Rarity {
   const pack = PACK_BY_ID.get(packId);
   if (!pack) return 'N';
-  if (pack.odds.UR > 0 && pity >= PITY_UR - 1) return 'UR';
+  const present = new Set(pool.map((p) => p.rarity));
+  const forced = pityForced(pity);
+  if (forced && present.has(forced)) return forced;
+
   const odds = effectiveOdds(packId, level);
-  const roll = Math.random();
+  const total = RARITY_ORDER.reduce((sum, r) => (present.has(r) ? sum + odds[r] : sum), 0);
+  const roll = Math.random() * (total > 0 ? total : 1);
   let acc = 0;
   for (const rarity of RARITY_ORDER) {
+    if (!present.has(rarity)) continue;
     acc += odds[rarity];
     if (roll < acc) return rarity;
   }
-  return 'R';
+  return pool[0]?.rarity ?? 'N';
 }
 
 /** 在卡池里找指定稀有度的选手；若该稀有度为空则向下兼容 */
 function pickPlayer(pool: Player[], rarity: Rarity): Player {
-  const order = [...RARITY_ORDER];
-  let idx = order.indexOf(rarity);
+  let idx = rankOf(rarity);
   while (idx >= 0) {
-    const candidates = pool.filter((p) => p.rarity === order[idx]);
+    const candidates = pool.filter((p) => p.rarity === RARITY_ORDER[idx]);
     if (candidates.length > 0) {
       const picked = candidates[Math.floor(Math.random() * candidates.length)];
       if (picked) return picked;
@@ -84,6 +119,34 @@ function pullXp(rarity: Rarity): number {
   return { N: 10, R: 16, SR: 30, SSR: 60, UR: 120 }[rarity];
 }
 
+function bumpPity(pity: SaveData['pity'], rarity: Rarity): void {
+  pity.r += 1;
+  pity.sr += 1;
+  pity.ssr += 1;
+  pity.ur += 1;
+  if (rankOf(rarity) >= rankOf('R')) pity.r = 0;
+  if (rankOf(rarity) >= rankOf('SR')) pity.sr = 0;
+  if (rankOf(rarity) >= rankOf('SSR')) pity.ssr = 0;
+  if (rarity === 'UR') pity.ur = 0;
+}
+
+/** 增加经验并结算升级宝箱，返回升到的最高等级 */
+export function addXp(save: SaveData, amount: number): number | null {
+  let leveledTo: number | null = null;
+  save.xp += amount;
+  while (save.xp >= xpNeeded(save.level)) {
+    save.xp -= xpNeeded(save.level);
+    save.level += 1;
+    save.chests += 1;
+    leveledTo = save.level;
+    if (save.level >= 99) {
+      save.xp = 0;
+      break;
+    }
+  }
+  return leveledTo;
+}
+
 function grantAchievements(save: SaveData): AchievementDef[] {
   const ctx: AchievementCtx = {
     save,
@@ -96,9 +159,8 @@ function grantAchievements(save: SaveData): AchievementDef[] {
     if (!def.check(ctx)) continue;
     save.achievements[def.id] = Date.now();
     save.gold += def.gold;
-    save.essence += def.essence;
     save.stats.goldEarned += def.gold;
-    save.stats.essenceEarned += def.essence;
+    addXp(save, achievementXp(def));
     unlocked.push(def);
   }
   return unlocked;
@@ -111,188 +173,247 @@ function grantLineups(save: SaveData): LineupDef[] {
     if (!lineup.requires.every((id) => !!save.dex[id])) continue;
     save.lineups.push(lineup.id);
     save.gold += lineup.gold;
-    save.essence += lineup.essence;
     save.stats.goldEarned += lineup.gold;
-    save.stats.essenceEarned += lineup.essence;
+    addXp(save, LINEUP_XP);
     unlocked.push(lineup);
   }
   return unlocked;
 }
 
-/** 开包：校验金币 → 抽卡 → 入图鉴 → 结算成就 / 羁绊 */
-export function openPack(packId: PackId): OpenResult {
+/** 开包：消耗库存 → 抽卡 → 入图鉴 → 结算经验 / 宝箱 / 成就 / 羁绊 */
+export function openPack(packId: PackId, count = 1): OpenResult {
   const pack = PACK_BY_ID.get(packId);
   if (!pack) return { ok: false, error: '卡包不存在' };
   const save = getSave();
-  if (save.gold < pack.price) return { ok: false, error: '金币不足' };
-
+  const packsToOpen = Math.max(1, Math.min(10, Math.floor(count)));
+  const stock = save.inventory[packId] ?? 0;
+  if (stock < packsToOpen) return { ok: false, error: `库存不足（剩 ${stock} 包）` };
+  if (pack.level && save.level < pack.level) return { ok: false, error: `需要等级 Lv.${pack.level}` };
   const pool = poolOf(pack);
   if (pool.length === 0) return { ok: false, error: '卡池是空的' };
 
-  let leveledTo: number | null = null;
-  let newAchievements: AchievementDef[] = [];
-  let newLineups: LineupDef[] = [];
   let result: OpenResult = { ok: false, error: '未知错误' };
 
   patchSave((s) => {
-    s.gold -= pack.price;
-    s.stats.spentGold += pack.price;
-    s.stats.packsOpened += 1;
-    s.packs[packId] = (s.packs[packId] ?? 0) + 1;
-
-    // 先决定稀有度，再套保底，最后选人
-    const rarities: Rarity[] = [];
-    for (let i = 0; i < pack.cards; i += 1) rarities.push(rollRarity(packId, s.level, s.pity));
-
-    const hasSrPlus = rarities.some((r) => RARITY_ORDER.indexOf(r) >= 2);
-    if (pack.price >= 700 && !hasSrPlus && rarities.length > 0) {
-      rarities[rarities.length - 1] = 'SR';
-    }
+    const left = (s.inventory[packId] ?? 0) - packsToOpen;
+    if (left > 0) s.inventory[packId] = left;
+    else delete s.inventory[packId];
+    s.stats.packsOpened += packsToOpen;
+    s.packs[packId] = (s.packs[packId] ?? 0) + packsToOpen;
 
     const cards: PullResult[] = [];
     const now = Date.now();
     let xpGain = 0;
-    rarities.forEach((rarity, index) => {
-      const player = pickPlayer(pool, rarity);
-      const entry = s.dex[player.id];
-      const isNew = !entry;
-      const essence = isNew ? 0 : RARITY_META[rarity].essence;
-      if (entry) {
-        entry.count += 1;
-        entry.lastAt = now;
-      } else {
-        s.dex[player.id] = { count: 1, firstAt: now, lastAt: now, rarity: player.rarity };
+    let index = 0;
+
+    for (let p = 0; p < packsToOpen; p += 1) {
+      const rarities: Rarity[] = [];
+      for (let i = 0; i < pack.cards; i += 1) {
+        rarities.push(rollRarity(packId, s.level, s.pity, pool));
       }
-      if (essence > 0) {
-        s.essence += essence;
-        s.stats.essenceEarned += essence;
+      // 卡包自带保底：若整包没有达到保底稀有度，把最后一张升级
+      if (pack.guarantee) {
+        const minRank = rankOf(pack.guarantee);
+        const hasGuarantee = rarities.some((r) => rankOf(r) >= minRank);
+        const poolHas = pool.some((pl) => rankOf(pl.rarity) >= minRank);
+        if (!hasGuarantee && poolHas && rarities.length > 0) {
+          rarities[rarities.length - 1] = pack.guarantee;
+        }
       }
-      s.stats.totalPulls += 1;
-      s.stats.byRarity[rarity] += 1;
-      if (rarity === 'UR') s.pity = 0;
-      else s.pity += 1;
-      xpGain += pullXp(rarity);
-      cards.push({ player, rarity, isNew, essence, packId, index });
-      s.recent.unshift({ playerId: player.id, rarity, isNew, at: now, packId });
-    });
-    s.recent = s.recent.slice(0, 40);
-    s.xp += xpGain;
-    while (s.xp >= xpNeeded(s.level)) {
-      s.xp -= xpNeeded(s.level);
-      s.level += 1;
-      const reward = 100 + s.level * 20;
-      s.gold += reward;
-      s.essence += 10;
-      s.stats.goldEarned += reward;
-      s.stats.essenceEarned += 10;
-      leveledTo = s.level;
+
+      for (const rarity of rarities) {
+        const player = pickPlayer(pool, rarity);
+        const actual = player.rarity;
+        const entry = s.dex[player.id];
+        const isNew = !entry;
+        if (entry) {
+          entry.count += 1;
+          entry.lastAt = now;
+        } else {
+          s.dex[player.id] = { count: 1, firstAt: now, lastAt: now, rarity: actual };
+        }
+        bumpPity(s.pity, actual);
+        s.stats.totalPulls += 1;
+        s.stats.byRarity[actual] += 1;
+        xpGain += pullXp(actual);
+        cards.push({ player, rarity: actual, isNew, essence: 0, packId, index: index++ });
+        s.recent.unshift({ playerId: player.id, rarity: actual, isNew, at: now, packId });
+      }
     }
 
-    newLineups = grantLineups(s);
-    newAchievements = grantAchievements(s);
+    s.recent = s.recent.slice(0, 40);
+    const leveledTo = addXp(s, xpGain);
+    const newLineups = grantLineups(s);
+    const newAchievements = grantAchievements(s);
 
-    const opening: PackOpening = { packId, cards, at: now };
-    result = { ok: true, outcome: { opening, newAchievements, newLineups, leveledTo } };
+    result = {
+      ok: true,
+      outcome: {
+        opening: { packId, cards, at: now },
+        newAchievements,
+        newLineups,
+        leveledTo,
+        xpGained: xpGain,
+        remaining: left,
+        chests: s.chests,
+      },
+    };
   });
 
   return result;
 }
 
-/** 每日免费补给：300 金币 + 40 精粹 */
-export function claimDaily(): DailyResult {
-  const key = todayKey();
+/** 市场购买卡包：扣金币，加入库存 */
+export function buyPack(packId: PackId, qty = 1): { ok: boolean; msg: string } {
+  const pack = PACK_BY_ID.get(packId);
+  if (!pack) return { ok: false, msg: '卡包不存在' };
+  if (pack.source !== 'market') return { ok: false, msg: '这个卡包不能直接购买' };
+  if (pack.level && getSave().level < pack.level) return { ok: false, msg: `需要等级 Lv.${pack.level}` };
+  const n = Math.max(1, Math.min(10, Math.floor(qty)));
+  const cost = pack.price * n;
   const save = getSave();
-  if (save.lastDaily === key) return { ok: false, gold: 0, essence: 0, msg: '今天已经领过啦，明天再来' };
-  let gold = 0;
-  let essence = 0;
+  if (save.gold < cost) return { ok: false, msg: '金币不足' };
   patchSave((s) => {
-    s.lastDaily = key;
-    s.gold += 300;
-    s.essence += 40;
-    s.stats.goldEarned += 300;
-    s.stats.essenceEarned += 40;
-    gold = 300;
-    essence = 40;
+    s.gold -= cost;
+    s.stats.spentGold += cost;
+    s.inventory[packId] = (s.inventory[packId] ?? 0) + n;
     grantAchievements(s);
   });
-  return { ok: true, gold, essence, msg: '补给已到账' };
+  return { ok: true, msg: `已购买 ${pack.name} ×${n}` };
+}
+
+/** 购买 10 级限定包（一次性） */
+export function buyLevelPack(): { ok: boolean; msg: string } {
+  const save = getSave();
+  if (save.level < 10) return { ok: false, msg: '达到 Lv.10 后解锁' };
+  if (save.levelPackClaimed > 0) return { ok: false, msg: '等级包已经购买过了' };
+  const pack = PACK_BY_ID.get('level');
+  if (!pack) return { ok: false, msg: '卡包不存在' };
+  if (save.gold < pack.price) return { ok: false, msg: '金币不足' };
+  patchSave((s) => {
+    s.gold -= pack.price;
+    s.stats.spentGold += pack.price;
+    s.inventory.level = (s.inventory.level ?? 0) + 1;
+    s.levelPackClaimed = s.level;
+    grantAchievements(s);
+  });
+  return { ok: true, msg: '黄金等级包已放入库存' };
+}
+
+export function canClaimFreePack(): boolean {
+  const save = getSave();
+  return Date.now() - save.freePackAt >= FREE_INTERVAL;
+}
+
+export function freePackRemaining(): number {
+  return Math.max(0, FREE_INTERVAL - (Date.now() - getSave().freePackAt));
+}
+
+/** 免费领取基础包 ×5 */
+export function claimFreePacks(): { ok: boolean; msg: string } {
+  if (!canClaimFreePack()) return { ok: false, msg: '免费补给还未刷新' };
+  patchSave((s) => {
+    s.freePackAt = Date.now();
+    s.inventory.basic = (s.inventory.basic ?? 0) + 5;
+    grantAchievements(s);
+  });
+  return { ok: true, msg: '基础包 ×5 已放入库存' };
+}
+
+export function shelfRemaining(): number {
+  const save = getSave();
+  return Math.max(0, save.shelfAt + FREE_INTERVAL - Date.now());
+}
+
+/** 货架到期后重置周期 */
+export function refreshShelf(): void {
+  const save = getSave();
+  if (Date.now() < save.shelfAt + FREE_INTERVAL) return;
+  patchSave((s) => {
+    s.shelfAt = Date.now();
+  });
 }
 
 export function canClaimDaily(): boolean {
   return getSave().lastDaily !== todayKey();
 }
 
-/** 金币兑换精粹 */
-export const EXCHANGE_GOLD = 1000;
-export const EXCHANGE_ESSENCE = 120;
-
-export function exchangeGoldToEssence(times = 1): { ok: boolean; msg: string } {
+/** 每日免费补给：300 金币 */
+export function claimDaily(): DailyResult {
+  const key = todayKey();
   const save = getSave();
-  const cost = EXCHANGE_GOLD * times;
-  if (save.gold < cost) return { ok: false, msg: '金币不足' };
+  if (save.lastDaily === key) return { ok: false, gold: 0, essence: 0, msg: '今天已经领过啦，明天再来' };
   patchSave((s) => {
-    s.gold -= cost;
-    s.essence += EXCHANGE_ESSENCE * times;
-    s.stats.spentGold += cost;
-    s.stats.essenceEarned += EXCHANGE_ESSENCE * times;
+    s.lastDaily = key;
+    s.gold += 300;
+    s.stats.goldEarned += 300;
     grantAchievements(s);
   });
-  return { ok: true, msg: `获得 ${EXCHANGE_ESSENCE * times} 精粹` };
+  return { ok: true, gold: 300, essence: 0, msg: '补给已到账' };
 }
 
-export const CRAFT_COST: Record<Exclude<Rarity, 'N'>, number> = {
-  R: 60,
-  SR: 180,
-  SSR: 600,
-  UR: 2500,
-};
-
-/** 用精粹定向合成选手 */
-export function craft(playerId: string): { ok: boolean; msg: string } {
-  const player = PLAYERS.find((p) => p.id === playerId);
-  if (!player) return { ok: false, msg: '选手不存在' };
-  if (player.rarity === 'N') return { ok: false, msg: 'N 卡无法合成' };
-  const cost = CRAFT_COST[player.rarity];
+/** 领取升级宝箱：基础包 ×2 + 400 金币 */
+export function claimLevelChest(): { ok: boolean; msg: string } {
   const save = getSave();
-  if (save.essence < cost) return { ok: false, msg: `精粹不足（需要 ${cost}）` };
-
+  if (save.chests < 1) return { ok: false, msg: '还没有可领取的升级宝箱' };
   patchSave((s) => {
-    s.essence -= cost;
-    s.stats.spentEssence += cost;
-    const entry = s.dex[player.id];
-    if (entry) {
-      entry.count += 1;
-      entry.lastAt = Date.now();
-    } else {
-      s.dex[player.id] = { count: 1, firstAt: Date.now(), lastAt: Date.now(), rarity: player.rarity };
-    }
-    s.stats.totalPulls += 1;
-    s.stats.byRarity[player.rarity] += 1;
-    grantLineups(s);
+    s.chests -= 1;
+    s.gold += 400;
+    s.stats.goldEarned += 400;
+    s.inventory.basic = (s.inventory.basic ?? 0) + 2;
     grantAchievements(s);
   });
-  return { ok: true, msg: `合成成功：${player.name}` };
+  return { ok: true, msg: '升级宝箱：基础包 ×2 + 400 金币' };
 }
 
-/** 分解所有重复卡（保留 1 张），换取精粹 */
-export function dustDuplicates(): { count: number; essence: number } {
-  let count = 0;
-  let essence = 0;
+/** 各稀有度多余重复卡数量 */
+export function duplicateCounts(): Record<Rarity, number> {
+  const save = getSave();
+  const out: Record<Rarity, number> = { N: 0, R: 0, SR: 0, SSR: 0, UR: 0 };
+  for (const entry of Object.values(save.dex)) {
+    if (entry.count > 1) out[entry.rarity] += entry.count - 1;
+  }
+  return out;
+}
+
+/** 消耗重复卡合成卡包 */
+export function craftPack(recipeId: string): { ok: boolean; msg: string } {
+  const recipe: CraftRecipe | undefined = CRAFT_RECIPES.find((r) => r.id === recipeId);
+  if (!recipe) return { ok: false, msg: '配方不存在' };
+  const dup = duplicateCounts();
+  if (dup[recipe.rarity] < recipe.cost) {
+    return { ok: false, msg: `${recipe.rarity} 重复卡不足（${dup[recipe.rarity]}/${recipe.cost}）` };
+  }
   patchSave((s) => {
-    for (const [, entry] of Object.entries(s.dex)) {
-      if (entry.count <= 1) continue;
-      const extra = entry.count - 1;
-      count += extra;
-      essence += extra * RARITY_META[entry.rarity].essence;
-      entry.count = 1;
+    let need = recipe.cost;
+    for (const entry of Object.values(s.dex)) {
+      if (need <= 0) break;
+      if (entry.rarity !== recipe.rarity || entry.count <= 1) continue;
+      const take = Math.min(entry.count - 1, need);
+      entry.count -= take;
+      need -= take;
     }
-    if (essence > 0) {
-      s.essence += essence;
-      s.stats.essenceEarned += essence;
-      grantAchievements(s);
+    s.inventory[recipe.pack] = (s.inventory[recipe.pack] ?? 0) + 1;
+    grantAchievements(s);
+  });
+  return { ok: true, msg: `${recipe.name} 已放入库存` };
+}
+
+export function toggleFavorite(playerId: string): boolean {
+  let active = false;
+  patchSave((s) => {
+    const idx = s.favorites.indexOf(playerId);
+    if (idx >= 0) s.favorites.splice(idx, 1);
+    else {
+      s.favorites.push(playerId);
+      active = true;
     }
   });
-  return { count, essence };
+  return active;
+}
+
+export function isFavorite(playerId: string): boolean {
+  return getSave().favorites.includes(playerId);
 }
 
 /** 图鉴概览 */
@@ -302,6 +423,8 @@ export function collectionSummary(): {
   pct: number;
   byRarity: Record<Rarity, { owned: number; total: number }>;
   duplicates: number;
+  favorites: number;
+  best: Rarity;
 } {
   const save = getSave();
   const byRarity = {} as Record<Rarity, { owned: number; total: number }>;
@@ -316,10 +439,34 @@ export function collectionSummary(): {
   }
   const owned = Object.keys(save.dex).length;
   const total = PLAYERS.length;
-  return { owned, total, pct: total ? Math.round((owned / total) * 100) : 0, byRarity, duplicates };
+  const best = RARITY_ORDER.filter((r) => byRarity[r].owned > 0).pop() ?? 'N';
+  return {
+    owned,
+    total,
+    pct: total ? Math.round((owned / total) * 100) : 0,
+    byRarity,
+    duplicates,
+    favorites: save.favorites.length,
+    best,
+  };
 }
 
-/** 手动再检查一次羁绊与成就（用于设置页/调试） */
+/** 距离下一个保底还有多少抽 */
+export function pityStatus(): { rarity: Rarity; left: number }[] {
+  const pity = getSave().pity;
+  const keys = [
+    { rarity: 'R' as Rarity, key: 'r' as const },
+    { rarity: 'SR' as Rarity, key: 'sr' as const },
+    { rarity: 'SSR' as Rarity, key: 'ssr' as const },
+    { rarity: 'UR' as Rarity, key: 'ur' as const },
+  ];
+  return keys.map(({ rarity, key }) => ({
+    rarity,
+    left: Math.max(0, PITY_THRESHOLDS[rarity] - pity[key]),
+  }));
+}
+
+/** 手动再检查一次羁绊与成就 */
 export function settle(): { achievements: AchievementDef[]; lineups: LineupDef[] } {
   let achievements: AchievementDef[] = [];
   let lineups: LineupDef[] = [];
@@ -328,4 +475,9 @@ export function settle(): { achievements: AchievementDef[]; lineups: LineupDef[]
     achievements = grantAchievements(s);
   });
   return { achievements, lineups };
+}
+
+/** 稀有度名称，供 UI 快速展示 */
+export function rarityName(rarity: Rarity): string {
+  return RARITY_META[rarity].name;
 }
