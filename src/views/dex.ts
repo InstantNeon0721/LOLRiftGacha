@@ -97,7 +97,7 @@ function gridHTML(): string {
   const slice = list.slice(0, state.limit);
   const save = getSave();
   if (!slice.length) {
-    return `<div class="empty-state">${icon('search', 'w-6 h-6')}<b>没有匹配的赛季卡</b><span>换个关键词或年份，或点“重置筛选”。</span><button class="btn ghost small" data-dex-reset>重置筛选</button></div>`;
+    return `<div class="empty-state">${icon('search', 'w-6 h-6')}<b>没有匹配的选手卡</b><span>换个关键词或年份，或点“重置筛选”。</span><button class="btn ghost small" data-dex-reset>重置筛选</button></div>`;
   }
   return `<div class="card-grid dex-grid">${slice.map((v) => miniCardHTML(v, !!save.dex[v.id])).join('')}</div>
     ${list.length > state.limit ? `<button class="btn ghost block more-btn" data-dex-more>加载更多（剩余 ${list.length - state.limit}）</button>` : ''}`;
@@ -112,11 +112,11 @@ export const dexView = {
     return `<div class="dex">
       <header class="dex-head">
         <div class="section-head tight">
-          <div><span class="eyebrow">COLLECTION / 图鉴</span><h1>赛季图鉴</h1></div>
+          <div><span class="eyebrow">COLLECTION / 图鉴</span><h1>选手图鉴</h1></div>
           <span class="dex-pct">${sum.pct}%</span>
         </div>
         <div class="progress big"><i style="width:${sum.pct}%"></i></div>
-        <p class="dex-sub">已收录 <b>${sum.owned}</b> / ${sum.total} 张赛季卡 · 收藏 ${save.favorites.length} 张 · 重复卡 ${totalDup} 张</p>
+        <p class="dex-sub">已收录 <b>${sum.owned}</b> / ${sum.total} 张选手卡 · 收藏 ${save.favorites.length} 张 · 重复卡 ${totalDup} 张</p>
       </header>
 
       <div class="seg-tabs" role="tablist">
@@ -158,7 +158,7 @@ export const dexView = {
       if (bar) bar.style.width = `${sum.pct}%`;
       const sub = root.querySelector<HTMLElement>('.dex-sub');
       const dup = duplicateCounts();
-      if (sub) sub.innerHTML = `已收录 <b>${sum.owned}</b> / ${sum.total} 张赛季卡 · 收藏 ${getSave().favorites.length} 张 · 重复卡 ${Object.values(dup).reduce((a, b) => a + b, 0)} 张`;
+      if (sub) sub.innerHTML = `已收录 <b>${sum.owned}</b> / ${sum.total} 张选手卡 · 收藏 ${getSave().favorites.length} 张 · 重复卡 ${Object.values(dup).reduce((a, b) => a + b, 0)} 张`;
       const ws = root.querySelector<HTMLElement>('[data-workshop]');
       if (ws) ws.outerHTML = workshopHTML();
       const tabs = root.querySelectorAll<HTMLElement>('[data-dex-tab]');

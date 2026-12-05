@@ -73,7 +73,7 @@ function stageHTML(): string {
       <div class="stage-meta">
         <span>${pack.cards} 张 / 包</span>
         <span>${pack.guarantee ? `保底 ${pack.guarantee}` : '共享保底'}</span>
-        <span>${PLAYER_VERSION_COUNT} 张赛季卡共享卡池</span>
+        <span>${PLAYER_VERSION_COUNT} 张选手卡共享卡池</span>
       </div>
     </div>
   </div>`;
@@ -110,7 +110,7 @@ function collectionHTML(): string {
   const sum = collectionSummary();
   return `<div class="collection-card">
     <div class="daily-head"><span class="eyebrow">COLLECTION / 图鉴</span><span class="daily-status">${sum.pct}%</span></div>
-    <b>${sum.owned} / ${sum.total} 张赛季卡</b>
+    <b>${sum.owned} / ${sum.total} 张选手卡</b>
     <div class="progress"><i style="width:${sum.pct}%"></i></div>
     <div class="collection-mini">
       ${RARITY_ORDER.map((r) => `<span class="r-${r}"><i>${r}</i>${sum.byRarity[r].owned}/${sum.byRarity[r].total}</span>`).join('')}

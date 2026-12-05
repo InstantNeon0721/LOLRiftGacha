@@ -2070,8 +2070,8 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 .showcase-panel .orbit-item span { color: #c9c0d8; }
 .showcase-panel .one-tags span { border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .07); color: #e9dfc8; }
 .showcase-panel .one-champs { color: #b9afc8; }
-.showcase-panel .one-card-inner.r-UR { box-shadow: 0 0 0 2px #fff, 0 0 34px rgba(162, 89, 255, .55); }
-.showcase-panel .one-card-inner.r-UR .one-top { background: linear-gradient(110deg, #ff8a4c 0%, #ff4f8b 20%, #c05cff 40%, #6b7bff 58%, #3ec5ff 76%, #5dffb0 100%); background-size: 100% 100%; }
+.one-card-inner.r-UR { box-shadow: 0 0 0 2px #fff, 0 0 34px rgba(162, 89, 255, .55); }
+.one-card-inner.r-UR .one-top { background: linear-gradient(110deg, #ff8a4c 0%, #ff4f8b 20%, #c05cff 40%, #6b7bff 58%, #3ec5ff 76%, #5dffb0 100%); background-size: 100% 100%; }
 .showcase-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .showcase-tabs span { padding: 6px 11px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; color: #d8cfe8; font: 9px var(--mono); }
 .showcase-tabs span.active { border-color: #e4b83a; color: #f4d884; background: rgba(228, 184, 58, .1); }

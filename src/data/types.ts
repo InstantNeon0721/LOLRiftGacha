@@ -5,7 +5,7 @@ export type Rarity = 'N' | 'R' | 'SR' | 'SSR' | 'UR';
 export type Role = 'TOP' | 'JUG' | 'MID' | 'ADC' | 'SUP';
 
 /** 赛区 */
-export type Region = 'LCK' | 'LPL' | 'LEC' | 'LCS' | 'PCS' | 'VCS';
+export type Region = 'LCK' | 'LPL' | 'LEC' | 'LCS' | 'PCS' | 'VCS' | 'CBLOL' | 'LJL' | 'OTHER';
 
 /** 选手巅峰年代分组 */
 export type Era = 'LEGEND' | 'GOLDEN' | 'MODERN';
@@ -48,15 +48,20 @@ export interface Player {
   bio?: string;
   /** 对六维评分的定点微调（覆盖模型计算值） */
   mods?: Partial<PlayerStats>;
+  /** 外部数据直接给出的六维（优先于模型计算） */
+  stats?: PlayerStats;
+  /** 外部资料页 */
+  wikiUrl?: string;
 }
 
-/** 同一选手的某个赛季版本，一张卡对应一个赛季 */
+/** 选手卡的版本适配层；当前一人一卡，id 与 playerId 相同 */
 export interface PlayerVersion {
-  /** 稳定 id：`${playerId}-${year}` */
+  /** 稳定 id：当前等于 playerId */
   id: string;
   playerId: string;
+  /** 展示年份（最近荣誉年/现役 2026/退役 2024），不代表逐年版本 */
   year: number;
-  /** 该赛季代表战队（TEAMS 的 key） */
+  /** 展示战队，可为全名或 TEAMS 的 key */
   team: string;
   region: Region;
   role: Role;

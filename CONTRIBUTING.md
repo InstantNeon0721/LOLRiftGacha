@@ -26,7 +26,12 @@ pnpm build
 
 ## 数据贡献
 
-选手数据位于 `src/data/players.ts`。新增一条数据时请保持以下约束：
+选手数据有两个入口：
+
+- 批量名单：编辑根目录 `players.json`，运行 `node scripts/import-roster.mjs` 生成 `src/data/roster.generated.ts`；也可参考 `scripts/fetch-lol-players.py` 从 Leaguepedia 重新抓取（需要 Python requests）；
+- 手工传奇：编辑 `src/data/players.ts` 中的 `LEGENDS`，用于补充原 JSON 缺失的知名选手。
+
+新增手工数据时请保持以下约束：
 
 ```ts
 {
@@ -34,9 +39,9 @@ pnpm build
   name: 'PlayerName',     // 展示名，通常为比赛 ID
   realName: '中文名',      // 可选，公开资料
   country: 'KR',          // ISO 3166-1 alpha-2
-  region: 'LCK',          // LCK | LPL | LEC | LCS | PCS | VCS
+  region: 'LCK',          // LCK | LPL | LEC | LCS | PCS | VCS | CBLOL | LJL | OTHER
   role: 'MID',            // TOP | JUG | MID | ADC | SUP
-  team: 'T1',             // 必须是 src/data/meta.ts 中 TEAMS 的 key
+  team: 'T1',             // 战队全名或简称；未知队名会自动生成缩写与队色
   era: 'LEGEND',          // LEGEND(S1-S7) | GOLDEN(S8-S12) | MODERN(S13+)
   rarity: 'UR',           // N | R | SR | SSR | UR
   ovr: 98,                // 46-99
@@ -51,12 +56,12 @@ pnpm build
 
 规则：
 
-0. **逐年版本**由 `src/data/versions.ts` 根据选手的出道年、荣誉年份与 S16 结果自动生成；补充/修正年份时优先改 `DEBUT`、`titles` 或 S16 常量，不要手写重复卡。
+0. 当前为**一人一卡**：`src/data/versions.ts` 为每位选手生成一个 `PlayerVersion`，`id = playerId`；不要手写重复卡。批量名单更新后，`players.ts` 会按姓名去重合并手工表与导入表。
 1. **只使用公开赛事资料**，不添加未公开的个人信息、私生活或争议性内容。
 2. `champs` 使用中文英雄名，2–4 个为宜，避免重复。
 3. `titles` 写可核实的团队/个人荣誉，使用统一格式（如 `S8 世界冠军`、`MSI 2019 冠军`、`LCK ×10`）。
 4. `ovr` 与稀有度是娱乐性设计，请保持梯度合理：UR 通常为历史级标志人物，N 为早期/小众选手。
-5. 新增战队时先在 `src/data/meta.ts` 的 `TEAMS` 中补上 `name/short/color`，颜色用于卡面主题。
+5. 常见战队可在 `src/data/meta.ts` 的 `TEAMS` 中补 `name/short/color`；未登记的完整队名会自动生成缩写与颜色，不影响使用。
 6. 修改后运行 `pnpm typecheck && pnpm build`，并在浏览器中检查图鉴、详情与开包。
 
 ## 卡包 / 阵容 / 成就

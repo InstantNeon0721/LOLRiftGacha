@@ -12,7 +12,7 @@ import { marketView } from './views/market';
 
 const ROUTES: Record<RouteName, { view: { render(): string; mount(root: HTMLElement): void }; title: string }> = {
   home: { view: homeView, title: '峡谷抽卡' },
-  dex: { view: dexView, title: '赛季图鉴' },
+  dex: { view: dexView, title: '选手图鉴' },
   trophies: { view: trophiesView, title: '成就与羁绊' },
   market: { view: marketView, title: '峡谷市场' },
 };

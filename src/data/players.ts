@@ -1,18 +1,18 @@
 import { computeStats } from './meta';
+import { ROSTER_GENERATED } from './roster.generated';
 import type { Player, PlayerStats } from './types';
 
 /**
- * 选手数据库（基础荣誉截至 2024 赛季；S16 2026 结果由 versions.ts 追加）。
+ * 选手数据库：手工传奇表 + scripts/import-roster.mjs 从 players.json 生成的全量名单。
  *
  * 贡献指南：
  * - id 一旦发布就不要修改，存档依赖它；
- * - team 必须是 meta.ts 里 TEAMS 的 key；
- * - 六维评分由 computeStats() 依据 ovr / 位置 / 稀有度生成，
- *   只有需要强调的特质才写 mods（绝对值覆盖）。
+ * - 手工表的 team 是 meta.ts 里 TEAMS 的 key；外部名单的 team 是完整战队名；
+ * - 六维评分优先使用外部数据里的 stats，否则由 computeStats() 生成。
  *
  * 数据由社区维护，欢迎提 PR 补充选手、修正荣誉。
  */
-export const PLAYERS: Player[] = [
+const LEGENDS: Player[] = [
   // ───────────────────────────── UR · 峡谷神话 ─────────────────────────────
   {
     id: 'faker', name: 'Faker', realName: '李相赫', country: 'KR', region: 'LCK', role: 'MID',
@@ -953,6 +953,17 @@ export const PLAYERS: Player[] = [
     mods: { team: 90, lane: 88, major: 86 },
   },
 ];
+
+const nameKey = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
+const legendNames = new Set(LEGENDS.map((p) => nameKey(p.name)));
+
+/** 外部名单里与手工传奇表同名的条目跳过，避免核心卡被低配数据覆盖。 */
+const EXTRA_PLAYERS = ROSTER_GENERATED.filter((p) => !legendNames.has(nameKey(p.name)));
+
+/** 全量选手：手工传奇 + 外部名单，按 OVR 降序。 */
+export const PLAYERS: Player[] = [...LEGENDS, ...EXTRA_PLAYERS].sort(
+  (a, b) => b.ovr - a.ovr || a.name.localeCompare(b.name),
+);
 
 /** id -> 选手，O(1) 查询 */
 export const PLAYER_BY_ID: ReadonlyMap<string, Player> = new Map(PLAYERS.map((p) => [p.id, p]));

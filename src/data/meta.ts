@@ -40,6 +40,9 @@ export const REGION_META: Record<Region, { label: string; en: string; color: str
   LCS: { label: '北美', en: 'LCS', color: '#1f4f9c' },
   PCS: { label: '太平洋', en: 'PCS', color: '#0f8b8d' },
   VCS: { label: '越南', en: 'VCS', color: '#b8860b' },
+  CBLOL: { label: '巴西', en: 'CBLOL', color: '#1f8a4c' },
+  LJL: { label: '日本', en: 'LJL', color: '#c0392b' },
+  OTHER: { label: '其他赛区', en: 'INTL', color: '#6b7280' },
 };
 
 export const ERA_META: Record<Era, { label: string; short: string; range: string; color: string }> = {
@@ -129,7 +132,9 @@ export function computeStats(player: {
   rarity: Rarity;
   ovr: number;
   mods?: Partial<PlayerStats>;
+  stats?: PlayerStats;
 }): PlayerStats {
+  if (player.stats) return { ...player.stats };
   const seed = hashString(player.id);
   const jitter = (offset: number) => ((seed >> offset) % 7) - 3;
   const keys: (keyof PlayerStats)[] = ['honor', 'major', 'lane', 'team', 'intl', 'exp'];

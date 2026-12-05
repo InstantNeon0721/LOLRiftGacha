@@ -45,7 +45,7 @@ export function renderShell(): void {
 
       <div class="page-heading">
         <h1>峡谷抽卡</h1>
-        <p data-shell="summary">${PLAYERS.length} 位职业选手 · ${PLAYER_VERSION_COUNT} 张赛季卡 · 已开 0 包</p>
+        <p data-shell="summary">${PLAYERS.length} 位职业选手 · ${PLAYER_VERSION_COUNT} 张选手卡 · 已开 0 包</p>
       </div>
 
       <div class="level-row">
@@ -84,7 +84,7 @@ export function updateShell(): void {
     document.querySelectorAll<HTMLElement>(`[data-shell="${key}"]`).forEach((el) => { el.textContent = text; });
   };
   set('level', `Lv.${save.level}`);
-  set('summary', `${PLAYERS.length} 位职业选手 · ${PLAYER_VERSION_COUNT} 张赛季卡 · 已开 ${save.stats.packsOpened} 包`);
+  set('summary', `${PLAYERS.length} 位职业选手 · ${PLAYER_VERSION_COUNT} 张选手卡 · 已开 ${save.stats.packsOpened} 包`);
   set('gold', fmt(save.gold));
   const dupes = Object.values(save.dex).reduce((sum, d) => sum + Math.max(0, d.count - 1), 0);
   set('dupes', String(dupes));

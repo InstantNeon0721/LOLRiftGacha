@@ -73,19 +73,19 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     progress: (c) => ({ cur: Math.min(rarityCount(c.save, 'UR'), 2), total: 2 }),
   },
   {
-    id: 'collect-25', name: '图鉴入门', desc: '图鉴收集 25 张赛季卡。', icon: 'album', tier: 'bronze',
+    id: 'collect-25', name: '图鉴入门', desc: '图鉴收集 25 张选手卡。', icon: 'album', tier: 'bronze',
     gold: 300, essence: 40,
     check: (c) => c.dexCount >= 25,
     progress: (c) => ({ cur: Math.min(c.dexCount, 25), total: 25 }),
   },
   {
-    id: 'collect-50', name: '收藏家', desc: '图鉴收集 50 张赛季卡。', icon: 'book', tier: 'silver',
+    id: 'collect-50', name: '收藏家', desc: '图鉴收集 50 张选手卡。', icon: 'book', tier: 'silver',
     gold: 800, essence: 120,
     check: (c) => c.dexCount >= 50,
     progress: (c) => ({ cur: Math.min(c.dexCount, 50), total: 50 }),
   },
   {
-    id: 'collect-100', name: '图鉴大师', desc: '图鉴收集 100 张赛季卡。', icon: 'layers', tier: 'gold',
+    id: 'collect-100', name: '图鉴大师', desc: '图鉴收集 100 张选手卡。', icon: 'layers', tier: 'gold',
     gold: 2500, essence: 400,
     check: (c) => c.dexCount >= 100,
     progress: (c) => ({ cur: Math.min(c.dexCount, 100), total: 100 }),

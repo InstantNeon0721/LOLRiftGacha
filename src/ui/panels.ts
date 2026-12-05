@@ -58,7 +58,7 @@ export function openSettings(): void {
 
     <div class="sheet-block">
       <h3>分享战绩</h3>
-      <div class="share-text" data-share-text>我在 RiftGacha 收集了 ${summary.owned}/${summary.total} 张英雄联盟赛季卡，最高稀有度 ${best}，已开 ${save.stats.packsOpened} 包。来撕一包？</div>
+      <div class="share-text" data-share-text>我在 RiftGacha 收集了 ${summary.owned}/${summary.total} 张英雄联盟选手卡，最高稀有度 ${best}，已开 ${save.stats.packsOpened} 包。来撕一包？</div>
       <div class="row-actions">
         <button class="btn primary small" data-copy-share>${icon('copy', 'w-4 h-4')}复制战绩</button>
         <button class="btn ghost small" data-copy-code>${icon('gift', 'w-4 h-4')}生成存档码</button>
@@ -195,13 +195,13 @@ export function openMail(): void {
     <p class="sheet-sub">版本 ${MAIL_ID} · 数据截至 S16 总决赛</p>
     <div class="mail-item">
       <span class="mail-tag">更新</span>
-      <b>RiftGacha v3：逐年赛季卡</b>
-      <p>每位选手按赛季拆成独立卡牌，稀有度由当年成就决定；新增赛季图鉴、年份筛选与详情年份切换。2026 年 BLG 夺冠、Knight 获 FMVP 已收录。</p>
+      <b>RiftGacha v4：全量选手名单</b>
+      <p>由 players.json 导入 2272 条选手记录，并保留 115 位手工传奇，合并后共 ${PLAYERS.length} 位选手、一人一卡。</p>
     </div>
     <div class="mail-item">
       <span class="mail-tag">数据</span>
-      <b>${PLAYERS.length} 位选手 · ${collectionSummary().total} 张赛季卡 · 19 种卡包</b>
-      <p>覆盖 2011–2026 赛季与 LCK / LPL / LEC / LCS / PCS / VCS 六个赛区；战队展示为生涯代表战队，卡面按年份区分。</p>
+      <b>${PLAYERS.length} 位选手 · ${collectionSummary().total} 张选手卡 · 19 种卡包</b>
+      <p>覆盖 LCK / LPL / LEC / LCS / PCS / VCS / CBLOL / LJL 等赛区。原数据缺少 Faker、T1 等传奇，已用手工表补齐；同名选手以手工卡为准。</p>
     </div>
     <div class="mail-item">
       <span class="mail-tag">提示</span>
