@@ -4,7 +4,7 @@ import { CRAFT_RECIPES } from '../data/packs';
 import type { Era, Rarity, Region, Role } from '../data/types';
 import { collectionSummary, craftPack, duplicateCounts } from '../core/engine';
 import { getSave } from '../core/persistence';
-import { cardHTML } from '../ui/card';
+import { miniCardHTML } from '../ui/card';
 import { icon } from '../ui/icons';
 import { toast, updateShell } from '../ui/shell';
 
@@ -85,7 +85,7 @@ function gridHTML(): string {
   if (!slice.length) {
     return `<div class="empty-state">${icon('search', 'w-6 h-6')}<b>没有匹配的选手</b><span>换个关键词，或点“重置筛选”。</span><button class="btn ghost small" data-dex-reset>重置筛选</button></div>`;
   }
-  return `<div class="card-grid">${slice.map((p) => cardHTML(p, { owned: !!save.dex[p.id] })).join('')}</div>
+  return `<div class="card-grid dex-grid">${slice.map((p) => miniCardHTML(p, !!save.dex[p.id])).join('')}</div>
     ${list.length > state.limit ? `<button class="btn ghost block more-btn" data-dex-more>加载更多（剩余 ${list.length - state.limit}）</button>` : ''}`;
 }
 

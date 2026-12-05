@@ -51,14 +51,14 @@ function achHTML(): string {
     const p = achievementProgress(a, c);
     const pct = done ? 100 : Math.round((p.cur / Math.max(1, p.total)) * 100);
     return `<article class="ach-card ${done ? 'done' : ''}">
-      <span class="ach-icon">${icon(a.icon, 'w-5 h-5')}</span>
+      <span class="ach-icon">${icon(a.icon, 'w-6 h-6')}</span>
       <div class="ach-body">
-        <div class="ach-title"><b>${a.name}</b><span class="tier ${a.tier}">${a.tier}</span></div>
+        <div class="ach-title"><b>${a.name}</b><span class="ach-xp">${icon('spark', 'w-3 h-3')}经验 +${achievementXp(a)} 格</span></div>
         <p>${a.desc}</p>
         <div class="progress thin"><i style="width:${pct}%"></i></div>
-        <div class="ach-meta"><span>${p.cur}/${p.total}</span><span>${icon('spark', 'w-3 h-3')}+${achievementXp(a)} XP · ${a.gold} 金币</span></div>
+        <div class="ach-meta"><span>${icon('coins', 'w-3 h-3')}${a.gold} 金币</span></div>
       </div>
-      <span class="ach-state">${done ? icon('check', 'w-4 h-4') : ''}</span>
+      <span class="ach-state">${done ? icon('check', 'w-4 h-4') : `${p.cur}/${p.total}`}</span>
     </article>`;
   }).join('')}</div>`;
 }
@@ -103,11 +103,12 @@ export const trophiesView = {
     return `<div class="trophies">
       <header class="trophy-head">
         <div class="section-head tight">
-          <div><span class="eyebrow">TROPHIES / 奖杯</span><h1>成就与羁绊</h1></div>
+          <div><span class="eyebrow">TROPHIES / 奖杯</span><div class="trophy-title"><h1>奖杯</h1><b>${done} / ${ACHIEVEMENTS.length}</b></div></div>
           <span class="dex-pct">${pct}%</span>
         </div>
+        <p class="dex-sub">每条奖杯分好几档，越往后越难；达成即自动加经验，每升一级送一个宝箱。</p>
         <div class="progress big"><i style="width:${pct}%"></i></div>
-        <p class="dex-sub">已解锁 <b>${done}</b> / ${ACHIEVEMENTS.length} 项成就 · 已激活 ${save.lineups.length} / ${LINEUPS.length} 套阵容 · 每项成就奖励经验</p>
+        <p class="dex-sub">已解锁 <b>${done}</b> / ${ACHIEVEMENTS.length} 项成就 · 已激活 ${save.lineups.length} / ${LINEUPS.length} 套阵容</p>
       </header>
       <div class="seg-tabs scroll" role="tablist">
         ${FILTERS.map((f) => `<button class="seg ${filter === f.id ? 'active' : ''}" data-trophy-filter="${f.id}">${f.label}</button>`).join('')}

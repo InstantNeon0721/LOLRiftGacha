@@ -128,10 +128,10 @@ export function fmt(n: number): string {
 
 /* ───────────────────────────── 浮层 & Toast ───────────────────────────── */
 
-export function openOverlay(html: string, opts: { onClose?: () => void; wide?: boolean } = {}): void {
+export function openOverlay(html: string, opts: { onClose?: () => void; wide?: boolean; className?: string } = {}): void {
   const root = document.getElementById('overlay-root');
   if (!root) return;
-  root.innerHTML = `<div class="overlay-backdrop" data-close="1"><div class="overlay-panel ${opts.wide ? 'wide' : ''}" role="dialog" aria-modal="true">${html}</div></div>`;
+  root.innerHTML = `<div class="overlay-backdrop" data-close="1"><div class="overlay-panel ${opts.wide ? 'wide' : ''} ${opts.className ?? ''}" role="dialog" aria-modal="true">${html}</div></div>`;
   root.style.pointerEvents = 'auto';
   root.classList.add('open');
   const backdrop = root.querySelector<HTMLElement>('.overlay-backdrop');

@@ -1,7 +1,7 @@
-import { RARITY_META, ROLE_META, TEAMS, flagEmoji } from '../data/meta';
+import { ERA_META, RARITY_META, ROLE_META, TEAMS, flagEmoji } from '../data/meta';
 import { LINEUPS } from '../data/lineups';
 import { PLAYER_NUMBER, PLAYERS, getPlayer, getStats } from '../data/players';
-import type { Player, PlayerStats } from '../data/types';
+import type { Player, PlayerStats, Rarity } from '../data/types';
 import { getSave, patchSave } from '../core/persistence';
 import { isFavorite, toggleFavorite } from '../core/engine';
 import { closeOverlay, openOverlay, toast } from './shell';
@@ -173,14 +173,99 @@ export function cardHTML(player: Player, opts: CardOptions = {}): string {
   </article>`;
 }
 
-/* ───────────────────────────── 详情 ───────────────────────────── */
-
-function detailStatRows(stats: PlayerStats): string {
-  return STAT_LABELS.map((s) => {
-    const v = stats[s.key];
-    return `<div class="stat-row"><span>${s.label}</span><div class="stat-track"><i style="width:${v}%"></i></div><b>${v}</b></div>`;
-  }).join('');
+/** 图鉴三列小卡：满色稀有度底、OVR、星级、姓名与三项数据 */
+export function miniCardHTML(player: Player, owned: boolean): string {
+  const meta = RARITY_META[player.rarity];
+  const team = teamMeta(player.team);
+  const stats = getStats(player.id);
+  const num = String(PLAYER_NUMBER.get(player.id) ?? 0).padStart(3, '0');
+  const stars = '★'.repeat(meta.stars);
+  if (!owned) {
+    return `<button class="dcard is-locked r-${player.rarity}" data-player="${player.id}" style="--accent:${meta.color}" aria-label="未解锁的 ${player.region} ${ROLE_META[player.role].label}">
+      <div class="dc-top"><span>NO.${num}</span><span class="dc-rar">${player.rarity}</span></div>
+      <span class="dc-lock">${icon('lock', 'w-5 h-5')}</span>
+      <div class="dc-locked-info"><b>未解锁</b><span>${player.region} · ${ROLE_META[player.role].label}</span><small>SCOUT DRAFT</small></div>
+    </button>`;
+  }
+  return `<button class="dcard r-${player.rarity}" data-player="${player.id}" style="--accent:${meta.color}" aria-label="${player.name}，${player.ovr} OVR">
+    <div class="dc-top"><span>NO.${num}</span><span class="dc-rar">${player.rarity}</span></div>
+    <div class="dc-rating"><b>${player.ovr}</b><span>OVR</span></div>
+    <div class="dc-stars">${stars}</div>
+    <div class="dc-era">${ERA_META[player.era].short}</div>
+    <h4>${player.name}</h4>
+    <p>${team.short} · ${player.country}</p>
+    <div class="dc-stats">
+      <span><i>线</i>${stats.lane}</span>
+      <span><i>赛</i>${stats.major}</span>
+      <span><i>团</i>${stats.team}</span>
+    </div>
+  </button>`;
 }
+
+function statRarity(value: number): Rarity {
+  if (value >= 90) return 'UR';
+  if (value >= 82) return 'SSR';
+  if (value >= 72) return 'SR';
+  if (value >= 62) return 'R';
+  return 'N';
+}
+
+/** 大号展示卡：翻牌页与详情页共用 */
+export function showcaseHTML(player: Player, opts: { isNew?: boolean } = {}): string {
+  const meta = RARITY_META[player.rarity];
+  const team = teamMeta(player.team);
+  const stats = getStats(player.id);
+  const num = String(PLAYER_NUMBER.get(player.id) ?? 0).padStart(3, '0');
+  const stars = `${'★'.repeat(meta.stars)}<i>${'★'.repeat(5 - meta.stars)}</i>`;
+  const orbit = STAT_LABELS.map((s, i) => {
+    const value = stats[s.key];
+    const rar = statRarity(value);
+    return `<div class="orbit-item o${i}"><span>${s.label}</span><b>${value}</b><em class="mini-rar r-${rar}">${rar}</em></div>`;
+  }).join('');
+  const tags = [
+    `[${player.rarity}] ${ROLE_META[player.role].label}`,
+    `[${player.rarity}] ${player.region}`,
+    `[${player.rarity}] ${player.country}`,
+  ];
+  return `<article class="one-card-inner r-${player.rarity}" style="--accent:${meta.color};--soft:${meta.soft};--team:${team.color}">
+    <header class="one-top">
+      <div class="one-toprow">
+        <div class="one-topl"><span>NO.${num}</span>${opts.isNew ? '<span class="one-new">NEW!</span>' : ''}</div>
+        <div class="one-tools">
+          <button class="one-tool" data-act="wiki" data-player="${player.id}" title="Leaguepedia 词条" aria-label="Leaguepedia 词条">${icon('book', 'w-3 h-3')}</button>
+          <button class="one-tool" data-act="share" data-player="${player.id}" title="分享这张卡" aria-label="分享这张卡">${icon('share', 'w-3 h-3')}</button>
+          <button class="one-tool ${isFavorite(player.id) ? 'on' : ''}" data-act="fav" data-player="${player.id}" title="收藏" aria-label="收藏">${icon('heart', 'w-3 h-3')}</button>
+        </div>
+      </div>
+      <div class="one-headline">
+        <span class="one-ovr">${player.ovr}<small>OVR</small></span>
+        <div class="one-name"><strong>${player.name}</strong><span>${team.short} · ${player.country}</span></div>
+        <span class="one-flag">${flagEmoji(player.country)}</span>
+      </div>
+      <div class="one-subline">
+        <span class="one-rar">${player.rarity}</span>
+        <span class="one-stars">${stars}</span>
+        <span class="one-era">${ERA_META[player.era].label}</span>
+      </div>
+    </header>
+    <div class="one-body">
+      <div class="one-ident">${player.realName} · ${player.region} · ${ROLE_META[player.role].label}</div>
+      <div class="one-boxes">
+        <div><span>主要荣誉</span><b>${player.titles.length}</b></div>
+        <div><span>全池排名</span><b>${rankText(player.id)}</b></div>
+        <div><span>当前状态</span><b>${player.status === 'active' ? '现役' : '退役'}</b></div>
+      </div>
+      <div class="one-radar">
+        <div class="one-radar-svg">${radarHTML(stats)}</div>
+        ${orbit}
+      </div>
+      <div class="one-tags">${tags.map((t) => `<span>${t}</span>`).join('')}</div>
+      <div class="one-champs">招牌 · ${player.champs.slice(0, 3).join(' / ')}</div>
+    </div>
+  </article>`;
+}
+
+/* ───────────────────────────── 详情 ───────────────────────────── */
 
 export function openPlayerDetail(playerId: string): void {
   const player = getPlayer(playerId);
@@ -203,32 +288,33 @@ export function openPlayerDetail(playerId: string): void {
     return;
   }
 
-  const stats = getStats(player.id);
   const entry = save.dex[player.id];
-  const fav = isFavorite(player.id);
   const lineups = LINEUPS.filter((l) => l.requires.includes(player.id));
-  openOverlay(`<div class="detail">
-    <div class="detail-head"><span>PLAYER FILE / NO.${String(PLAYER_NUMBER.get(player.id) ?? 0).padStart(3, '0')}</span><button class="icon-btn tiny" data-close aria-label="关闭">${icon('x', 'w-4 h-4')}</button></div>
-    <div class="detail-scroll">
-      <div class="detail-card">${cardHTML(player, { big: true, owned: true, showActions: false, interactive: false })}</div>
-      <div class="detail-main">
-        <h2>${player.name}</h2>
-        <p class="detail-sub">${player.realName} · ${teamMeta(player.team).name} · ${player.region} · ${ROLE_META[player.role].label}</p>
-        <div class="detail-actions">
-          <button class="btn small ${fav ? 'primary' : 'ghost'}" data-act="fav" data-player="${player.id}">${icon('heart', 'w-4 h-4')}${fav ? '已收藏' : '收藏'}</button>
-          <button class="btn small ghost" data-act="share" data-player="${player.id}">${icon('share', 'w-4 h-4')}分享</button>
-          <button class="btn small ghost" data-act="wiki" data-player="${player.id}">${icon('external', 'w-4 h-4')}Wiki</button>
-        </div>
-        <div class="detail-radar">${radarHTML(stats, true)}<div class="detail-statlist">${detailStatRows(stats)}</div></div>
-        ${player.bio ? `<p class="detail-bio">${player.bio}</p>` : ''}
-        <section class="detail-section"><h3>主要荣誉</h3><ul>${player.titles.map((t) => `<li>${t}</li>`).join('') || '<li>暂无记录</li>'}</ul></section>
-        <section class="detail-section"><h3>招牌英雄</h3><div class="champ-row">${player.champs.map((c) => `<span>${c}</span>`).join('')}</div></section>
-        <section class="detail-section"><h3>相关阵容</h3><div class="lineup-links">${lineups.map((l) => `<span>${l.name}</span>`).join('') || '<span class="muted">暂无</span>'}</div></section>
-        <div class="detail-tags">${tagsFor(player).map((t) => `<span>${t}</span>`).join('')}</div>
-        <p class="detail-foot">持有 ${entry?.count ?? 1} 张 · 首次获得 ${entry ? new Date(entry.firstAt).toLocaleDateString('zh-CN') : '—'} · 数据截至 2024 赛季</p>
+  const num = String(PLAYER_NUMBER.get(player.id) ?? 0).padStart(3, '0');
+  openOverlay(`<div class="showcase-detail">
+    <div class="showcase-head"><span>PLAYER FILE / NO.${num}</span><button class="icon-btn tiny" data-close aria-label="关闭">${icon('x', 'w-4 h-4')}</button></div>
+    <div class="showcase-scroll">
+      <div class="showcase-card">${showcaseHTML(player)}</div>
+      <div class="showcase-tabs">
+        <span class="active">${ERA_META[player.era].short} · ${ERA_META[player.era].label}</span>
+        <span>${player.titles.length} 项荣誉</span>
+        <span>持有 ×${entry?.count ?? 1}</span>
       </div>
+      <button class="showcase-titles-btn" data-show-titles>${icon('list', 'w-4 h-4')}主要赛事前三战绩</button>
     </div>
-  </div>`, { wide: true });
+    <button class="showcase-close" data-close>关闭</button>
+    <div class="showcase-titles" hidden>
+      <div class="st-head"><b>主要赛事前三战绩</b><button class="icon-btn tiny" data-close-titles aria-label="关闭">${icon('x', 'w-4 h-4')}</button></div>
+      <ol>${(player.titles.length ? player.titles.slice(0, 3) : ['暂无冠军记录']).map((t, i) => `<li><span class="st-medal">${icon(i === 0 ? 'trophy' : 'medal', 'w-4 h-4')}</span><b>${t}</b><em>${teamMeta(player.team).short}</em></li>`).join('')}</ol>
+      ${player.bio ? `<p class="st-quote">「${player.bio}」</p>` : ''}
+      <div class="st-lineups"><span>相关阵容</span>${lineups.map((l) => `<em>${l.name}</em>`).join('') || '<em>暂无</em>'}</div>
+    </div>
+  </div>`, { wide: true, className: 'showcase-panel' });
+
+  const root = document.getElementById('overlay-root');
+  const pop = root?.querySelector<HTMLElement>('.showcase-titles');
+  root?.querySelector('[data-show-titles]')?.addEventListener('click', () => pop?.removeAttribute('hidden'));
+  root?.querySelector('[data-close-titles]')?.addEventListener('click', () => pop?.setAttribute('hidden', ''));
 }
 
 /* ───────────────────────────── 卡片交互 ───────────────────────────── */
