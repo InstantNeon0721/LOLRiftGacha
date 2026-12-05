@@ -1,0 +1,28 @@
+{
+  "name": "riftgacha",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "RiftGacha —— 开源的英雄联盟职业选手抽卡收藏游戏",
+  "license": "MIT",
+  "keywords": [
+    "gacha",
+    "league-of-legends",
+    "typescript",
+    "vite",
+    "fan-project"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.1.7"
+  }
+}

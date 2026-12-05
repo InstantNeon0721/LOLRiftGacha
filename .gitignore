@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.vite/
+*.local
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# QA 与本地浏览器数据
+.shots/
+.chrome-data*/
+*.tsbuildinfo
+

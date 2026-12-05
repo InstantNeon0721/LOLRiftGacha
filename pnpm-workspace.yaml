@@ -1,0 +1,8 @@
+nodeLinker: hoisted
+shamefullyHoist: true
+onlyBuiltDependencies:
+  - esbuild
+# esbuild 的平台二进制由 optionalDependencies 提供；即使跳过 postinstall 也能构建。
+# CI 下 pnpm 默认把“被忽略的构建脚本”视为错误，这里显式放宽。
+strictDepBuilds: false
+verifyDepsBeforeRun: false
