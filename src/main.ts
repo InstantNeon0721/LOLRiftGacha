@@ -1,6 +1,6 @@
 import './styles.css';
 import { loadSave, getSave, onSaveChange, patchSave } from './core/persistence';
-import { claimLevelChest } from './core/engine';
+import { claimLevelChest, settle } from './core/engine';
 import { setSoundEnabled, sfx } from './core/sounds';
 import { renderShell, setActiveRoute, setPackDock, toast, updateShell, type RouteName } from './ui/shell';
 import { handleCardAction, openPlayerDetail } from './ui/card';
@@ -99,8 +99,12 @@ function boot(): void {
   const save = getSave();
   document.body.classList.toggle('reduce-motion', save.settings.reduceMotion);
   setSoundEnabled(save.settings.sound);
+  const settled = settle();
   renderShell();
   renderRoute();
+  if (settled.lineups.length) {
+    toast(`新羁绊解锁 ×${settled.lineups.length}，奖励已发放`, 'gold');
+  }
 
   window.addEventListener('hashchange', renderRoute);
   document.addEventListener('click', onClick);

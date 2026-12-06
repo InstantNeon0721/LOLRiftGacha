@@ -7,19 +7,35 @@ import {
   type AchievementCategory,
   type AchievementCtx,
 } from '../data/achievements';
-import { LINEUPS } from '../data/lineups';
+import {
+  LINEUPS,
+  LINEUP_CATEGORY_META,
+  LINEUP_CATEGORY_ORDER,
+  type LineupDef,
+} from '../data/lineups';
 import { getPlayer } from '../data/players';
 import { ownsPlayer } from '../data/versions';
 import { getSave } from '../core/persistence';
 import { icon } from '../ui/icons';
 import { updateShell } from '../ui/shell';
 
-type TrophyFilter = 'all' | 'near' | AchievementCategory;
+type TrophyFilter =
+  | 'all'
+  | 'near'
+  | 'done'
+  | 'todo'
+  | 'lineup'
+  | AchievementCategory;
 
 const FILTERS: { id: TrophyFilter; label: string }[] = [
   { id: 'all', label: '全部' },
   { id: 'near', label: '快达成' },
-  ...Object.entries(ACHIEVEMENT_CATEGORY_LABELS).map(([id, label]) => ({ id: id as AchievementCategory, label })),
+  { id: 'done', label: '已达成' },
+  { id: 'todo', label: '未达成' },
+  { id: 'lineup', label: '阵容羁绊' },
+  ...Object.entries(ACHIEVEMENT_CATEGORY_LABELS)
+    .filter(([id]) => id !== 'lineup')
+    .map(([id, label]) => ({ id: id as AchievementCategory, label })),
 ];
 
 let filter: TrophyFilter = 'all';
@@ -29,27 +45,60 @@ function ctx(): AchievementCtx {
   return { save, dexCount: Object.keys(save.dex).length, activeLineups: save.lineups.length };
 }
 
-function nearRatio(id: string): number {
-  return achievementProgress(ACHIEVEMENTS.find((a) => a.id === id)!, ctx()).cur /
-    Math.max(1, achievementProgress(ACHIEVEMENTS.find((a) => a.id === id)!, ctx()).total);
+function achievementRatio(id: string): number {
+  const def = ACHIEVEMENTS.find((a) => a.id === id);
+  if (!def) return 0;
+  const p = achievementProgress(def, ctx());
+  return p.cur / Math.max(1, p.total);
 }
 
-function achHTML(): string {
-  const c = ctx();
-  const save = c.save;
-  let list = ACHIEVEMENTS.slice();
+function achievementsFor(): typeof ACHIEVEMENTS {
+  const save = getSave();
+  if (filter === 'lineup') return [];
   if (filter === 'near') {
-    list = list.filter((a) => !save.achievements[a.id] && (a.progress ? nearRatio(a.id) >= 0.5 : false));
-  } else if (filter !== 'all') {
-    list = list.filter((a) => achievementCategory(a) === filter);
+    return ACHIEVEMENTS.filter((a) => !save.achievements[a.id] && (a.progress ? achievementRatio(a.id) >= 0.5 : false));
   }
-  if (filter === 'lineup') return lineupHTML();
+  if (filter === 'done') return ACHIEVEMENTS.filter((a) => !!save.achievements[a.id]);
+  if (filter === 'todo') return ACHIEVEMENTS.filter((a) => !save.achievements[a.id]);
+  if (filter === 'all') return ACHIEVEMENTS.slice();
+  return ACHIEVEMENTS.filter((a) => achievementCategory(a) === filter);
+}
+
+function ownedCount(l: LineupDef): number {
+  const dex = getSave().dex;
+  return l.requiredPlayers.filter((id) => ownsPlayer(dex, id)).length;
+}
+
+function lineupsFor(): LineupDef[] {
+  const save = getSave();
+  let list = LINEUPS.slice();
+  if (filter === 'done') list = list.filter((l) => save.lineups.includes(l.id));
+  else if (filter === 'todo') list = list.filter((l) => !save.lineups.includes(l.id));
+  else if (filter === 'near') {
+    list = list.filter((l) => {
+      const total = l.requiredPlayers.length;
+      const owned = ownedCount(l);
+      return !save.lineups.includes(l.id) && owned < total && owned >= Math.max(2, Math.ceil(total * 0.6));
+    });
+  } else if (filter !== 'lineup' && filter !== 'all') {
+    list = [];
+  }
+  return list;
+}
+
+function isCategoryFilter(): boolean {
+  return filter !== 'all' && filter !== 'near' && filter !== 'done' && filter !== 'todo' && filter !== 'lineup';
+}
+
+function achSectionHtml(): string {
+  const list = achievementsFor();
   if (!list.length) {
     return `<div class="empty-state">${icon('check', 'w-6 h-6')}<b>这一类已经全部完成</b><span>去开包或看看其他分类。</span></div>`;
   }
+  const save = getSave();
   return `<div class="ach-list">${list.map((a) => {
     const done = !!save.achievements[a.id];
-    const p = achievementProgress(a, c);
+    const p = achievementProgress(a, ctx());
     const pct = done ? 100 : Math.round((p.cur / Math.max(1, p.total)) * 100);
     return `<article class="ach-card ${done ? 'done' : ''}">
       <span class="ach-icon">${icon(a.icon, 'w-6 h-6')}</span>
@@ -64,36 +113,85 @@ function achHTML(): string {
   }).join('')}</div>`;
 }
 
-function lineupHTML(): string {
+function lineupCardHtml(l: LineupDef): string {
   const save = getSave();
-  const list = LINEUPS.filter((l) => {
-    if (filter !== 'near') return true;
-    const owned = l.requires.filter((id) => ownsPlayer(save.dex, id)).length;
-    return !save.lineups.includes(l.id) && owned >= 3;
-  });
-  if (!list.length) return `<div class="empty-state">${icon('trophy', 'w-6 h-6')}<b>暂无接近完成的阵容</b><span>先收集同一套阵容的 3 位以上选手。</span></div>`;
-  return `<div class="lineup-list">${list.map((l) => {
-    const owned = l.requires.filter((id) => ownsPlayer(save.dex, id)).length;
-    const done = save.lineups.includes(l.id);
-    return `<article class="lineup-card ${done ? 'done' : ''}" style="--lineup:${l.color}">
-      <div class="lineup-top"><span class="lineup-tag">${l.tag}</span><span class="lineup-state">${done ? '已激活' : `${owned}/${l.requires.length}`}</span></div>
-      <b>${l.name}</b>
-      <small>${l.subtitle}</small>
-      <div class="lineup-members">
-        ${l.requires.map((id) => {
-          const p = getPlayer(id);
-          const has = ownsPlayer(save.dex, id);
-          return `<button class="lu-member ${has ? 'owned' : ''}" ${has ? `data-player="${id}"` : 'disabled'} title="${p?.name ?? id}">
-            <span>${has ? (p?.name.slice(0, 2).toUpperCase() ?? '??') : '?'}</span>
-            <i>${p?.role ?? ''}</i>
-            ${has ? `<em>${icon('check', 'w-3 h-3')}</em>` : ''}
-          </button>`;
-        }).join('')}
+  const owned = ownedCount(l);
+  const done = save.lineups.includes(l.id);
+  const missing = l.requiredPlayers.length - owned;
+  const cat = LINEUP_CATEGORY_META[l.category];
+  const chips = l.requiredPlayers.map((id) => {
+    const p = getPlayer(id);
+    const name = p?.name ?? id;
+    const role = p?.role ?? '';
+    const has = ownsPlayer(save.dex, id);
+    const inner = `<i>${role}</i>${name}${has ? icon('check', 'w-2.5 h-2.5') : ''}`;
+    return has
+      ? `<button type="button" class="lu-chip owned" data-player="${id}" title="${name} · 已拥有">${inner}</button>`
+      : `<span class="lu-chip missing" title="${name} · 未拥有">${inner}</span>`;
+  }).join('');
+  return `<article class="lineup-card ${done ? 'done' : ''}" style="--lineup:${l.color};--cat:${cat.color}">
+    <div class="lineup-top">
+      <span class="lineup-cat">${cat.label}</span>
+      <span class="lineup-tag">${l.tag}</span>
+      <span class="lineup-state">${done ? '已达成' : `${owned} / ${l.requiredPlayers.length}`}</span>
+    </div>
+    <div class="lineup-title"><b>${l.name}</b><small>${l.subtitle}</small></div>
+    <p class="lineup-desc">${l.desc}</p>
+    <div class="lineup-members">${chips}</div>
+    <div class="lineup-progress">
+      <div class="progress"><i style="width:${(owned / l.requiredPlayers.length) * 100}%"></i></div>
+      <span>${done ? '已集齐' : `还差 ${missing} 人`}</span>
+    </div>
+    <p class="lineup-reward">
+      ${icon('coins', 'w-3.5 h-3.5')}${l.gold} 金币
+      · ${icon('gem', 'w-3.5 h-3.5')}${l.essence} 精粹
+      · ${icon('spark', 'w-3.5 h-3.5')}${l.xp} XP
+      ${done ? ' · 奖励已发放' : ''}
+    </p>
+  </article>`;
+}
+
+function lineupsSectionHtml(): string {
+  const list = lineupsFor();
+  if (!list.length) {
+    return `<div class="empty-state">${icon('trophy', 'w-6 h-6')}<b>暂时没有符合条件的阵容</b><span>去开包，把同一套阵容的选手凑齐。</span></div>`;
+  }
+  const save = getSave();
+  const groups = LINEUP_CATEGORY_ORDER.map((cat) => ({
+    cat,
+    defs: list.filter((l) => l.category === cat && (filter !== 'near' || true)),
+  })).filter((g) => g.defs.length);
+  return groups.map((g) => {
+    const meta = LINEUP_CATEGORY_META[g.cat];
+    const done = g.defs.filter((l) => save.lineups.includes(l.id)).length;
+    return `<section class="lineup-group">
+      <div class="lineup-group-head">
+        <span class="lineup-cat">${meta.label}</span>
+        <b>${g.defs.length} 套</b>
+        <small>${done} / ${g.defs.length} 已达成</small>
       </div>
-      <div class="progress"><i style="width:${(owned / l.requires.length) * 100}%"></i></div>
-      <p class="lineup-reward">${icon('coins', 'w-3.5 h-3.5')}${l.gold} 金币 · ${icon('spark', 'w-3.5 h-3.5')}200 XP${done ? ' · 已发放' : ''}</p>
-    </article>`;
-  }).join('')}</div>`;
+      <div class="lineup-list">${g.defs.map(lineupCardHtml).join('')}</div>
+    </section>`;
+  }).join('');
+}
+
+function bodyHtml(): string {
+  const isCategory = isCategoryFilter();
+  const showAch = filter !== 'lineup';
+  const showLineups = !isCategory;
+  const achCount = achievementsFor().length;
+  const lineupCount = lineupsFor().length;
+  return `
+    ${showAch ? `
+      <section class="trophy-section">
+        <div class="section-head tight"><div><span class="eyebrow">ACHIEVEMENTS</span><h2>成就</h2></div><span class="dex-pct">${achCount} 项</span></div>
+        ${achSectionHtml()}
+      </section>` : ''}
+    ${showLineups ? `
+      <section class="trophy-section">
+        <div class="section-head tight"><div><span class="eyebrow">LINEUPS</span><h2>阵容羁绊</h2></div><span class="dex-pct">${lineupCount} 套</span></div>
+        ${lineupsSectionHtml()}
+      </section>` : ''}`;
 }
 
 export const trophiesView = {
@@ -114,18 +212,20 @@ export const trophiesView = {
       <div class="seg-tabs scroll" role="tablist">
         ${FILTERS.map((f) => `<button class="seg ${filter === f.id ? 'active' : ''}" data-trophy-filter="${f.id}">${f.label}</button>`).join('')}
       </div>
-      <div data-trophy-list>${achHTML()}</div>
+      <div data-trophy-list>${bodyHtml()}</div>
     </div>`;
   },
 
   mount(root: HTMLElement): void {
-    const list = root.querySelector<HTMLElement>('[data-trophy-list]');
+    if (root.dataset.trophyBound === '1') return;
+    root.dataset.trophyBound = '1';
     root.addEventListener('click', (e) => {
       const tab = (e.target as HTMLElement).closest<HTMLElement>('[data-trophy-filter]');
       if (!tab?.dataset.trophyFilter) return;
       filter = tab.dataset.trophyFilter as TrophyFilter;
       root.querySelectorAll<HTMLElement>('[data-trophy-filter]').forEach((el) => el.classList.toggle('active', el.dataset.trophyFilter === filter));
-      if (list) list.innerHTML = achHTML();
+      const list = root.querySelector<HTMLElement>('[data-trophy-list]');
+      if (list) list.innerHTML = bodyHtml();
       updateShell();
     });
   },

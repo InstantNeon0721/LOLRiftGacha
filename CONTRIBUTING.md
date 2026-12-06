@@ -68,7 +68,7 @@ pnpm build
 ## 卡包 / 阵容 / 成就
 
 - 卡包：`src/data/packs.ts`，`odds` 的键必须覆盖五种稀有度，`cards` 为单包张数；`guarantee` 为包内保底，`level` 为解锁等级，`source` 区分市场 / 工坊 / 等级 / 奖励。
-- 阵容：`src/data/lineups.ts`，`requires` 使用选手 `id`，成员按 `ROLE_ORDER` 展示；激活奖励金币 + 200 经验。
+- 阵容：`src/data/lineups.ts`，使用 `requiredPlayers`（选手 `id`）与 `category`（S赛冠军 / MSI冠军 / 经典搭档 / 主题羁绊）、`xp` 奖励；新增或修改后运行 `pnpm validate:lineups`，脚本会打包真实 `PLAYERS` 校验每个 id 是否在卡池、分类/xp/重复成员是否合法。
 - 成就：`src/data/achievements.ts`，实现 `check(ctx)` 与可选的 `progress(ctx)`，奖励为金币 + 经验（铜 40 / 银 80 / 金 150），并补充 `AchievementCategory` 分类。
 
 ## 代码约定

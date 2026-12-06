@@ -173,11 +173,13 @@ function grantLineups(save: SaveData): LineupDef[] {
   const unlocked: LineupDef[] = [];
   for (const lineup of LINEUPS) {
     if (save.lineups.includes(lineup.id)) continue;
-    if (!lineup.requires.every((id) => ownsPlayer(save.dex, id))) continue;
+    if (!lineup.requiredPlayers.every((id) => ownsPlayer(save.dex, id))) continue;
     save.lineups.push(lineup.id);
     save.gold += lineup.gold;
+    save.essence += lineup.essence;
     save.stats.goldEarned += lineup.gold;
-    addXp(save, LINEUP_XP);
+    save.stats.essenceEarned += lineup.essence;
+    addXp(save, lineup.xp || LINEUP_XP);
     unlocked.push(lineup);
   }
   return unlocked;

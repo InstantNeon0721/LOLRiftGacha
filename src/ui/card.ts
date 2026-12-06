@@ -368,7 +368,7 @@ export function openPlayerDetail(idOrVersionId: string): void {
 
   const version = ownedVersions.some((v) => v.id === current.id) ? current : ownedVersions[ownedVersions.length - 1]!;
   const entry = save.dex[version.id];
-  const lineups = LINEUPS.filter((l) => l.requires.includes(player.id));
+  const lineups = LINEUPS.filter((l) => l.requiredPlayers.includes(player.id));
   const tabs = versions.map((v) => {
     const owned = !!save.dex[v.id];
     return `<button class="sv-tab ${v.id === version.id ? 'on' : ''}" ${owned ? `data-version-jump="${v.id}"` : 'disabled'} title="${v.year} ${owned ? '' : '未拥有'}">${v.year}</button>`;
