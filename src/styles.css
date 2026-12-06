@@ -2155,3 +2155,337 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 .workshop-side .text-link { display: inline-flex; align-items: center; gap: 3px; font: 700 9px var(--mono); }
 .workshop:not(.open) { padding-bottom: 12px; }
 .workshop:not(.open) h2 { font-size: 26px; }
+
+/* ══════════════════════════════════════════════════════════════
+   开包仪式感 / 收藏级 UR·SSR 质感
+   ══════════════════════════════════════════════════════════════ */
+
+.reveal-screen { overflow-x: hidden; }
+
+/* ── 撕拉条：进度、错位撕裂、蓄力震动、光爆 ── */
+.reveal-screen.tearing .tear-stage { perspective: 900px; }
+.tear-pack.tearing { overflow: visible; filter: brightness(1.08); }
+.tear-pack.tearing .tear-pack-face { animation: packCharge .62s cubic-bezier(.22, .8, .3, 1) both; }
+.tear-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  z-index: 5;
+  background: linear-gradient(155deg, var(--pack, #7a4bb5), color-mix(in srgb, var(--pack, #7a4bb5) 72%, #1b1713));
+  border-bottom: 1px solid rgba(255, 255, 255, .18);
+  transform-origin: 8% 0;
+  transition: transform .55s cubic-bezier(.18, .82, .24, 1), opacity .55s ease;
+  pointer-events: none;
+}
+.tear-strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(118deg, transparent 0 9px, rgba(255, 255, 255, .06) 9px 10px);
+  opacity: .55;
+}
+.tear-pack.tearing .tear-strip { transform: translate(22px, -30px) rotate(-7deg); opacity: 0; }
+.tear-pack.tearing .tear-knob { opacity: 0; transition: opacity .18s; }
+.tear-pack.tearing .tear-line b { width: 100% !important; }
+.tear-pack.tearing .tear-burst {
+  opacity: 1;
+  animation: tearBurst .66s .08s cubic-bezier(.16, .7, .3, 1) both;
+}
+.tear-line { top: 11px; left: 8%; right: 8%; z-index: 2; }
+.tear-line b {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: calc(var(--tear, 0) * 100%);
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f2c94c, #fff3b0);
+  box-shadow: 0 0 10px rgba(242, 201, 76, .8);
+  transition: width .08s linear;
+}
+.tear-knob { top: 1px; left: calc(8% + var(--dx, 0px)); z-index: 7; }
+.tp-count { top: 4px; right: 6px; z-index: 8; background: rgba(0, 0, 0, .32); }
+.tear-burst {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  z-index: 4;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff 0 16%, #ffe9a8 28%, rgba(255, 214, 102, .45) 48%, transparent 70%);
+  box-shadow: 0 0 30px 10px rgba(255, 214, 102, .55), 0 0 70px 26px rgba(255, 214, 102, .22);
+}
+.reveal-screen.tear-flash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 206, 96, .42), rgba(255, 138, 40, .12) 30%, transparent 58%);
+  mix-blend-mode: screen;
+  animation: tearFlash .38s ease-out both;
+}
+@keyframes packCharge {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  18% { transform: translate(-4px, 1px) rotate(-.5deg); }
+  36% { transform: translate(5px, -2px) rotate(.6deg); }
+  54% { transform: translate(-3px, 2px) rotate(-.4deg); }
+  72% { transform: translate(2px, -1px) rotate(.25deg); }
+}
+@keyframes tearBurst {
+  0% { transform: scale(.3); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: scale(7); opacity: 0; }
+}
+@keyframes tearFlash {
+  0% { opacity: 0; }
+  16% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ── SSR / UR 出卡预告：边缘光束 + 光核 ── */
+.one-stage { position: relative; isolation: isolate; }
+.one-card { z-index: 3; }
+.one-aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(720px, 170vw);
+  height: min(720px, 170vw);
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+}
+.one-aura-core {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 228, 151, .34), rgba(255, 176, 61, .1) 45%, transparent 70%);
+  filter: blur(10px);
+  transform: scale(.55);
+}
+.one-aura i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 64%;
+  transform-origin: 50% 0;
+  transform: rotate(var(--a, 0deg)) translateY(0) scaleY(.12);
+  background: linear-gradient(180deg, rgba(255, 231, 164, 0), rgba(255, 214, 102, .95) 38%, rgba(255, 255, 255, .95));
+  box-shadow: 0 0 8px rgba(255, 214, 102, .75);
+  opacity: 0;
+}
+.one-aura i::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff8dc;
+  box-shadow: 0 0 12px 4px rgba(255, 214, 102, .8);
+  transform: translateX(-50%);
+}
+.one-sparks {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, .9));
+  box-shadow:
+    0 -282px 0 rgba(255, 255, 255, .95),
+    192px -206px 0 #ffd166,
+    206px 194px 0 #ff8ac0,
+    0 286px 0 #7cf2c8,
+    -198px 202px 0 #ffd166,
+    -206px -198px 0 #3ec5ff,
+    148px 0 0 #ffffff,
+    -154px 0 0 #c9a6ff;
+}
+.one-stage.burst .one-sparks { animation: sparkRing .9s ease-out both; }
+@keyframes sparkRing {
+  0% { transform: scale(.45); opacity: 0; }
+  20% { opacity: 1; }
+  70% { opacity: .85; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+.one-aura.r-UR i {
+  background: linear-gradient(180deg, transparent, rgba(255, 95, 145, .9) 34%, rgba(255, 214, 102, .95) 54%, rgba(93, 255, 176, .9) 72%, transparent);
+}
+.one-aura.r-UR .one-aura-core {
+  background: radial-gradient(circle, rgba(255, 255, 255, .24), rgba(255, 92, 142, .2) 34%, rgba(162, 89, 255, .12) 55%, transparent 72%);
+}
+.one-stage.burst .one-aura { opacity: 1; }
+.one-stage.burst .one-aura-core { animation: teaseCore .95s ease-out both; }
+.one-stage.burst .one-aura i { animation: teaseBeam .95s cubic-bezier(.15, .7, .25, 1) both; animation-delay: calc(var(--i) * 8ms); }
+.one-stage.tease-SSR .one-card { animation: teaseCardGold 1.25s ease-out both; }
+.one-stage.tease-UR .one-card { animation: teaseCardHolo 1.35s ease-out both; }
+@keyframes teaseCardGold {
+  0%, 100% { box-shadow: 4px 4px 0 var(--ink), 0 0 0 0 rgba(255, 214, 102, 0); }
+  22% { box-shadow: 4px 4px 0 var(--ink), 0 0 0 2px #ffe9a8, 0 0 38px 8px rgba(255, 196, 71, .55); }
+  60% { box-shadow: 4px 4px 0 var(--ink), 0 0 0 1px #f4c45e, 0 0 22px 2px rgba(255, 196, 71, .28); }
+}
+@keyframes teaseCardHolo {
+  0%, 100% { box-shadow: 4px 4px 0 var(--ink), 0 0 0 0 rgba(255, 92, 142, 0); }
+  20% { box-shadow: 4px 4px 0 var(--ink), 0 0 0 2px #fff, 0 0 42px 10px rgba(255, 92, 142, .42), 0 0 72px 18px rgba(62, 197, 255, .24); }
+  55% { box-shadow: 4px 4px 0 var(--ink), 0 0 0 1px rgba(255, 255, 255, .9), 0 0 28px 6px rgba(162, 89, 255, .3); }
+}
+@keyframes teaseCore {
+  0% { transform: scale(.45); opacity: .2; }
+  30% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1.3); opacity: .5; }
+}
+@keyframes teaseBeam {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(-4%) scaleY(.15); }
+  22% { opacity: .95; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-28%) scaleY(1); }
+}
+
+/* ── 大卡：UR 全息 / SSR 鎏金，流光层不影响文字 ── */
+.one-card-inner { overflow: hidden; isolation: isolate; }
+.one-top, .one-body { position: relative; z-index: 2; }
+.one-holo, .one-glare, .one-gold {
+  position: absolute;
+  inset: -22%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.one-holo {
+  background: linear-gradient(106deg, transparent 30%, rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, .08) 52%, transparent 64%);
+  transform: translateX(-130%) skewX(-9deg);
+  mix-blend-mode: screen;
+  opacity: .6;
+  animation: holoSweep 5.4s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+.one-glare {
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 28%), rgba(255, 255, 255, .42), rgba(255, 255, 255, .09) 28%, transparent 56%);
+  mix-blend-mode: soft-light;
+  opacity: .75;
+}
+.one-gold {
+  background: linear-gradient(108deg, transparent 34%, rgba(255, 235, 170, .65) 47%, rgba(255, 196, 71, .2) 53%, transparent 64%);
+  transform: translateX(-130%) skewX(-8deg);
+  mix-blend-mode: screen;
+  opacity: .55;
+  animation: goldSweep 4.2s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+.one-card-inner.r-UR { animation: urBreathe 5.2s ease-in-out infinite; }
+.one-card-inner.r-SSR {
+  box-shadow: 0 0 0 2px #f4c45e, 0 0 26px rgba(217, 119, 6, .38);
+}
+.one-card-inner.r-SSR .one-stars { text-shadow: 0 0 9px rgba(255, 214, 102, .9); }
+.one-card-inner.r-UR::before, .one-card-inner.r-SSR::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 2px;
+  border-radius: 16px;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.one-card-inner.r-UR::before {
+  background: conic-gradient(from 0deg, #ff8a4c, #ff4f8b, #b15cff, #3ec5ff, #5dffb0, #ffd166, #ff8a4c);
+  animation: urBorder 6s linear infinite;
+  opacity: .95;
+}
+.one-card-inner.r-SSR::before {
+  background: linear-gradient(125deg, #fff1bd, #d97706 28%, #8a4b12 48%, #ffd166 68%, #fff1bd);
+  background-size: 220% 100%;
+  animation: goldBorder 3.8s linear infinite;
+}
+@keyframes holoSweep {
+  0%, 52% { transform: translateX(-130%) skewX(-9deg); }
+  78%, 100% { transform: translateX(130%) skewX(-9deg); }
+}
+@keyframes goldSweep {
+  0%, 46% { transform: translateX(-130%) skewX(-8deg); }
+  74%, 100% { transform: translateX(130%) skewX(-8deg); }
+}
+@keyframes urBreathe {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 0 24px rgba(162, 89, 255, .35); }
+  50% { box-shadow: 0 0 0 2px #fff, 0 0 42px rgba(255, 92, 142, .5), 0 0 72px rgba(62, 197, 255, .22); }
+}
+@keyframes urBorder { to { filter: hue-rotate(360deg); } }
+@keyframes goldBorder { to { background-position: 220% 0; } }
+
+/* 详情 UR 大卡的 3D 视差（仅由 JS 在非 reduce-motion 下启用） */
+.showcase-card { perspective: 1000px; touch-action: pan-y; }
+.showcase-scroll { overflow-x: hidden; }
+.showcase-card .one-card-inner.r-UR {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .24s ease;
+  will-change: transform;
+}
+.showcase-card .one-card-inner.r-UR.tilting { transition: transform .06s linear; }
+
+/* ── 图鉴缩略卡同步 ── */
+.dcard > * { position: relative; z-index: 1; }
+.dcard.r-UR:not(.is-locked), .dcard.r-SSR:not(.is-locked) { isolation: isolate; }
+.dcard.r-UR:not(.is-locked)::after, .dcard.r-SSR:not(.is-locked)::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: 0;
+  pointer-events: none;
+  transform: translateX(-130%) rotate(9deg);
+  background: linear-gradient(106deg, transparent 34%, rgba(255, 255, 255, .36) 47%, transparent 58%);
+  animation: dcardSweep 4.8s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+.dcard.r-UR:not(.is-locked)::after {
+  background: linear-gradient(106deg, transparent 32%, rgba(255, 255, 255, .42) 44%, rgba(255, 166, 220, .38) 50%, transparent 62%);
+  animation-name: dcardHolo;
+  animation-duration: 3.4s;
+}
+.dcard.r-SSR:not(.is-locked)::after {
+  background: linear-gradient(106deg, transparent 34%, rgba(255, 224, 145, .5) 47%, transparent 58%);
+  animation-duration: 4.1s;
+}
+.dcard.r-UR:not(.is-locked) {
+  border-color: #fff;
+  animation: dcardBreathe 4.8s ease-in-out infinite;
+}
+.dcard.r-SSR:not(.is-locked) {
+  border-color: #f4c45e;
+  box-shadow: 0 0 0 1px rgba(255, 241, 189, .65), 0 0 16px rgba(217, 119, 6, .38);
+}
+.dcard.r-UR:not(.is-locked) .dc-rar { border-color: rgba(255, 255, 255, .8); }
+@keyframes dcardSweep {
+  0%, 55% { transform: translateX(-130%) rotate(9deg); }
+  82%, 100% { transform: translateX(130%) rotate(9deg); }
+}
+@keyframes dcardHolo {
+  0%, 42% { transform: translateX(-130%) rotate(9deg); filter: hue-rotate(0deg); }
+  72% { filter: hue-rotate(80deg); }
+  88%, 100% { transform: translateX(130%) rotate(9deg); filter: hue-rotate(140deg); }
+}
+@keyframes dcardBreathe {
+  0%, 100% { box-shadow: 0 2px 0 var(--ink), 0 0 14px rgba(162, 89, 255, .35); }
+  50% { box-shadow: 0 2px 0 var(--ink), 0 0 26px rgba(62, 197, 255, .45); }
+}
+
+/* 减少动态效果：保留静态层级，关闭扫光/呼吸/视差 */
+body.reduce-motion .one-holo,
+body.reduce-motion .one-gold,
+body.reduce-motion .one-glare,
+body.reduce-motion .one-aura,
+body.reduce-motion .dcard::after { display: none !important; }
+body.reduce-motion .showcase-card .one-card-inner.r-UR { transform: none !important; }

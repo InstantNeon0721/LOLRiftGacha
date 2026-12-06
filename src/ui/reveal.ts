@@ -74,6 +74,8 @@ export function startPackOpening(packId: PackId, opts: RevealOptions = {}): void
 
   /* ── 撕包拖拽 ── */
   const packEl = screen.querySelector<HTMLElement>('[data-tear-pack]');
+  const TEAR_MAX = 128;
+  const TEAR_TRIGGER = 118;
   let dragging = false;
   let startX = 0;
   let dx = 0;
@@ -83,7 +85,15 @@ export function startPackOpening(packId: PackId, opts: RevealOptions = {}): void
     if (opened) return;
     opened = true;
     sfx.tear();
-    packEl?.classList.add('torn');
+    packEl?.style.setProperty('--tear', '1');
+    packEl?.classList.add('tearing');
+    screen.classList.add('tearing');
+    // 蓄力震动 + 沿虚线错位撕裂 → 光效迸发 → 再进入翻牌
+    later(() => {
+      sfx.tearBurst();
+      screen.classList.add('tear-flash');
+      packEl?.classList.add('torn');
+    }, 430);
     later(() => {
       const res = openPack(packId, count);
       if (!res.ok) {
@@ -93,7 +103,7 @@ export function startPackOpening(packId: PackId, opts: RevealOptions = {}): void
       }
       sfx.open();
       renderCards(res.outcome);
-    }, 320);
+    }, 690);
   };
 
   packEl?.addEventListener('pointerdown', (e) => {
@@ -106,9 +116,10 @@ export function startPackOpening(packId: PackId, opts: RevealOptions = {}): void
   });
   packEl?.addEventListener('pointermove', (e) => {
     if (!dragging) return;
-    dx = Math.max(0, Math.min(170, e.clientX - startX));
+    dx = Math.max(0, Math.min(TEAR_MAX, e.clientX - startX));
     packEl.style.setProperty('--dx', `${dx}px`);
-    if (dx > 118) {
+    packEl.style.setProperty('--tear', String(Math.min(1, dx / TEAR_MAX)));
+    if (dx >= TEAR_TRIGGER) {
       dragging = false;
       packEl.classList.remove('dragging');
       open();
@@ -119,6 +130,7 @@ export function startPackOpening(packId: PackId, opts: RevealOptions = {}): void
     dragging = false;
     packEl?.classList.remove('dragging');
     packEl?.style.setProperty('--dx', '0px');
+    packEl?.style.setProperty('--tear', '0');
   };
   packEl?.addEventListener('pointerup', endDrag);
   packEl?.addEventListener('pointercancel', endDrag);
@@ -130,7 +142,9 @@ export function startPackOpening(packId: PackId, opts: RevealOptions = {}): void
     const packed = Math.max(1, Math.floor(cards.length / pack!.cards));
     let index = 0;
     let ended = false;
+    let stageSeq = 0;
 
+    screen.classList.remove('tearing', 'tear-flash');
     screen.classList.add('cards-mode');
     screen.innerHTML = `
       <div class="reveal-head">
@@ -139,7 +153,7 @@ export function startPackOpening(packId: PackId, opts: RevealOptions = {}): void
           <div class="rh-dots" data-reveal-dots>${dotsHTML(cards, 0)}</div>
         </div>
         <span class="rh-xp">${icon('bolt', 'w-3 h-3')}经验 +${outcome.xpGained} 格</span>
-        <button class="rh-skip" data-reveal-skip>跳过</button>
+        <button class="rh-skip" data-reveal-skip>${packed > 1 ? '全部收下' : '跳过'}</button>
         <button class="icon-btn tiny" data-reveal-close aria-label="关闭">${icon('x', 'w-4 h-4')}</button>
       </div>
       <div class="one-stage" data-one-stage></div>`;
@@ -175,6 +189,16 @@ export function startPackOpening(packId: PackId, opts: RevealOptions = {}): void
       const card = cards[index]!;
       const stage = screen.querySelector<HTMLElement>('[data-one-stage]');
       if (!stage) return;
+      const seq = ++stageSeq;
+      const tease = RARITY_RANK[card.rarity] >= 3;
+      stage.classList.remove('tease-UR', 'tease-SSR');
+      if (tease) stage.classList.add(`tease-${card.rarity}`);
+      const aura = tease
+        ? `<div class="one-aura r-${card.rarity}" aria-hidden="true">
+            <span class="one-aura-core"></span>
+            ${Array.from({ length: 14 }, (_, i) => `<i style="--a:${(i * 360) / 14}deg;--i:${i}"></i>`).join('')}
+          </div><span class="one-sparks" aria-hidden="true"></span>`
+        : '';
       const dots = screen.querySelector<HTMLElement>('[data-reveal-dots]');
       if (dots) dots.innerHTML = dotsHTML(cards, index);
       stage.innerHTML = `
@@ -188,6 +212,7 @@ export function startPackOpening(packId: PackId, opts: RevealOptions = {}): void
           </div>
           <div class="one-front">${oneCardHTML(card)}</div>
         </div>
+        ${aura}
         <button class="one-next" data-one-next>
           <span>${index === cards.length - 1 ? '收下全部' : '下一张'}</span>
           <small>${index + 1} / ${cards.length}</small>
@@ -195,8 +220,13 @@ export function startPackOpening(packId: PackId, opts: RevealOptions = {}): void
         </button>`;
       const cardEl = screen.querySelector<HTMLElement>('.one-card');
       later(() => {
+        if (seq !== stageSeq) return;
         cardEl?.classList.add('revealed');
-        if (RARITY_RANK[card.rarity] >= 2) sfx.reveal(card.rarity);
+        if (tease) {
+          stage.classList.add('burst');
+          sfx.tease(card.rarity);
+        }
+        sfx.reveal(card.rarity);
       }, 260);
     }
 
@@ -292,13 +322,16 @@ function tearHTML(name: string, subtitle: string, color: string, cover: string, 
       <div class="tear-pack" data-tear-pack style="--pack:${color}">
         <div class="tear-pack-face">
           <span class="tp-kicker">RIFT GACHA · ${tag}</span>
-          <span class="tp-count">${count > 1 ? `×${count} 包` : `${cards} 张`}</span>
           <div class="tp-emblem">${icon(cover, 'w-10 h-10')}</div>
           <strong>${name}</strong>
           <small>${subtitle}</small>
         </div>
-        <div class="tear-line"><span>TEAR ▸</span></div>
-        <div class="tear-knob" data-tear-knob>${icon('chevron-right', 'w-4 h-4')}</div>
+        <div class="tear-strip">
+          <span class="tp-count">${count > 1 ? `×${count} 包` : `${cards} 张`}</span>
+          <div class="tear-line"><span>TEAR ▸</span><b data-tear-progress></b></div>
+          <div class="tear-knob" data-tear-knob>${icon('chevron-right', 'w-4 h-4')}</div>
+        </div>
+        <div class="tear-burst" aria-hidden="true"></div>
       </div>
       <p class="tear-hint">按住卡包，向右滑动撕开</p>
       <button class="btn ghost small" data-reveal-open>直接撕开</button>

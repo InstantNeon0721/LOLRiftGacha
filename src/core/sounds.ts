@@ -96,8 +96,22 @@ export const sfx = {
     tone({ freq: 520, type: 'triangle', dur: 0.06, gain: 0.03 });
   },
   tear(): void {
-    noise(0.22, 0.06);
-    tone({ freq: 180, type: 'sawtooth', dur: 0.12, gain: 0.02, slideTo: 90 });
+    noise(0.16, 0.045);
+    tone({ freq: 190, type: 'sawtooth', dur: 0.1, gain: 0.018, slideTo: 100 });
+  },
+  /** 撕口完全裂开：低频冲击 + 高频碎光，和普通翻牌音区分 */
+  tearBurst(): void {
+    noise(0.28, 0.075);
+    tone({ freq: 120, type: 'sawtooth', dur: 0.32, gain: 0.05, slideTo: 48 });
+    tone({ freq: 720, type: 'triangle', dur: 0.34, gain: 0.022, delay: 0.04, slideTo: 1080 });
+  },
+  /** SSR / UR 出卡预告：上行琶音，UR 更亮更长 */
+  tease(rarity: string): void {
+    const notes = rarity === 'UR' ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [392, 523.25, 659.25, 783.99];
+    notes.forEach((f, i) =>
+      tone({ freq: f, type: 'triangle', dur: rarity === 'UR' ? 0.34 : 0.24, gain: 0.035, delay: i * 0.07 }),
+    );
+    if (rarity === 'UR') tone({ freq: 2093, type: 'sine', dur: 0.5, gain: 0.018, delay: 0.26 });
   },
   open(): void {
     tone({ freq: 330, type: 'triangle', dur: 0.12, gain: 0.05 });

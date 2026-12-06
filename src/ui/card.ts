@@ -265,6 +265,7 @@ export function showcaseHTML(version: PlayerVersion, opts: { isNew?: boolean } =
     ...(player.country ? [`[${version.rarity}] ${player.country}`] : []),
   ];
   return `<article class="one-card-inner r-${version.rarity}" style="--accent:${meta.color};--soft:${meta.soft};--team:${team.color}">
+    ${version.rarity === 'UR' ? '<span class="one-holo" aria-hidden="true"></span><span class="one-glare" aria-hidden="true"></span>' : version.rarity === 'SSR' ? '<span class="one-gold" aria-hidden="true"></span>' : ''}
     <header class="one-top">
       <div class="one-toprow">
         <div class="one-topl"><span>NO.${num}</span>${opts.isNew ? '<span class="one-new">NEW!</span>' : ''}</div>
@@ -307,6 +308,38 @@ export function showcaseHTML(version: PlayerVersion, opts: { isNew?: boolean } =
 
 function resolveVersion(id: string): PlayerVersion | undefined {
   return VERSION_BY_ID.get(id) ?? latestVersion(id) ?? peakVersion(id);
+}
+
+/** 详情大卡：UR 随鼠标/触控做轻微 3D 视差，流光层跟随指针反光。 */
+function enableCardTilt(card: HTMLElement): void {
+  if (document.body.classList.contains('reduce-motion')) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let raf = 0;
+  const reset = (): void => {
+    card.classList.remove('tilting');
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+    card.style.setProperty('--mx', '50%');
+    card.style.setProperty('--my', '30%');
+  };
+  const move = (e: PointerEvent): void => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const px = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left) / rect.width - 0.5));
+      const py = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top) / rect.height - 0.5));
+      card.classList.add('tilting');
+      card.style.setProperty('--ry', `${(px * 14).toFixed(2)}deg`);
+      card.style.setProperty('--rx', `${(-py * 10).toFixed(2)}deg`);
+      card.style.setProperty('--mx', `${((px + 0.5) * 100).toFixed(1)}%`);
+      card.style.setProperty('--my', `${((py + 0.5) * 100).toFixed(1)}%`);
+    });
+  };
+  card.addEventListener('pointermove', move);
+  card.addEventListener('pointerleave', reset);
+  card.addEventListener('pointercancel', reset);
 }
 
 export function openPlayerDetail(idOrVersionId: string): void {
@@ -362,6 +395,10 @@ export function openPlayerDetail(idOrVersionId: string): void {
   </div>`, { wide: true, className: 'showcase-panel' });
 
   const root = document.getElementById('overlay-root');
+  if (version.rarity === 'UR') {
+    const bigCard = root?.querySelector<HTMLElement>('.showcase-card .one-card-inner');
+    if (bigCard) enableCardTilt(bigCard);
+  }
   const pop = root?.querySelector<HTMLElement>('.showcase-titles');
   root?.querySelector('[data-show-titles]')?.addEventListener('click', () => pop?.removeAttribute('hidden'));
   root?.querySelector('[data-close-titles]')?.addEventListener('click', () => pop?.setAttribute('hidden', ''));
