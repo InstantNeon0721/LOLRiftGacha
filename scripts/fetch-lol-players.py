@@ -1,6 +1,7 @@
 import json
 import math
 import os
+import re
 import time
 from collections import defaultdict
 import requests
@@ -32,6 +33,51 @@ ROLE_MAP = {
     "AD Carry": "ADC",
     "Support": "SUP",
 }
+
+# 稀有度只看正赛冠军：UR = S 赛冠军；SSR = 无 S 冠的 MSI 冠军；
+# 其余按 OVR 60/57 分 SR/R/N。入围赛/预选赛/Play-In/亚军/舞台等都不算冠军。
+NON_CHAMPION = re.compile(
+    r"(入围赛|预选赛|play[-\s]?in|qualifier|road\s*to|世界亚军|世界四强|世界八强|亚军|四强|八强|舞台|参赛|出场)",
+    re.I,
+)
+WORLDS_CN = re.compile(r"S\d{1,2}.*(世界冠军|全球总决赛冠军|S赛冠军)", re.I)
+WORLDS_CN_REVERSE = re.compile(r"(世界冠军|全球总决赛冠军|S赛冠军).*S\d{1,2}", re.I)
+WORLDS_EN = re.compile(r"\bWorlds\s*(?:19|20)\d{2}\b", re.I)
+MSI_CN = re.compile(r"MSI.*(?:冠军|夺冠)|(?:季中冠军赛|Mid-Season Invitational).*(?:冠军|夺冠)", re.I)
+MSI_EN = re.compile(r"\bMSI\s*(?:19|20)\d{2}\b", re.I)
+SR_OVR = 60
+R_OVR = 57
+
+
+def is_worlds_champion(titles):
+    for title in titles or []:
+        if NON_CHAMPION.search(title):
+            continue
+        if WORLDS_CN.search(title) or WORLDS_CN_REVERSE.search(title) or WORLDS_EN.search(title):
+            return True
+    return False
+
+
+def is_msi_champion(titles):
+    for title in titles or []:
+        if NON_CHAMPION.search(title):
+            continue
+        if MSI_CN.search(title) or MSI_EN.search(title):
+            return True
+    return False
+
+
+def rarity_of(card):
+    titles = card.get("titles") or []
+    if is_worlds_champion(titles):
+        return "UR"
+    if is_msi_champion(titles):
+        return "SSR"
+    if card.get("ovr", 0) >= SR_OVR:
+        return "SR"
+    if card.get("ovr", 0) >= R_OVR:
+        return "R"
+    return "N"
 
 
 def cargo_query(
@@ -248,26 +294,18 @@ def main():
     total = len(cards)
     for idx, c in enumerate(cards):
         pct = (idx + 1) / max(total, 1)
-        if pct <= 0.015:
-            rarity = "UR"
-        elif pct <= 0.06:
-            rarity = "SSR"
-        elif pct <= 0.18:
-            rarity = "SR"
-        elif pct <= 0.45:
-            rarity = "R"
-        else:
-            rarity = "N"
         c["id"] = idx + 1
         c["rank"] = idx + 1
         c["topPct"] = round(pct * 100, 1)
-        c["rarity"] = rarity
+        c["rarity"] = rarity_of(c)
 
-    output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "players.json")
+    counts = {r: sum(1 for c in cards if c["rarity"] == r) for r in ("UR", "SSR", "SR", "R", "N")}
+    output_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "players.json")
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(cards, f, ensure_ascii=False, indent=2)
 
     print(f"完成！共导出 {total} 张选手卡至 {output_path}")
+    print("稀有度：" + " ".join(f"{k}:{counts[k]}" for k in ("UR", "SSR", "SR", "R", "N")))
 
 
 if __name__ == "__main__":

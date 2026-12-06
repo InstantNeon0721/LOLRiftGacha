@@ -28,7 +28,7 @@ pnpm build
 
 选手数据有两个入口：
 
-- 批量名单：编辑根目录 `players.json`，运行 `node scripts/import-roster.mjs` 生成 `src/data/roster.generated.ts`；也可参考 `scripts/fetch-lol-players.py` 从 Leaguepedia 重新抓取（需要 Python requests）；
+- 批量名单：编辑根目录 `players.json`，运行 `node scripts/normalize-rarity.mjs` 重算稀有度，再运行 `node scripts/import-roster.mjs` 生成 `src/data/roster.generated.ts`；也可参考 `scripts/fetch-lol-players.py` 从 Leaguepedia 重新抓取（需要 Python requests）；
 - 手工传奇：编辑 `src/data/players.ts` 中的 `LEGENDS`，用于补充原 JSON 缺失的知名选手。
 
 新增手工数据时请保持以下约束：
@@ -60,7 +60,7 @@ pnpm build
 1. **只使用公开赛事资料**，不添加未公开的个人信息、私生活或争议性内容。
 2. `champs` 使用中文英雄名，2–4 个为宜，避免重复。
 3. `titles` 写可核实的团队/个人荣誉，使用统一格式（如 `S8 世界冠军`、`MSI 2019 冠军`、`LCK ×10`）。
-4. `ovr` 与稀有度是娱乐性设计，请保持梯度合理：UR 通常为历史级标志人物，N 为早期/小众选手。
+4. 稀有度必须符合 `src/data/rarity.ts`：UR 仅 S 赛冠军，SSR 仅无 S 冠的 MSI 冠军，其余按 OVR 60/57 分 SR/R/N；不要按 OVR 直接把选手改成 SSR/UR。
 5. 常见战队可在 `src/data/meta.ts` 的 `TEAMS` 中补 `name/short/color`；未登记的完整队名会自动生成缩写与颜色，不影响使用。
 6. 修改后运行 `pnpm typecheck && pnpm build`，并在浏览器中检查图鉴、详情与开包。
 

@@ -36,8 +36,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Canyon",
     "id": 1,
     "rank": 1,
-    "topPct": 0.0,
-    "rarity": "UR"
+    "topPct": 0,
+    "rarity": "SSR"
   },
   {
     "name": "Chovy",
@@ -77,7 +77,7 @@
     "id": 2,
     "rank": 2,
     "topPct": 0.1,
-    "rarity": "UR"
+    "rarity": "SSR"
   },
   {
     "name": "Blank",
@@ -151,7 +151,7 @@
     "id": 4,
     "rank": 4,
     "topPct": 0.2,
-    "rarity": "UR"
+    "rarity": "SSR"
   },
   {
     "name": "BrokenBlade",
@@ -184,7 +184,7 @@
     "id": 5,
     "rank": 5,
     "topPct": 0.2,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Delight",
@@ -221,7 +221,7 @@
     "id": 6,
     "rank": 6,
     "topPct": 0.3,
-    "rarity": "UR"
+    "rarity": "SSR"
   },
   {
     "name": "Bjergsen",
@@ -258,7 +258,7 @@
     "id": 7,
     "rank": 7,
     "topPct": 0.3,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Caps",
@@ -291,7 +291,7 @@
     "id": 8,
     "rank": 8,
     "topPct": 0.4,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "369",
@@ -327,7 +327,7 @@
     "id": 9,
     "rank": 9,
     "topPct": 0.4,
-    "rarity": "UR"
+    "rarity": "SSR"
   },
   {
     "name": "Bwipo",
@@ -363,7 +363,7 @@
     "id": 10,
     "rank": 10,
     "topPct": 0.4,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Bdd",
@@ -396,7 +396,7 @@
     "id": 11,
     "rank": 11,
     "topPct": 0.5,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "CoreJJ",
@@ -427,7 +427,7 @@
     "id": 12,
     "rank": 12,
     "topPct": 0.5,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Cuzz",
@@ -460,7 +460,7 @@
     "id": 13,
     "rank": 13,
     "topPct": 0.6,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "BeryL",
@@ -493,7 +493,7 @@
     "id": 14,
     "rank": 14,
     "topPct": 0.6,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Career",
@@ -529,7 +529,7 @@
     "id": 15,
     "rank": 15,
     "topPct": 0.7,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Berserker",
@@ -560,7 +560,7 @@
     "id": 16,
     "rank": 16,
     "topPct": 0.7,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Darien",
@@ -597,7 +597,7 @@
     "id": 17,
     "rank": 17,
     "topPct": 0.7,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Alex Ich",
@@ -634,7 +634,7 @@
     "id": 18,
     "rank": 18,
     "topPct": 0.8,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Cloud",
@@ -668,7 +668,7 @@
     "id": 19,
     "rank": 19,
     "topPct": 0.8,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Blaber",
@@ -701,7 +701,7 @@
     "id": 20,
     "rank": 20,
     "topPct": 0.9,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Casting",
@@ -732,7 +732,7 @@
     "id": 21,
     "rank": 21,
     "topPct": 0.9,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Deft",
@@ -767,8 +767,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Deft",
     "id": 22,
     "rank": 22,
-    "topPct": 1.0,
-    "rarity": "UR"
+    "topPct": 1,
+    "rarity": "SSR"
   },
   {
     "name": "Bradley",
@@ -803,8 +803,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bradley",
     "id": 23,
     "rank": 23,
-    "topPct": 1.0,
-    "rarity": "UR"
+    "topPct": 1,
+    "rarity": "SR"
   },
   {
     "name": "Canna",
@@ -836,7 +836,7 @@
     "id": 24,
     "rank": 24,
     "topPct": 1.1,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Czaru",
@@ -873,7 +873,7 @@
     "id": 25,
     "rank": 25,
     "topPct": 1.1,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "DayDream",
@@ -910,7 +910,7 @@
     "id": 26,
     "rank": 26,
     "topPct": 1.1,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Biofrost",
@@ -944,7 +944,7 @@
     "id": 27,
     "rank": 27,
     "topPct": 1.2,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Afm",
@@ -976,7 +976,7 @@
     "id": 28,
     "rank": 28,
     "topPct": 1.2,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "ArQuel",
@@ -1012,7 +1012,7 @@
     "id": 29,
     "rank": 29,
     "topPct": 1.3,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "BalIs",
@@ -1046,7 +1046,7 @@
     "id": 30,
     "rank": 30,
     "topPct": 1.3,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Baolan",
@@ -1078,7 +1078,7 @@
     "id": 31,
     "rank": 31,
     "topPct": 1.4,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Brenash",
@@ -1114,7 +1114,7 @@
     "id": 32,
     "rank": 32,
     "topPct": 1.4,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Broeder",
@@ -1150,7 +1150,7 @@
     "id": 33,
     "rank": 33,
     "topPct": 1.5,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Chieftain",
@@ -1185,7 +1185,7 @@
     "id": 34,
     "rank": 34,
     "topPct": 1.5,
-    "rarity": "UR"
+    "rarity": "SR"
   },
   {
     "name": "Creme",
@@ -1218,7 +1218,7 @@
     "id": 35,
     "rank": 35,
     "topPct": 1.5,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Crisp",
@@ -1249,7 +1249,7 @@
     "id": 36,
     "rank": 36,
     "topPct": 1.6,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Aiming",
@@ -1282,7 +1282,7 @@
     "id": 37,
     "rank": 37,
     "topPct": 1.6,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Arcane",
@@ -1317,7 +1317,7 @@
     "id": 38,
     "rank": 38,
     "topPct": 1.7,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Clid",
@@ -1350,7 +1350,7 @@
     "id": 39,
     "rank": 39,
     "topPct": 1.7,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Decay",
@@ -1386,7 +1386,7 @@
     "id": 40,
     "rank": 40,
     "topPct": 1.8,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Carzzy",
@@ -1419,7 +1419,7 @@
     "id": 41,
     "rank": 41,
     "topPct": 1.8,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Colorless",
@@ -1454,7 +1454,7 @@
     "id": 42,
     "rank": 42,
     "topPct": 1.8,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Array",
@@ -1488,7 +1488,7 @@
     "id": 43,
     "rank": 43,
     "topPct": 1.9,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Betty",
@@ -1523,7 +1523,7 @@
     "id": 44,
     "rank": 44,
     "topPct": 1.9,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Asilah",
@@ -1556,8 +1556,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Asilah",
     "id": 45,
     "rank": 45,
-    "topPct": 2.0,
-    "rarity": "SSR"
+    "topPct": 2,
+    "rarity": "SR"
   },
   {
     "name": "Busio",
@@ -1588,8 +1588,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Busio",
     "id": 46,
     "rank": 46,
-    "topPct": 2.0,
-    "rarity": "SSR"
+    "topPct": 2,
+    "rarity": "SR"
   },
   {
     "name": "Calmsky",
@@ -1620,7 +1620,7 @@
     "id": 47,
     "rank": 47,
     "topPct": 2.1,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Dhokla",
@@ -1651,7 +1651,7 @@
     "id": 48,
     "rank": 48,
     "topPct": 2.1,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Alternative",
@@ -1685,7 +1685,7 @@
     "id": 49,
     "rank": 49,
     "topPct": 2.2,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Armut",
@@ -1718,7 +1718,7 @@
     "id": 50,
     "rank": 50,
     "topPct": 2.2,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Caliste",
@@ -1749,7 +1749,7 @@
     "id": 51,
     "rank": 51,
     "topPct": 2.2,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Amazing",
@@ -1782,7 +1782,7 @@
     "id": 52,
     "rank": 52,
     "topPct": 2.3,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Beichuan",
@@ -1813,7 +1813,7 @@
     "id": 53,
     "rank": 53,
     "topPct": 2.3,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Caucha",
@@ -1844,7 +1844,7 @@
     "id": 54,
     "rank": 54,
     "topPct": 2.4,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Clear",
@@ -1875,7 +1875,7 @@
     "id": 55,
     "rank": 55,
     "topPct": 2.4,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Armao",
@@ -1906,7 +1906,7 @@
     "id": 56,
     "rank": 56,
     "topPct": 2.5,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Carim",
@@ -1937,7 +1937,7 @@
     "id": 57,
     "rank": 57,
     "topPct": 2.5,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Chei",
@@ -1970,7 +1970,7 @@
     "id": 58,
     "rank": 58,
     "topPct": 2.6,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Cool",
@@ -2004,7 +2004,7 @@
     "id": 59,
     "rank": 59,
     "topPct": 2.6,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Aether",
@@ -2035,7 +2035,7 @@
     "id": 60,
     "rank": 60,
     "topPct": 2.6,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "APA",
@@ -2067,7 +2067,7 @@
     "id": 61,
     "rank": 61,
     "topPct": 2.7,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Camana",
@@ -2098,7 +2098,7 @@
     "id": 62,
     "rank": 62,
     "topPct": 2.7,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Croka",
@@ -2130,7 +2130,7 @@
     "id": 63,
     "rank": 63,
     "topPct": 2.8,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Daemi",
@@ -2161,7 +2161,7 @@
     "id": 64,
     "rank": 64,
     "topPct": 2.8,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "1xn",
@@ -2192,7 +2192,7 @@
     "id": 65,
     "rank": 65,
     "topPct": 2.9,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Aluka",
@@ -2226,7 +2226,7 @@
     "id": 66,
     "rank": 66,
     "topPct": 2.9,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Angel",
@@ -2257,7 +2257,7 @@
     "id": 67,
     "rank": 67,
     "topPct": 2.9,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Anonymouss",
@@ -2287,8 +2287,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Anonymouss",
     "id": 68,
     "rank": 68,
-    "topPct": 3.0,
-    "rarity": "SSR"
+    "topPct": 3,
+    "rarity": "SR"
   },
   {
     "name": "Asper",
@@ -2319,8 +2319,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Asper",
     "id": 69,
     "rank": 69,
-    "topPct": 3.0,
-    "rarity": "SSR"
+    "topPct": 3,
+    "rarity": "SR"
   },
   {
     "name": "Blackout",
@@ -2353,7 +2353,7 @@
     "id": 70,
     "rank": 70,
     "topPct": 3.1,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Cola",
@@ -2386,7 +2386,7 @@
     "id": 71,
     "rank": 71,
     "topPct": 3.1,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Cornsalad",
@@ -2420,7 +2420,7 @@
     "id": 72,
     "rank": 72,
     "topPct": 3.2,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Croco",
@@ -2451,7 +2451,7 @@
     "id": 73,
     "rank": 73,
     "topPct": 3.2,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Cypher",
@@ -2482,7 +2482,7 @@
     "id": 74,
     "rank": 74,
     "topPct": 3.3,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Dade",
@@ -2516,7 +2516,7 @@
     "id": 75,
     "rank": 75,
     "topPct": 3.3,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Dal",
@@ -2547,7 +2547,7 @@
     "id": 76,
     "rank": 76,
     "topPct": 3.3,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Abner",
@@ -2578,7 +2578,7 @@
     "id": 77,
     "rank": 77,
     "topPct": 3.4,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "BaeMe",
@@ -2612,7 +2612,7 @@
     "id": 78,
     "rank": 78,
     "topPct": 3.4,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Brona",
@@ -2644,7 +2644,7 @@
     "id": 79,
     "rank": 79,
     "topPct": 3.5,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Burdol",
@@ -2675,7 +2675,7 @@
     "id": 80,
     "rank": 80,
     "topPct": 3.5,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Chauster",
@@ -2709,7 +2709,7 @@
     "id": 81,
     "rank": 81,
     "topPct": 3.6,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "CPM",
@@ -2742,7 +2742,7 @@
     "id": 82,
     "rank": 82,
     "topPct": 3.6,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Curl",
@@ -2776,7 +2776,7 @@
     "id": 83,
     "rank": 83,
     "topPct": 3.7,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Darshan",
@@ -2810,7 +2810,7 @@
     "id": 84,
     "rank": 84,
     "topPct": 3.7,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "DDoiV",
@@ -2841,7 +2841,7 @@
     "id": 85,
     "rank": 85,
     "topPct": 3.7,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Able",
@@ -2875,7 +2875,7 @@
     "id": 86,
     "rank": 86,
     "topPct": 3.8,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Adri",
@@ -2908,7 +2908,7 @@
     "id": 87,
     "rank": 87,
     "topPct": 3.8,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "BuLLDoG",
@@ -2939,7 +2939,7 @@
     "id": 88,
     "rank": 88,
     "topPct": 3.9,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Candy",
@@ -2971,7 +2971,7 @@
     "id": 89,
     "rank": 89,
     "topPct": 3.9,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Care",
@@ -3001,8 +3001,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Care",
     "id": 90,
     "rank": 90,
-    "topPct": 4.0,
-    "rarity": "SSR"
+    "topPct": 4,
+    "rarity": "SR"
   },
   {
     "name": "Cody Sun",
@@ -3034,8 +3034,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cody_Sun",
     "id": 91,
     "rank": 91,
-    "topPct": 4.0,
-    "rarity": "SSR"
+    "topPct": 4,
+    "rarity": "SR"
   },
   {
     "name": "Comp",
@@ -3067,8 +3067,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Comp",
     "id": 92,
     "rank": 92,
-    "topPct": 4.0,
-    "rarity": "SSR"
+    "topPct": 4,
+    "rarity": "SR"
   },
   {
     "name": "D0kai",
@@ -3100,7 +3100,7 @@
     "id": 93,
     "rank": 93,
     "topPct": 4.1,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "DDahyuk",
@@ -3131,7 +3131,7 @@
     "id": 94,
     "rank": 94,
     "topPct": 4.1,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Abyss",
@@ -3162,7 +3162,7 @@
     "id": 95,
     "rank": 95,
     "topPct": 4.2,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "AKaJe",
@@ -3193,7 +3193,7 @@
     "id": 96,
     "rank": 96,
     "topPct": 4.2,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Aki",
@@ -3224,7 +3224,7 @@
     "id": 97,
     "rank": 97,
     "topPct": 4.3,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Ale",
@@ -3255,7 +3255,7 @@
     "id": 98,
     "rank": 98,
     "topPct": 4.3,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Alvaro",
@@ -3288,7 +3288,7 @@
     "id": 99,
     "rank": 99,
     "topPct": 4.4,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Arnax",
@@ -3321,7 +3321,7 @@
     "id": 100,
     "rank": 100,
     "topPct": 4.4,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Avoidless",
@@ -3355,7 +3355,7 @@
     "id": 101,
     "rank": 101,
     "topPct": 4.4,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Avra",
@@ -3386,7 +3386,7 @@
     "id": 102,
     "rank": 102,
     "topPct": 4.5,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "BarneyD",
@@ -3420,7 +3420,7 @@
     "id": 103,
     "rank": 103,
     "topPct": 4.5,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "BBakPyo",
@@ -3452,7 +3452,7 @@
     "id": 104,
     "rank": 104,
     "topPct": 4.6,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Belgianbeast",
@@ -3485,7 +3485,7 @@
     "id": 105,
     "rank": 105,
     "topPct": 4.6,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "bigfatlp",
@@ -3519,7 +3519,7 @@
     "id": 106,
     "rank": 106,
     "topPct": 4.7,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Bo",
@@ -3552,7 +3552,7 @@
     "id": 107,
     "rank": 107,
     "topPct": 4.7,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Bonnie",
@@ -3583,7 +3583,7 @@
     "id": 108,
     "rank": 108,
     "topPct": 4.8,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Brave",
@@ -3615,7 +3615,7 @@
     "id": 109,
     "rank": 109,
     "topPct": 4.8,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Breathe",
@@ -3648,7 +3648,7 @@
     "id": 110,
     "rank": 110,
     "topPct": 4.8,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Calix",
@@ -3679,7 +3679,7 @@
     "id": 111,
     "rank": 111,
     "topPct": 4.9,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "CandyPanda",
@@ -3713,7 +3713,7 @@
     "id": 112,
     "rank": 112,
     "topPct": 4.9,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Chasy",
@@ -3743,8 +3743,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chasy",
     "id": 113,
     "rank": 113,
-    "topPct": 5.0,
-    "rarity": "SSR"
+    "topPct": 5,
+    "rarity": "SR"
   },
   {
     "name": "Cimpo",
@@ -3774,8 +3774,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cimpo",
     "id": 114,
     "rank": 114,
-    "topPct": 5.0,
-    "rarity": "SSR"
+    "topPct": 5,
+    "rarity": "SR"
   },
   {
     "name": "Closer",
@@ -3808,7 +3808,7 @@
     "id": 115,
     "rank": 115,
     "topPct": 5.1,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Crownie",
@@ -3841,7 +3841,7 @@
     "id": 116,
     "rank": 116,
     "topPct": 5.1,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "D0MAS",
@@ -3874,7 +3874,7 @@
     "id": 117,
     "rank": 117,
     "topPct": 5.1,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Darky",
@@ -3905,7 +3905,7 @@
     "id": 118,
     "rank": 118,
     "topPct": 5.2,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Despair",
@@ -3936,7 +3936,7 @@
     "id": 119,
     "rank": 119,
     "topPct": 5.2,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "300",
@@ -3968,7 +3968,7 @@
     "id": 120,
     "rank": 120,
     "topPct": 5.3,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "705",
@@ -3999,7 +3999,7 @@
     "id": 121,
     "rank": 121,
     "topPct": 5.3,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Abbedagge",
@@ -4031,7 +4031,7 @@
     "id": 122,
     "rank": 122,
     "topPct": 5.4,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "AD",
@@ -4063,7 +4063,7 @@
     "id": 123,
     "rank": 123,
     "topPct": 5.4,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Adasz",
@@ -4094,7 +4094,7 @@
     "id": 124,
     "rank": 124,
     "topPct": 5.5,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "ADD",
@@ -4125,7 +4125,7 @@
     "id": 125,
     "rank": 125,
     "topPct": 5.5,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Adrian",
@@ -4159,7 +4159,7 @@
     "id": 126,
     "rank": 126,
     "topPct": 5.5,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "AeonBlast",
@@ -4191,7 +4191,7 @@
     "id": 127,
     "rank": 127,
     "topPct": 5.6,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Akasi",
@@ -4223,7 +4223,7 @@
     "id": 128,
     "rank": 128,
     "topPct": 5.6,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Akira",
@@ -4255,7 +4255,7 @@
     "id": 129,
     "rank": 129,
     "topPct": 5.7,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "AMEL",
@@ -4288,7 +4288,7 @@
     "id": 130,
     "rank": 130,
     "topPct": 5.7,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "AnDa",
@@ -4322,7 +4322,7 @@
     "id": 131,
     "rank": 131,
     "topPct": 5.8,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Apdo",
@@ -4356,7 +4356,7 @@
     "id": 132,
     "rank": 132,
     "topPct": 5.8,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Apple",
@@ -4390,7 +4390,7 @@
     "id": 133,
     "rank": 133,
     "topPct": 5.9,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Athena",
@@ -4423,7 +4423,7 @@
     "id": 134,
     "rank": 134,
     "topPct": 5.9,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Awei",
@@ -4455,7 +4455,7 @@
     "id": 135,
     "rank": 135,
     "topPct": 5.9,
-    "rarity": "SSR"
+    "rarity": "SR"
   },
   {
     "name": "Babi9",
@@ -4488,8 +4488,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Babi9",
     "id": 136,
     "rank": 136,
-    "topPct": 6.0,
-    "rarity": "SSR"
+    "topPct": 6,
+    "rarity": "SR"
   },
   {
     "name": "BBuing",
@@ -4520,7 +4520,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BBuing",
     "id": 137,
     "rank": 137,
-    "topPct": 6.0,
+    "topPct": 6,
     "rarity": "SR"
   },
   {
@@ -5197,7 +5197,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Corn_(Lei_Wen)",
     "id": 158,
     "rank": 158,
-    "topPct": 7.0,
+    "topPct": 7,
     "rarity": "SR"
   },
   {
@@ -5228,7 +5228,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Dahlia",
     "id": 159,
     "rank": 159,
-    "topPct": 7.0,
+    "topPct": 7,
     "rarity": "SR"
   },
   {
@@ -5259,7 +5259,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Daksider",
     "id": 160,
     "rank": 160,
-    "topPct": 7.0,
+    "topPct": 7,
     "rarity": "SR"
   },
   {
@@ -5938,7 +5938,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Akilord",
     "id": 181,
     "rank": 181,
-    "topPct": 8.0,
+    "topPct": 8,
     "rarity": "SR"
   },
   {
@@ -5971,7 +5971,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Aku_(Steeve_Bernard)",
     "id": 182,
     "rank": 182,
-    "topPct": 8.0,
+    "topPct": 8,
     "rarity": "SR"
   },
   {
@@ -6685,7 +6685,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Baba",
     "id": 204,
     "rank": 204,
-    "topPct": 9.0,
+    "topPct": 9,
     "rarity": "SR"
   },
   {
@@ -6717,7 +6717,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bademan",
     "id": 205,
     "rank": 205,
-    "topPct": 9.0,
+    "topPct": 9,
     "rarity": "SR"
   },
   {
@@ -7430,7 +7430,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chel1y",
     "id": 227,
     "rank": 227,
-    "topPct": 10.0,
+    "topPct": 10,
     "rarity": "SR"
   },
   {
@@ -7462,7 +7462,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/CheonGo",
     "id": 228,
     "rank": 228,
-    "topPct": 10.0,
+    "topPct": 10,
     "rarity": "SR"
   },
   {
@@ -8138,7 +8138,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Crocodyle",
     "id": 249,
     "rank": 249,
-    "topPct": 11.0,
+    "topPct": 11,
     "rarity": "SR"
   },
   {
@@ -8169,7 +8169,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Crystal",
     "id": 250,
     "rank": 250,
-    "topPct": 11.0,
+    "topPct": 11,
     "rarity": "SR"
   },
   {
@@ -8203,7 +8203,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Daiblo",
     "id": 251,
     "rank": 251,
-    "topPct": 11.0,
+    "topPct": 11,
     "rarity": "SR"
   },
   {
@@ -8793,7 +8793,7 @@
     "id": 269,
     "rank": 269,
     "topPct": 11.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "2J2",
@@ -8825,7 +8825,7 @@
     "id": 270,
     "rank": 270,
     "topPct": 11.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "2Trick",
@@ -8858,7 +8858,7 @@
     "id": 271,
     "rank": 271,
     "topPct": 11.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "5fire",
@@ -8888,8 +8888,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/5fire",
     "id": 272,
     "rank": 272,
-    "topPct": 12.0,
-    "rarity": "SR"
+    "topPct": 12,
+    "rarity": "R"
   },
   {
     "name": "5kid",
@@ -8919,8 +8919,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/5kid",
     "id": 273,
     "rank": 273,
-    "topPct": 12.0,
-    "rarity": "SR"
+    "topPct": 12,
+    "rarity": "R"
   },
   {
     "name": "AcRo",
@@ -8954,7 +8954,7 @@
     "id": 274,
     "rank": 274,
     "topPct": 12.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "AD",
@@ -8986,7 +8986,7 @@
     "id": 275,
     "rank": 275,
     "topPct": 12.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Addi",
@@ -9017,7 +9017,7 @@
     "id": 276,
     "rank": 276,
     "topPct": 12.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Advienne",
@@ -9051,7 +9051,7 @@
     "id": 277,
     "rank": 277,
     "topPct": 12.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Aetinoth",
@@ -9082,7 +9082,7 @@
     "id": 278,
     "rank": 278,
     "topPct": 12.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Afting",
@@ -9114,7 +9114,7 @@
     "id": 279,
     "rank": 279,
     "topPct": 12.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Agent",
@@ -9148,7 +9148,7 @@
     "id": 280,
     "rank": 280,
     "topPct": 12.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Agurin",
@@ -9181,7 +9181,7 @@
     "id": 281,
     "rank": 281,
     "topPct": 12.4,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Ahn",
@@ -9212,7 +9212,7 @@
     "id": 282,
     "rank": 282,
     "topPct": 12.4,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Akalos",
@@ -9245,7 +9245,7 @@
     "id": 283,
     "rank": 283,
     "topPct": 12.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Akaman",
@@ -9277,7 +9277,7 @@
     "id": 284,
     "rank": 284,
     "topPct": 12.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Akayso",
@@ -9309,7 +9309,7 @@
     "id": 285,
     "rank": 285,
     "topPct": 12.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Akia",
@@ -9341,7 +9341,7 @@
     "id": 286,
     "rank": 286,
     "topPct": 12.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Akukatt",
@@ -9375,7 +9375,7 @@
     "id": 287,
     "rank": 287,
     "topPct": 12.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Alban",
@@ -9409,7 +9409,7 @@
     "id": 288,
     "rank": 288,
     "topPct": 12.7,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Aligan",
@@ -9443,7 +9443,7 @@
     "id": 289,
     "rank": 289,
     "topPct": 12.7,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Allo",
@@ -9474,7 +9474,7 @@
     "id": 290,
     "rank": 290,
     "topPct": 12.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Amelia",
@@ -9505,7 +9505,7 @@
     "id": 291,
     "rank": 291,
     "topPct": 12.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Amin",
@@ -9539,7 +9539,7 @@
     "id": 292,
     "rank": 292,
     "topPct": 12.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Amino",
@@ -9573,7 +9573,7 @@
     "id": 293,
     "rank": 293,
     "topPct": 12.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Animale",
@@ -9607,7 +9607,7 @@
     "id": 294,
     "rank": 294,
     "topPct": 12.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "ANTILIPSI",
@@ -9640,8 +9640,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/ANTILIPSI",
     "id": 295,
     "rank": 295,
-    "topPct": 13.0,
-    "rarity": "SR"
+    "topPct": 13,
+    "rarity": "R"
   },
   {
     "name": "Apollo",
@@ -9672,8 +9672,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Apollo_(Kim_Min-young)",
     "id": 296,
     "rank": 296,
-    "topPct": 13.0,
-    "rarity": "SR"
+    "topPct": 13,
+    "rarity": "R"
   },
   {
     "name": "Arentz",
@@ -9707,7 +9707,7 @@
     "id": 297,
     "rank": 297,
     "topPct": 13.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Aria51",
@@ -9740,7 +9740,7 @@
     "id": 298,
     "rank": 298,
     "topPct": 13.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Arin",
@@ -9774,7 +9774,7 @@
     "id": 299,
     "rank": 299,
     "topPct": 13.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Arise",
@@ -9806,7 +9806,7 @@
     "id": 300,
     "rank": 300,
     "topPct": 13.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Arthelon",
@@ -9840,7 +9840,7 @@
     "id": 301,
     "rank": 301,
     "topPct": 13.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Articuna",
@@ -9873,7 +9873,7 @@
     "id": 302,
     "rank": 302,
     "topPct": 13.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Artorias",
@@ -9904,7 +9904,7 @@
     "id": 303,
     "rank": 303,
     "topPct": 13.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Arven",
@@ -9937,7 +9937,7 @@
     "id": 304,
     "rank": 304,
     "topPct": 13.4,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "As",
@@ -9969,7 +9969,7 @@
     "id": 305,
     "rank": 305,
     "topPct": 13.4,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "aspire",
@@ -10002,7 +10002,7 @@
     "id": 306,
     "rank": 306,
     "topPct": 13.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Astarore",
@@ -10034,7 +10034,7 @@
     "id": 307,
     "rank": 307,
     "topPct": 13.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Atom",
@@ -10066,7 +10066,7 @@
     "id": 308,
     "rank": 308,
     "topPct": 13.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "AtomicN",
@@ -10099,7 +10099,7 @@
     "id": 309,
     "rank": 309,
     "topPct": 13.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Atrocez",
@@ -10132,7 +10132,7 @@
     "id": 310,
     "rank": 310,
     "topPct": 13.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Attacker",
@@ -10164,7 +10164,7 @@
     "id": 311,
     "rank": 311,
     "topPct": 13.7,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Awakër",
@@ -10197,7 +10197,7 @@
     "id": 312,
     "rank": 312,
     "topPct": 13.7,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Azhy",
@@ -10229,7 +10229,7 @@
     "id": 313,
     "rank": 313,
     "topPct": 13.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Azurka",
@@ -10261,7 +10261,7 @@
     "id": 314,
     "rank": 314,
     "topPct": 13.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "BaBaYaGa",
@@ -10294,7 +10294,7 @@
     "id": 315,
     "rank": 315,
     "topPct": 13.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Baca",
@@ -10327,7 +10327,7 @@
     "id": 316,
     "rank": 316,
     "topPct": 13.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Backhunter",
@@ -10357,8 +10357,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Backhunter",
     "id": 317,
     "rank": 317,
-    "topPct": 14.0,
-    "rarity": "SR"
+    "topPct": 14,
+    "rarity": "R"
   },
   {
     "name": "BaeKHo",
@@ -10389,8 +10389,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BaeKHo_(Baek_Seung-min)",
     "id": 318,
     "rank": 318,
-    "topPct": 14.0,
-    "rarity": "SR"
+    "topPct": 14,
+    "rarity": "R"
   },
   {
     "name": "Balyy",
@@ -10420,8 +10420,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Balyy",
     "id": 319,
     "rank": 319,
-    "topPct": 14.0,
-    "rarity": "SR"
+    "topPct": 14,
+    "rarity": "R"
   },
   {
     "name": "Bambi",
@@ -10453,7 +10453,7 @@
     "id": 320,
     "rank": 320,
     "topPct": 14.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Bananitoo",
@@ -10484,7 +10484,7 @@
     "id": 321,
     "rank": 321,
     "topPct": 14.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "BarOh",
@@ -10516,7 +10516,7 @@
     "id": 322,
     "rank": 322,
     "topPct": 14.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Bartiono",
@@ -10549,7 +10549,7 @@
     "id": 323,
     "rank": 323,
     "topPct": 14.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Baut",
@@ -10580,7 +10580,7 @@
     "id": 324,
     "rank": 324,
     "topPct": 14.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Baxtrix",
@@ -10614,7 +10614,7 @@
     "id": 325,
     "rank": 325,
     "topPct": 14.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Bay",
@@ -10646,7 +10646,7 @@
     "id": 326,
     "rank": 326,
     "topPct": 14.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "baybay",
@@ -10680,7 +10680,7 @@
     "id": 327,
     "rank": 327,
     "topPct": 14.4,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Bayonetta",
@@ -10711,7 +10711,7 @@
     "id": 328,
     "rank": 328,
     "topPct": 14.4,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Bean",
@@ -10742,7 +10742,7 @@
     "id": 329,
     "rank": 329,
     "topPct": 14.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Bean",
@@ -10774,7 +10774,7 @@
     "id": 330,
     "rank": 330,
     "topPct": 14.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "beansu",
@@ -10807,7 +10807,7 @@
     "id": 331,
     "rank": 331,
     "topPct": 14.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Behind",
@@ -10839,7 +10839,7 @@
     "id": 332,
     "rank": 332,
     "topPct": 14.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "beishang",
@@ -10870,7 +10870,7 @@
     "id": 333,
     "rank": 333,
     "topPct": 14.7,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Belze",
@@ -10902,7 +10902,7 @@
     "id": 334,
     "rank": 334,
     "topPct": 14.7,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Betsy",
@@ -10936,7 +10936,7 @@
     "id": 335,
     "rank": 335,
     "topPct": 14.7,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Big Chunglord",
@@ -10968,7 +10968,7 @@
     "id": 336,
     "rank": 336,
     "topPct": 14.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Blackrog",
@@ -11000,7 +11000,7 @@
     "id": 337,
     "rank": 337,
     "topPct": 14.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Blake",
@@ -11032,7 +11032,7 @@
     "id": 338,
     "rank": 338,
     "topPct": 14.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "bless",
@@ -11064,7 +11064,7 @@
     "id": 339,
     "rank": 339,
     "topPct": 14.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Blizer300",
@@ -11097,8 +11097,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Blizer300",
     "id": 340,
     "rank": 340,
-    "topPct": 15.0,
-    "rarity": "SR"
+    "topPct": 15,
+    "rarity": "R"
   },
   {
     "name": "Blizz",
@@ -11128,8 +11128,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Blizz",
     "id": 341,
     "rank": 341,
-    "topPct": 15.0,
-    "rarity": "SR"
+    "topPct": 15,
+    "rarity": "R"
   },
   {
     "name": "Blooddragon",
@@ -11161,7 +11161,7 @@
     "id": 342,
     "rank": 342,
     "topPct": 15.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Bloody",
@@ -11195,7 +11195,7 @@
     "id": 343,
     "rank": 343,
     "topPct": 15.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Bloos",
@@ -11229,7 +11229,7 @@
     "id": 344,
     "rank": 344,
     "topPct": 15.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Blue Flames",
@@ -11261,7 +11261,7 @@
     "id": 345,
     "rank": 345,
     "topPct": 15.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Bluff",
@@ -11293,7 +11293,7 @@
     "id": 346,
     "rank": 346,
     "topPct": 15.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Boaster",
@@ -11325,7 +11325,7 @@
     "id": 347,
     "rank": 347,
     "topPct": 15.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Boohon",
@@ -11358,7 +11358,7 @@
     "id": 348,
     "rank": 348,
     "topPct": 15.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Boomin",
@@ -11389,7 +11389,7 @@
     "id": 349,
     "rank": 349,
     "topPct": 15.4,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Boppa",
@@ -11422,7 +11422,7 @@
     "id": 350,
     "rank": 350,
     "topPct": 15.4,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "BOSS",
@@ -11456,7 +11456,7 @@
     "id": 351,
     "rank": 351,
     "topPct": 15.4,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Brolia",
@@ -11489,7 +11489,7 @@
     "id": 352,
     "rank": 352,
     "topPct": 15.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Brush",
@@ -11523,7 +11523,7 @@
     "id": 353,
     "rank": 353,
     "topPct": 15.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Bull",
@@ -11555,7 +11555,7 @@
     "id": 354,
     "rank": 354,
     "topPct": 15.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Burry",
@@ -11587,7 +11587,7 @@
     "id": 355,
     "rank": 355,
     "topPct": 15.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "CaD",
@@ -11619,7 +11619,7 @@
     "id": 356,
     "rank": 356,
     "topPct": 15.7,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Cape",
@@ -11652,7 +11652,7 @@
     "id": 357,
     "rank": 357,
     "topPct": 15.7,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "CaptainSexy",
@@ -11685,7 +11685,7 @@
     "id": 358,
     "rank": 358,
     "topPct": 15.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Carlsen",
@@ -11716,7 +11716,7 @@
     "id": 359,
     "rank": 359,
     "topPct": 15.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Carrot",
@@ -11748,7 +11748,7 @@
     "id": 360,
     "rank": 360,
     "topPct": 15.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Castle",
@@ -11779,7 +11779,7 @@
     "id": 361,
     "rank": 361,
     "topPct": 15.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "CayoJulio",
@@ -11810,7 +11810,7 @@
     "id": 362,
     "rank": 362,
     "topPct": 15.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Cboi",
@@ -11840,8 +11840,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cboi",
     "id": 363,
     "rank": 363,
-    "topPct": 16.0,
-    "rarity": "SR"
+    "topPct": 16,
+    "rarity": "R"
   },
   {
     "name": "Cephei",
@@ -11874,8 +11874,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cephei",
     "id": 364,
     "rank": 364,
-    "topPct": 16.0,
-    "rarity": "SR"
+    "topPct": 16,
+    "rarity": "R"
   },
   {
     "name": "Chad",
@@ -11908,7 +11908,7 @@
     "id": 365,
     "rank": 365,
     "topPct": 16.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Challss",
@@ -11940,7 +11940,7 @@
     "id": 366,
     "rank": 366,
     "topPct": 16.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Chance",
@@ -11972,7 +11972,7 @@
     "id": 367,
     "rank": 367,
     "topPct": 16.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Chapapi",
@@ -12006,7 +12006,7 @@
     "id": 368,
     "rank": 368,
     "topPct": 16.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Chayon",
@@ -12040,7 +12040,7 @@
     "id": 369,
     "rank": 369,
     "topPct": 16.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Chemera",
@@ -12073,7 +12073,7 @@
     "id": 370,
     "rank": 370,
     "topPct": 16.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "chenlun17",
@@ -12105,7 +12105,7 @@
     "id": 371,
     "rank": 371,
     "topPct": 16.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Cherrie",
@@ -12137,7 +12137,7 @@
     "id": 372,
     "rank": 372,
     "topPct": 16.4,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Cherry",
@@ -12169,7 +12169,7 @@
     "id": 373,
     "rank": 373,
     "topPct": 16.4,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "ChoKong",
@@ -12201,7 +12201,7 @@
     "id": 374,
     "rank": 374,
     "topPct": 16.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Chreak",
@@ -12234,7 +12234,7 @@
     "id": 375,
     "rank": 375,
     "topPct": 16.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Chuffylol",
@@ -12266,7 +12266,7 @@
     "id": 376,
     "rank": 376,
     "topPct": 16.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Cinkrof",
@@ -12299,7 +12299,7 @@
     "id": 377,
     "rank": 377,
     "topPct": 16.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Cipher",
@@ -12331,7 +12331,7 @@
     "id": 378,
     "rank": 378,
     "topPct": 16.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "CitizenWayne",
@@ -12365,7 +12365,7 @@
     "id": 379,
     "rank": 379,
     "topPct": 16.7,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Citrus",
@@ -12396,7 +12396,7 @@
     "id": 380,
     "rank": 380,
     "topPct": 16.7,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Claire",
@@ -12430,7 +12430,7 @@
     "id": 381,
     "rank": 381,
     "topPct": 16.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "ClaP",
@@ -12462,7 +12462,7 @@
     "id": 382,
     "rank": 382,
     "topPct": 16.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Clever",
@@ -12494,7 +12494,7 @@
     "id": 383,
     "rank": 383,
     "topPct": 16.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Clever9",
@@ -12526,7 +12526,7 @@
     "id": 384,
     "rank": 384,
     "topPct": 16.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Click",
@@ -12559,7 +12559,7 @@
     "id": 385,
     "rank": 385,
     "topPct": 16.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Clozer",
@@ -12590,8 +12590,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Clozer",
     "id": 386,
     "rank": 386,
-    "topPct": 17.0,
-    "rarity": "SR"
+    "topPct": 17,
+    "rarity": "R"
   },
   {
     "name": "clx",
@@ -12622,8 +12622,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Clx",
     "id": 387,
     "rank": 387,
-    "topPct": 17.0,
-    "rarity": "SR"
+    "topPct": 17,
+    "rarity": "R"
   },
   {
     "name": "Colega",
@@ -12655,7 +12655,7 @@
     "id": 388,
     "rank": 388,
     "topPct": 17.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Confysion",
@@ -12689,7 +12689,7 @@
     "id": 389,
     "rank": 389,
     "topPct": 17.1,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Coten",
@@ -12720,7 +12720,7 @@
     "id": 390,
     "rank": 390,
     "topPct": 17.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Counter",
@@ -12752,7 +12752,7 @@
     "id": 391,
     "rank": 391,
     "topPct": 17.2,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Cpt Ziploc",
@@ -12786,7 +12786,7 @@
     "id": 392,
     "rank": 392,
     "topPct": 17.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Creepano",
@@ -12817,7 +12817,7 @@
     "id": 393,
     "rank": 393,
     "topPct": 17.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Crines",
@@ -12849,7 +12849,7 @@
     "id": 394,
     "rank": 394,
     "topPct": 17.3,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Crocomux",
@@ -12882,7 +12882,7 @@
     "id": 395,
     "rank": 395,
     "topPct": 17.4,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "CrokyX",
@@ -12914,7 +12914,7 @@
     "id": 396,
     "rank": 396,
     "topPct": 17.4,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Crow",
@@ -12945,7 +12945,7 @@
     "id": 397,
     "rank": 397,
     "topPct": 17.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Cruel",
@@ -12977,7 +12977,7 @@
     "id": 398,
     "rank": 398,
     "topPct": 17.5,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Crunchy",
@@ -13008,7 +13008,7 @@
     "id": 399,
     "rank": 399,
     "topPct": 17.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Crytek",
@@ -13040,7 +13040,7 @@
     "id": 400,
     "rank": 400,
     "topPct": 17.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "D-man",
@@ -13072,7 +13072,7 @@
     "id": 401,
     "rank": 401,
     "topPct": 17.6,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Dai",
@@ -13104,7 +13104,7 @@
     "id": 402,
     "rank": 402,
     "topPct": 17.7,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Dajor",
@@ -13135,7 +13135,7 @@
     "id": 403,
     "rank": 403,
     "topPct": 17.7,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "DaKrai",
@@ -13167,7 +13167,7 @@
     "id": 404,
     "rank": 404,
     "topPct": 17.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Damocles",
@@ -13200,7 +13200,7 @@
     "id": 405,
     "rank": 405,
     "topPct": 17.8,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "DangMoo",
@@ -13232,7 +13232,7 @@
     "id": 406,
     "rank": 406,
     "topPct": 17.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "DANKING",
@@ -13264,7 +13264,7 @@
     "id": 407,
     "rank": 407,
     "topPct": 17.9,
-    "rarity": "SR"
+    "rarity": "R"
   },
   {
     "name": "Dardan",
@@ -13297,8 +13297,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Dardan",
     "id": 408,
     "rank": 408,
-    "topPct": 18.0,
-    "rarity": "SR"
+    "topPct": 18,
+    "rarity": "R"
   },
   {
     "name": "DarkSide",
@@ -13331,7 +13331,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/DarkSide",
     "id": 409,
     "rank": 409,
-    "topPct": 18.0,
+    "topPct": 18,
     "rarity": "R"
   },
   {
@@ -13364,7 +13364,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Dattura",
     "id": 410,
     "rank": 410,
-    "topPct": 18.0,
+    "topPct": 18,
     "rarity": "R"
   },
   {
@@ -14048,7 +14048,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/ADHDaddy",
     "id": 431,
     "rank": 431,
-    "topPct": 19.0,
+    "topPct": 19,
     "rarity": "R"
   },
   {
@@ -14081,7 +14081,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Adiss",
     "id": 432,
     "rank": 432,
-    "topPct": 19.0,
+    "topPct": 19,
     "rarity": "R"
   },
   {
@@ -14791,7 +14791,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Alley",
     "id": 454,
     "rank": 454,
-    "topPct": 20.0,
+    "topPct": 20,
     "rarity": "R"
   },
   {
@@ -14824,7 +14824,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Allorim",
     "id": 455,
     "rank": 455,
-    "topPct": 20.0,
+    "topPct": 20,
     "rarity": "R"
   },
   {
@@ -15515,7 +15515,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Arhys",
     "id": 476,
     "rank": 476,
-    "topPct": 21.0,
+    "topPct": 21,
     "rarity": "R"
   },
   {
@@ -15546,7 +15546,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Ark_(Yoo_Yeong-woo)",
     "id": 477,
     "rank": 477,
-    "topPct": 21.0,
+    "topPct": 21,
     "rarity": "R"
   },
   {
@@ -15577,7 +15577,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Arkin",
     "id": 478,
     "rank": 478,
-    "topPct": 21.0,
+    "topPct": 21,
     "rarity": "R"
   },
   {
@@ -16265,7 +16265,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Backlund",
     "id": 499,
     "rank": 499,
-    "topPct": 22.0,
+    "topPct": 22,
     "rarity": "R"
   },
   {
@@ -16296,7 +16296,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bada_(Oh_Ba-da)",
     "id": 500,
     "rank": 500,
-    "topPct": 22.0,
+    "topPct": 22,
     "rarity": "R"
   },
   {
@@ -17018,7 +17018,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bini",
     "id": 522,
     "rank": 522,
-    "topPct": 23.0,
+    "topPct": 23,
     "rarity": "R"
   },
   {
@@ -17052,7 +17052,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bischu",
     "id": 523,
     "rank": 523,
-    "topPct": 23.0,
+    "topPct": 23,
     "rarity": "R"
   },
   {
@@ -17773,7 +17773,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cande",
     "id": 545,
     "rank": 545,
-    "topPct": 24.0,
+    "topPct": 24,
     "rarity": "R"
   },
   {
@@ -17805,7 +17805,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cannot",
     "id": 546,
     "rank": 546,
-    "topPct": 24.0,
+    "topPct": 24,
     "rarity": "R"
   },
   {
@@ -18477,7 +18477,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/ChumpJohn",
     "id": 567,
     "rank": 567,
-    "topPct": 25.0,
+    "topPct": 25,
     "rarity": "R"
   },
   {
@@ -18511,7 +18511,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chunkyfresh",
     "id": 568,
     "rank": 568,
-    "topPct": 25.0,
+    "topPct": 25,
     "rarity": "R"
   },
   {
@@ -18545,7 +18545,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Ciglio",
     "id": 569,
     "rank": 569,
-    "topPct": 25.0,
+    "topPct": 25,
     "rarity": "R"
   },
   {
@@ -19227,7 +19227,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Creon",
     "id": 590,
     "rank": 590,
-    "topPct": 26.0,
+    "topPct": 26,
     "rarity": "R"
   },
   {
@@ -19261,7 +19261,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cris",
     "id": 591,
     "rank": 591,
-    "topPct": 26.0,
+    "topPct": 26,
     "rarity": "R"
   },
   {
@@ -19968,7 +19968,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Dawidsonek",
     "id": 613,
     "rank": 613,
-    "topPct": 27.0,
+    "topPct": 27,
     "rarity": "R"
   },
   {
@@ -20001,7 +20001,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Deadly",
     "id": 614,
     "rank": 614,
-    "topPct": 27.0,
+    "topPct": 27,
     "rarity": "R"
   },
   {
@@ -20708,7 +20708,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/1ee",
     "id": 636,
     "rank": 636,
-    "topPct": 28.0,
+    "topPct": 28,
     "rarity": "R"
   },
   {
@@ -20740,7 +20740,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/1in",
     "id": 637,
     "rank": 637,
-    "topPct": 28.0,
+    "topPct": 28,
     "rarity": "R"
   },
   {
@@ -21414,7 +21414,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Ab",
     "id": 658,
     "rank": 658,
-    "topPct": 29.0,
+    "topPct": 29,
     "rarity": "R"
   },
   {
@@ -21446,7 +21446,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/AbeL",
     "id": 659,
     "rank": 659,
-    "topPct": 29.0,
+    "topPct": 29,
     "rarity": "R"
   },
   {
@@ -21477,7 +21477,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Ablazeolive",
     "id": 660,
     "rank": 660,
-    "topPct": 29.0,
+    "topPct": 29,
     "rarity": "R"
   },
   {
@@ -22145,7 +22145,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Afroboi",
     "id": 681,
     "rank": 681,
-    "topPct": 30.0,
+    "topPct": 30,
     "rarity": "R"
   },
   {
@@ -22178,7 +22178,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Agaro",
     "id": 682,
     "rank": 682,
-    "topPct": 30.0,
+    "topPct": 30,
     "rarity": "R"
   },
   {
@@ -22881,7 +22881,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Almighty",
     "id": 704,
     "rank": 704,
-    "topPct": 31.0,
+    "topPct": 31,
     "rarity": "R"
   },
   {
@@ -22913,7 +22913,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Alone_(Kamil_Furgał)",
     "id": 705,
     "rank": 705,
-    "topPct": 31.0,
+    "topPct": 31,
     "rarity": "R"
   },
   {
@@ -23584,7 +23584,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Ardin",
     "id": 726,
     "rank": 726,
-    "topPct": 32.0,
+    "topPct": 32,
     "rarity": "R"
   },
   {
@@ -23615,7 +23615,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Ardor_(Jeon_Su-min)",
     "id": 727,
     "rank": 727,
-    "topPct": 32.0,
+    "topPct": 32,
     "rarity": "R"
   },
   {
@@ -23647,7 +23647,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Ares_(Cho_Young-ho)",
     "id": 728,
     "rank": 728,
-    "topPct": 32.0,
+    "topPct": 32,
     "rarity": "R"
   },
   {
@@ -24318,7 +24318,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/ATD",
     "id": 749,
     "rank": 749,
-    "topPct": 33.0,
+    "topPct": 33,
     "rarity": "R"
   },
   {
@@ -24350,7 +24350,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Attõ",
     "id": 750,
     "rank": 750,
-    "topPct": 33.0,
+    "topPct": 33,
     "rarity": "R"
   },
   {
@@ -25054,7 +25054,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Banks",
     "id": 772,
     "rank": 772,
-    "topPct": 34.0,
+    "topPct": 34,
     "rarity": "R"
   },
   {
@@ -25086,7 +25086,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bans",
     "id": 773,
     "rank": 773,
-    "topPct": 34.0,
+    "topPct": 34,
     "rarity": "R"
   },
   {
@@ -25791,7 +25791,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Beluga",
     "id": 795,
     "rank": 795,
-    "topPct": 35.0,
+    "topPct": 35,
     "rarity": "R"
   },
   {
@@ -25822,7 +25822,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bendix",
     "id": 796,
     "rank": 796,
-    "topPct": 35.0,
+    "topPct": 35,
     "rarity": "R"
   },
   {
@@ -26498,7 +26498,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BlackKnight",
     "id": 817,
     "rank": 817,
-    "topPct": 36.0,
+    "topPct": 36,
     "rarity": "R"
   },
   {
@@ -26529,7 +26529,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BlackLeChamp",
     "id": 818,
     "rank": 818,
-    "topPct": 36.0,
+    "topPct": 36,
     "rarity": "R"
   },
   {
@@ -26560,7 +26560,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BlackVodka",
     "id": 819,
     "rank": 819,
-    "topPct": 36.0,
+    "topPct": 36,
     "rarity": "R"
   },
   {
@@ -27233,7 +27233,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bono_(Seo_You-jin)",
     "id": 840,
     "rank": 840,
-    "topPct": 37.0,
+    "topPct": 37,
     "rarity": "R"
   },
   {
@@ -27265,7 +27265,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Boo",
     "id": 841,
     "rank": 841,
-    "topPct": 37.0,
+    "topPct": 37,
     "rarity": "R"
   },
   {
@@ -27977,7 +27977,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Burst_(Kim_Tae-hyeon)",
     "id": 863,
     "rank": 863,
-    "topPct": 38.0,
+    "topPct": 38,
     "rarity": "R"
   },
   {
@@ -28010,7 +28010,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bust_(Andrias_Olsen)",
     "id": 864,
     "rank": 864,
-    "topPct": 38.0,
+    "topPct": 38,
     "rarity": "R"
   },
   {
@@ -28679,7 +28679,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cc_(Yan_Cheng-Chao)",
     "id": 885,
     "rank": 885,
-    "topPct": 39.0,
+    "topPct": 39,
     "rarity": "R"
   },
   {
@@ -28712,7 +28712,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Centu",
     "id": 886,
     "rank": 886,
-    "topPct": 39.0,
+    "topPct": 39,
     "rarity": "R"
   },
   {
@@ -28744,7 +28744,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Century",
     "id": 887,
     "rank": 887,
-    "topPct": 39.0,
+    "topPct": 39,
     "rarity": "R"
   },
   {
@@ -29417,7 +29417,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cheng_(Xu_Jin-Cheng)",
     "id": 908,
     "rank": 908,
-    "topPct": 40.0,
+    "topPct": 40,
     "rarity": "R"
   },
   {
@@ -29449,7 +29449,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cheng_(Zhao_Chao-Cheng)",
     "id": 909,
     "rank": 909,
-    "topPct": 40.0,
+    "topPct": 40,
     "rarity": "R"
   },
   {
@@ -30150,7 +30150,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chop_(Jeong_In-chul)",
     "id": 931,
     "rank": 931,
-    "topPct": 41.0,
+    "topPct": 41,
     "rarity": "R"
   },
   {
@@ -30182,7 +30182,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chosen_(Yunus_Baş)",
     "id": 932,
     "rank": 932,
-    "topPct": 41.0,
+    "topPct": 41,
     "rarity": "R"
   },
   {
@@ -30885,7 +30885,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cnnh",
     "id": 954,
     "rank": 954,
-    "topPct": 42.0,
+    "topPct": 42,
     "rarity": "R"
   },
   {
@@ -30916,7 +30916,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/CoBiT",
     "id": 955,
     "rank": 955,
-    "topPct": 42.0,
+    "topPct": 42,
     "rarity": "R"
   },
   {
@@ -31593,7 +31593,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Corvo",
     "id": 976,
     "rank": 976,
-    "topPct": 43.0,
+    "topPct": 43,
     "rarity": "R"
   },
   {
@@ -31624,7 +31624,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Coscu",
     "id": 977,
     "rank": 977,
-    "topPct": 43.0,
+    "topPct": 43,
     "rarity": "R"
   },
   {
@@ -31657,7 +31657,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cosha",
     "id": 978,
     "rank": 978,
-    "topPct": 43.0,
+    "topPct": 43,
     "rarity": "R"
   },
   {
@@ -32325,7 +32325,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cute",
     "id": 999,
     "rank": 999,
-    "topPct": 44.0,
+    "topPct": 44,
     "rarity": "R"
   },
   {
@@ -32357,7 +32357,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/CuteM",
     "id": 1000,
     "rank": 1000,
-    "topPct": 44.0,
+    "topPct": 44,
     "rarity": "R"
   },
   {
@@ -33056,7 +33056,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Dandriel",
     "id": 1022,
     "rank": 1022,
-    "topPct": 45.0,
+    "topPct": 45,
     "rarity": "R"
   },
   {
@@ -33088,8 +33088,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Danger",
     "id": 1023,
     "rank": 1023,
-    "topPct": 45.0,
-    "rarity": "N"
+    "topPct": 45,
+    "rarity": "R"
   },
   {
     "name": "DANKI",
@@ -33122,7 +33122,7 @@
     "id": 1024,
     "rank": 1024,
     "topPct": 45.1,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "DanOh",
@@ -33154,7 +33154,7 @@
     "id": 1025,
     "rank": 1025,
     "topPct": 45.1,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Danrengui",
@@ -33186,7 +33186,7 @@
     "id": 1026,
     "rank": 1026,
     "topPct": 45.2,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "danz0r",
@@ -33220,7 +33220,7 @@
     "id": 1027,
     "rank": 1027,
     "topPct": 45.2,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "danzA",
@@ -33251,7 +33251,7 @@
     "id": 1028,
     "rank": 1028,
     "topPct": 45.2,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "DarkUniQ",
@@ -33282,7 +33282,7 @@
     "id": 1029,
     "rank": 1029,
     "topPct": 45.3,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Darwin",
@@ -33314,7 +33314,7 @@
     "id": 1030,
     "rank": 1030,
     "topPct": 45.3,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Davros",
@@ -33345,7 +33345,7 @@
     "id": 1031,
     "rank": 1031,
     "topPct": 45.4,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "DaWn",
@@ -33377,7 +33377,7 @@
     "id": 1032,
     "rank": 1032,
     "topPct": 45.4,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Days4fun",
@@ -33411,7 +33411,7 @@
     "id": 1033,
     "rank": 1033,
     "topPct": 45.5,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Ddaegul",
@@ -33443,7 +33443,7 @@
     "id": 1034,
     "rank": 1034,
     "topPct": 45.5,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Dec0y",
@@ -33476,7 +33476,7 @@
     "id": 1035,
     "rank": 1035,
     "topPct": 45.6,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Decade",
@@ -33508,7 +33508,7 @@
     "id": 1036,
     "rank": 1036,
     "topPct": 45.6,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "DeDe",
@@ -33541,7 +33541,7 @@
     "id": 1037,
     "rank": 1037,
     "topPct": 45.6,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Defflok",
@@ -33572,7 +33572,7 @@
     "id": 1038,
     "rank": 1038,
     "topPct": 45.7,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Define",
@@ -33604,7 +33604,7 @@
     "id": 1039,
     "rank": 1039,
     "topPct": 45.7,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Deftly",
@@ -33635,7 +33635,7 @@
     "id": 1040,
     "rank": 1040,
     "topPct": 45.8,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Degla",
@@ -33668,7 +33668,7 @@
     "id": 1041,
     "rank": 1041,
     "topPct": 45.8,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Deidara",
@@ -33701,7 +33701,7 @@
     "id": 1042,
     "rank": 1042,
     "topPct": 45.9,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Dejvos",
@@ -33733,7 +33733,7 @@
     "id": 1043,
     "rank": 1043,
     "topPct": 45.9,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Dekap",
@@ -33763,8 +33763,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Dekap",
     "id": 1044,
     "rank": 1044,
-    "topPct": 46.0,
-    "rarity": "N"
+    "topPct": 46,
+    "rarity": "R"
   },
   {
     "name": "Deletus",
@@ -33794,8 +33794,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Deletus",
     "id": 1045,
     "rank": 1045,
-    "topPct": 46.0,
-    "rarity": "N"
+    "topPct": 46,
+    "rarity": "R"
   },
   {
     "name": "Delicate",
@@ -33826,8 +33826,8 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Delicate_(Cheng_Jia-Qi)",
     "id": 1046,
     "rank": 1046,
-    "topPct": 46.0,
-    "rarity": "N"
+    "topPct": 46,
+    "rarity": "R"
   },
   {
     "name": "Deliver",
@@ -33858,7 +33858,7 @@
     "id": 1047,
     "rank": 1047,
     "topPct": 46.1,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Dellal",
@@ -33892,7 +33892,7 @@
     "id": 1048,
     "rank": 1048,
     "topPct": 46.1,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Delta",
@@ -33923,7 +33923,7 @@
     "id": 1049,
     "rank": 1049,
     "topPct": 46.2,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Demian",
@@ -33955,7 +33955,7 @@
     "id": 1050,
     "rank": 1050,
     "topPct": 46.2,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "demon",
@@ -33987,7 +33987,7 @@
     "id": 1051,
     "rank": 1051,
     "topPct": 46.3,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Demoncior",
@@ -34018,7 +34018,7 @@
     "id": 1052,
     "rank": 1052,
     "topPct": 46.3,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Demro",
@@ -34052,7 +34052,7 @@
     "id": 1053,
     "rank": 1053,
     "topPct": 46.3,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "DenVoksne",
@@ -34083,7 +34083,7 @@
     "id": 1054,
     "rank": 1054,
     "topPct": 46.4,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Derakhil",
@@ -34114,7 +34114,7 @@
     "id": 1055,
     "rank": 1055,
     "topPct": 46.4,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Desire",
@@ -34146,7 +34146,7 @@
     "id": 1056,
     "rank": 1056,
     "topPct": 46.5,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Destiny",
@@ -34178,7 +34178,7 @@
     "id": 1057,
     "rank": 1057,
     "topPct": 46.5,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "destroyer",
@@ -34210,7 +34210,7 @@
     "id": 1058,
     "rank": 1058,
     "topPct": 46.6,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Detention",
@@ -34243,7 +34243,7 @@
     "id": 1059,
     "rank": 1059,
     "topPct": 46.6,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Dethron",
@@ -34277,7 +34277,7 @@
     "id": 1060,
     "rank": 1060,
     "topPct": 46.7,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Dettol",
@@ -34309,7 +34309,7 @@
     "id": 1061,
     "rank": 1061,
     "topPct": 46.7,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Dezo",
@@ -34342,7 +34342,7 @@
     "id": 1062,
     "rank": 1062,
     "topPct": 46.7,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "Dgg",
@@ -34374,7 +34374,7 @@
     "id": 1063,
     "rank": 1063,
     "topPct": 46.8,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "DGMaster",
@@ -34407,7 +34407,7 @@
     "id": 1064,
     "rank": 1064,
     "topPct": 46.8,
-    "rarity": "N"
+    "rarity": "R"
   },
   {
     "name": "0ri",
@@ -34501,7 +34501,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/1Ground",
     "id": 1067,
     "rank": 1067,
-    "topPct": 47.0,
+    "topPct": 47,
     "rarity": "N"
   },
   {
@@ -34532,7 +34532,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/1nspir3",
     "id": 1068,
     "rank": 1068,
-    "topPct": 47.0,
+    "topPct": 47,
     "rarity": "N"
   },
   {
@@ -35227,7 +35227,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Acke",
     "id": 1090,
     "rank": 1090,
-    "topPct": 48.0,
+    "topPct": 48,
     "rarity": "N"
   },
   {
@@ -35258,7 +35258,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Ackerman_(Gabriel_Aparicio)",
     "id": 1091,
     "rank": 1091,
-    "topPct": 48.0,
+    "topPct": 48,
     "rarity": "N"
   },
   {
@@ -35953,7 +35953,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Aether_(Bailey_Philp)",
     "id": 1113,
     "rank": 1113,
-    "topPct": 49.0,
+    "topPct": 49,
     "rarity": "N"
   },
   {
@@ -35985,7 +35985,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Afcl",
     "id": 1114,
     "rank": 1114,
-    "topPct": 49.0,
+    "topPct": 49,
     "rarity": "N"
   },
   {
@@ -36649,7 +36649,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Akunma",
     "id": 1135,
     "rank": 1135,
-    "topPct": 50.0,
+    "topPct": 50,
     "rarity": "N"
   },
   {
@@ -36680,7 +36680,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Alan",
     "id": 1136,
     "rank": 1136,
-    "topPct": 50.0,
+    "topPct": 50,
     "rarity": "N"
   },
   {
@@ -36714,7 +36714,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Aldwar",
     "id": 1137,
     "rank": 1137,
-    "topPct": 50.0,
+    "topPct": 50,
     "rarity": "N"
   },
   {
@@ -37386,7 +37386,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Alpaca",
     "id": 1158,
     "rank": 1158,
-    "topPct": 51.0,
+    "topPct": 51,
     "rarity": "N"
   },
   {
@@ -37419,7 +37419,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/ALth0r",
     "id": 1159,
     "rank": 1159,
-    "topPct": 51.0,
+    "topPct": 51,
     "rarity": "N"
   },
   {
@@ -38123,7 +38123,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Antero",
     "id": 1181,
     "rank": 1181,
-    "topPct": 52.0,
+    "topPct": 52,
     "rarity": "N"
   },
   {
@@ -38155,7 +38155,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Antogyn",
     "id": 1182,
     "rank": 1182,
-    "topPct": 52.0,
+    "topPct": 52,
     "rarity": "N"
   },
   {
@@ -38854,7 +38854,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Arcano",
     "id": 1204,
     "rank": 1204,
-    "topPct": 53.0,
+    "topPct": 53,
     "rarity": "N"
   },
   {
@@ -38888,7 +38888,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/ArcDusk",
     "id": 1205,
     "rank": 1205,
-    "topPct": 53.0,
+    "topPct": 53,
     "rarity": "N"
   },
   {
@@ -39551,7 +39551,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Artun",
     "id": 1226,
     "rank": 1226,
-    "topPct": 54.0,
+    "topPct": 54,
     "rarity": "N"
   },
   {
@@ -39583,7 +39583,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Arumik",
     "id": 1227,
     "rank": 1227,
-    "topPct": 54.0,
+    "topPct": 54,
     "rarity": "N"
   },
   {
@@ -39615,7 +39615,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Arutnev",
     "id": 1228,
     "rank": 1228,
-    "topPct": 54.0,
+    "topPct": 54,
     "rarity": "N"
   },
   {
@@ -40283,7 +40283,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Atmo",
     "id": 1249,
     "rank": 1249,
-    "topPct": 55.0,
+    "topPct": 55,
     "rarity": "N"
   },
   {
@@ -40317,7 +40317,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Atout",
     "id": 1250,
     "rank": 1250,
-    "topPct": 55.0,
+    "topPct": 55,
     "rarity": "N"
   },
   {
@@ -41016,7 +41016,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Babaco",
     "id": 1272,
     "rank": 1272,
-    "topPct": 56.0,
+    "topPct": 56,
     "rarity": "N"
   },
   {
@@ -41047,7 +41047,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bacalhau",
     "id": 1273,
     "rank": 1273,
-    "topPct": 56.0,
+    "topPct": 56,
     "rarity": "N"
   },
   {
@@ -41707,7 +41707,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BANKAI_(Flávio_Neves)",
     "id": 1294,
     "rank": 1294,
-    "topPct": 57.0,
+    "topPct": 57,
     "rarity": "N"
   },
   {
@@ -41738,7 +41738,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Baran",
     "id": 1295,
     "rank": 1295,
-    "topPct": 57.0,
+    "topPct": 57,
     "rarity": "N"
   },
   {
@@ -41772,7 +41772,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Barcode_(Sander_Laidre)",
     "id": 1296,
     "rank": 1296,
-    "topPct": 57.0,
+    "topPct": 57,
     "rarity": "N"
   },
   {
@@ -42429,7 +42429,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BeBopBulli",
     "id": 1317,
     "rank": 1317,
-    "topPct": 58.0,
+    "topPct": 58,
     "rarity": "N"
   },
   {
@@ -42460,7 +42460,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Becomin",
     "id": 1318,
     "rank": 1318,
-    "topPct": 58.0,
+    "topPct": 58,
     "rarity": "N"
   },
   {
@@ -43165,7 +43165,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Beuker",
     "id": 1340,
     "rank": 1340,
-    "topPct": 59.0,
+    "topPct": 59,
     "rarity": "N"
   },
   {
@@ -43197,7 +43197,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BewBiou",
     "id": 1341,
     "rank": 1341,
-    "topPct": 59.0,
+    "topPct": 59,
     "rarity": "N"
   },
   {
@@ -43897,7 +43897,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bladeshow",
     "id": 1363,
     "rank": 1363,
-    "topPct": 60.0,
+    "topPct": 60,
     "rarity": "N"
   },
   {
@@ -43929,7 +43929,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bladeyx",
     "id": 1364,
     "rank": 1364,
-    "topPct": 60.0,
+    "topPct": 60,
     "rarity": "N"
   },
   {
@@ -44606,7 +44606,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bloopy",
     "id": 1385,
     "rank": 1385,
-    "topPct": 61.0,
+    "topPct": 61,
     "rarity": "N"
   },
   {
@@ -44637,7 +44637,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Blubber",
     "id": 1386,
     "rank": 1386,
-    "topPct": 61.0,
+    "topPct": 61,
     "rarity": "N"
   },
   {
@@ -44668,7 +44668,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bluealert",
     "id": 1387,
     "rank": 1387,
-    "topPct": 61.0,
+    "topPct": 61,
     "rarity": "N"
   },
   {
@@ -45337,7 +45337,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BongDon",
     "id": 1408,
     "rank": 1408,
-    "topPct": 62.0,
+    "topPct": 62,
     "rarity": "N"
   },
   {
@@ -45369,7 +45369,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BonziN",
     "id": 1409,
     "rank": 1409,
-    "topPct": 62.0,
+    "topPct": 62,
     "rarity": "N"
   },
   {
@@ -46070,7 +46070,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Brorheim",
     "id": 1431,
     "rank": 1431,
-    "topPct": 63.0,
+    "topPct": 63,
     "rarity": "N"
   },
   {
@@ -46102,7 +46102,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BroTher",
     "id": 1432,
     "rank": 1432,
-    "topPct": 63.0,
+    "topPct": 63,
     "rarity": "N"
   },
   {
@@ -46781,7 +46781,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bugi_(Bruno_Nagata)",
     "id": 1453,
     "rank": 1453,
-    "topPct": 64.0,
+    "topPct": 64,
     "rarity": "N"
   },
   {
@@ -46812,7 +46812,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Built",
     "id": 1454,
     "rank": 1454,
-    "topPct": 64.0,
+    "topPct": 64,
     "rarity": "N"
   },
   {
@@ -46846,7 +46846,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bullet",
     "id": 1455,
     "rank": 1455,
-    "topPct": 64.0,
+    "topPct": 64,
     "rarity": "N"
   },
   {
@@ -47515,7 +47515,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Caketrain",
     "id": 1476,
     "rank": 1476,
-    "topPct": 65.0,
+    "topPct": 65,
     "rarity": "N"
   },
   {
@@ -47548,7 +47548,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Camululis",
     "id": 1477,
     "rank": 1477,
-    "topPct": 65.0,
+    "topPct": 65,
     "rarity": "N"
   },
   {
@@ -48257,7 +48257,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cavele",
     "id": 1499,
     "rank": 1499,
-    "topPct": 66.0,
+    "topPct": 66,
     "rarity": "N"
   },
   {
@@ -48288,7 +48288,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/CaviaVampier",
     "id": 1500,
     "rank": 1500,
-    "topPct": 66.0,
+    "topPct": 66,
     "rarity": "N"
   },
   {
@@ -48986,7 +48986,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chambers",
     "id": 1522,
     "rank": 1522,
-    "topPct": 67.0,
+    "topPct": 67,
     "rarity": "N"
   },
   {
@@ -49018,7 +49018,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Champen",
     "id": 1523,
     "rank": 1523,
-    "topPct": 67.0,
+    "topPct": 67,
     "rarity": "N"
   },
   {
@@ -49693,7 +49693,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/CHIMP",
     "id": 1544,
     "rank": 1544,
-    "topPct": 68.0,
+    "topPct": 68,
     "rarity": "N"
   },
   {
@@ -49724,7 +49724,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/ChiQQQ",
     "id": 1545,
     "rank": 1545,
-    "topPct": 68.0,
+    "topPct": 68,
     "rarity": "N"
   },
   {
@@ -49755,7 +49755,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chirashi",
     "id": 1546,
     "rank": 1546,
-    "topPct": 68.0,
+    "topPct": 68,
     "rarity": "N"
   },
   {
@@ -50430,7 +50430,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cleanser",
     "id": 1567,
     "rank": 1567,
-    "topPct": 69.0,
+    "topPct": 69,
     "rarity": "N"
   },
   {
@@ -50461,7 +50461,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/CLEARS",
     "id": 1568,
     "rank": 1568,
-    "topPct": 69.0,
+    "topPct": 69,
     "rarity": "N"
   },
   {
@@ -51157,7 +51157,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Coobroo",
     "id": 1590,
     "rank": 1590,
-    "topPct": 70.0,
+    "topPct": 70,
     "rarity": "N"
   },
   {
@@ -51191,7 +51191,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/CookMySock",
     "id": 1591,
     "rank": 1591,
-    "topPct": 70.0,
+    "topPct": 70,
     "rarity": "N"
   },
   {
@@ -51862,7 +51862,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Crem",
     "id": 1612,
     "rank": 1612,
-    "topPct": 71.0,
+    "topPct": 71,
     "rarity": "N"
   },
   {
@@ -51894,7 +51894,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cribob",
     "id": 1613,
     "rank": 1613,
-    "topPct": 71.0,
+    "topPct": 71,
     "rarity": "N"
   },
   {
@@ -51926,7 +51926,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cristinini",
     "id": 1614,
     "rank": 1614,
-    "topPct": 71.0,
+    "topPct": 71,
     "rarity": "N"
   },
   {
@@ -52594,7 +52594,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/D1verse_(Sami_Karkour)",
     "id": 1635,
     "rank": 1635,
-    "topPct": 72.0,
+    "topPct": 72,
     "rarity": "N"
   },
   {
@@ -52625,7 +52625,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/D1vine",
     "id": 1636,
     "rank": 1636,
-    "topPct": 72.0,
+    "topPct": 72,
     "rarity": "N"
   },
   {
@@ -53323,7 +53323,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Dantes",
     "id": 1658,
     "rank": 1658,
-    "topPct": 73.0,
+    "topPct": 73,
     "rarity": "N"
   },
   {
@@ -53355,7 +53355,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/DanXD",
     "id": 1659,
     "rank": 1659,
-    "topPct": 73.0,
+    "topPct": 73,
     "rarity": "N"
   },
   {
@@ -54056,7 +54056,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Davyyy",
     "id": 1681,
     "rank": 1681,
-    "topPct": 74.0,
+    "topPct": 74,
     "rarity": "N"
   },
   {
@@ -54088,7 +54088,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Daweee",
     "id": 1682,
     "rank": 1682,
-    "topPct": 74.0,
+    "topPct": 74,
     "rarity": "N"
   },
   {
@@ -54753,7 +54753,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Deefix",
     "id": 1703,
     "rank": 1703,
-    "topPct": 75.0,
+    "topPct": 75,
     "rarity": "N"
   },
   {
@@ -54786,7 +54786,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Deepe",
     "id": 1704,
     "rank": 1704,
-    "topPct": 75.0,
+    "topPct": 75,
     "rarity": "N"
   },
   {
@@ -54818,7 +54818,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Deffaren",
     "id": 1705,
     "rank": 1705,
-    "topPct": 75.0,
+    "topPct": 75,
     "rarity": "N"
   },
   {
@@ -55486,7 +55486,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/DenSygeKamel69",
     "id": 1726,
     "rank": 1726,
-    "topPct": 76.0,
+    "topPct": 76,
     "rarity": "N"
   },
   {
@@ -55520,7 +55520,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Deoxys",
     "id": 1727,
     "rank": 1727,
-    "topPct": 76.0,
+    "topPct": 76,
     "rarity": "N"
   },
   {
@@ -56226,7 +56226,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/1334mat",
     "id": 1749,
     "rank": 1749,
-    "topPct": 77.0,
+    "topPct": 77,
     "rarity": "N"
   },
   {
@@ -56257,7 +56257,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/2m2mc",
     "id": 1750,
     "rank": 1750,
-    "topPct": 77.0,
+    "topPct": 77,
     "rarity": "N"
   },
   {
@@ -56972,7 +56972,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Altyl",
     "id": 1772,
     "rank": 1772,
-    "topPct": 78.0,
+    "topPct": 78,
     "rarity": "N"
   },
   {
@@ -57004,7 +57004,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Amertria",
     "id": 1773,
     "rank": 1773,
-    "topPct": 78.0,
+    "topPct": 78,
     "rarity": "N"
   },
   {
@@ -57676,7 +57676,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Batika",
     "id": 1794,
     "rank": 1794,
-    "topPct": 79.0,
+    "topPct": 79,
     "rarity": "N"
   },
   {
@@ -57708,7 +57708,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BByoan",
     "id": 1795,
     "rank": 1795,
-    "topPct": 79.0,
+    "topPct": 79,
     "rarity": "N"
   },
   {
@@ -57741,7 +57741,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Beabadoobee",
     "id": 1796,
     "rank": 1796,
-    "topPct": 79.0,
+    "topPct": 79,
     "rarity": "N"
   },
   {
@@ -58416,7 +58416,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bobsik",
     "id": 1817,
     "rank": 1817,
-    "topPct": 80.0,
+    "topPct": 80,
     "rarity": "N"
   },
   {
@@ -58449,7 +58449,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Boy_Wonder",
     "id": 1818,
     "rank": 1818,
-    "topPct": 80.0,
+    "topPct": 80,
     "rarity": "N"
   },
   {
@@ -59161,7 +59161,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chickennoodles",
     "id": 1840,
     "rank": 1840,
-    "topPct": 81.0,
+    "topPct": 81,
     "rarity": "N"
   },
   {
@@ -59193,7 +59193,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chungles",
     "id": 1841,
     "rank": 1841,
-    "topPct": 81.0,
+    "topPct": 81,
     "rarity": "N"
   },
   {
@@ -59879,7 +59879,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cthulhu_(North_American_Player)",
     "id": 1862,
     "rank": 1862,
-    "topPct": 82.0,
+    "topPct": 82,
     "rarity": "N"
   },
   {
@@ -59911,7 +59911,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cuest1oN",
     "id": 1863,
     "rank": 1863,
-    "topPct": 82.0,
+    "topPct": 82,
     "rarity": "N"
   },
   {
@@ -59942,7 +59942,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cupic",
     "id": 1864,
     "rank": 1864,
-    "topPct": 82.0,
+    "topPct": 82,
     "rarity": "N"
   },
   {
@@ -60620,7 +60620,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Death_(Canadian_Player)",
     "id": 1885,
     "rank": 1885,
-    "topPct": 83.0,
+    "topPct": 83,
     "rarity": "N"
   },
   {
@@ -60651,7 +60651,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Deemex",
     "id": 1886,
     "rank": 1886,
-    "topPct": 83.0,
+    "topPct": 83,
     "rarity": "N"
   },
   {
@@ -61352,7 +61352,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/A0",
     "id": 1908,
     "rank": 1908,
-    "topPct": 84.0,
+    "topPct": 84,
     "rarity": "N"
   },
   {
@@ -61384,7 +61384,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Aang",
     "id": 1909,
     "rank": 1909,
-    "topPct": 84.0,
+    "topPct": 84,
     "rarity": "N"
   },
   {
@@ -62087,7 +62087,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Aito",
     "id": 1931,
     "rank": 1931,
-    "topPct": 85.0,
+    "topPct": 85,
     "rarity": "N"
   },
   {
@@ -62119,7 +62119,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Aizuru",
     "id": 1932,
     "rank": 1932,
-    "topPct": 85.0,
+    "topPct": 85,
     "rarity": "N"
   },
   {
@@ -62782,7 +62782,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Andyincher",
     "id": 1953,
     "rank": 1953,
-    "topPct": 86.0,
+    "topPct": 86,
     "rarity": "N"
   },
   {
@@ -62813,7 +62813,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Angelzada",
     "id": 1954,
     "rank": 1954,
-    "topPct": 86.0,
+    "topPct": 86,
     "rarity": "N"
   },
   {
@@ -62845,7 +62845,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Angormus",
     "id": 1955,
     "rank": 1955,
-    "topPct": 86.0,
+    "topPct": 86,
     "rarity": "N"
   },
   {
@@ -63509,7 +63509,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Arkaynn",
     "id": 1976,
     "rank": 1976,
-    "topPct": 87.0,
+    "topPct": 87,
     "rarity": "N"
   },
   {
@@ -63540,7 +63540,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/ArmorClass",
     "id": 1977,
     "rank": 1977,
-    "topPct": 87.0,
+    "topPct": 87,
     "rarity": "N"
   },
   {
@@ -64242,7 +64242,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Balto",
     "id": 1999,
     "rank": 1999,
-    "topPct": 88.0,
+    "topPct": 88,
     "rarity": "N"
   },
   {
@@ -64276,7 +64276,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Bankai_(Renan_Pirone)",
     "id": 2000,
     "rank": 2000,
-    "topPct": 88.0,
+    "topPct": 88,
     "rarity": "N"
   },
   {
@@ -64940,7 +64940,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Big_Tringle",
     "id": 2021,
     "rank": 2021,
-    "topPct": 89.0,
+    "topPct": 89,
     "rarity": "N"
   },
   {
@@ -64971,7 +64971,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Billie_worth",
     "id": 2022,
     "rank": 2022,
-    "topPct": 89.0,
+    "topPct": 89,
     "rarity": "N"
   },
   {
@@ -65003,7 +65003,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BillyBoss",
     "id": 2023,
     "rank": 2023,
-    "topPct": 89.0,
+    "topPct": 89,
     "rarity": "N"
   },
   {
@@ -65670,7 +65670,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Body",
     "id": 2044,
     "rank": 2044,
-    "topPct": 90.0,
+    "topPct": 90,
     "rarity": "N"
   },
   {
@@ -65701,7 +65701,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/BoilTheOil",
     "id": 2045,
     "rank": 2045,
-    "topPct": 90.0,
+    "topPct": 90,
     "rarity": "N"
   },
   {
@@ -66404,7 +66404,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/C4RRY",
     "id": 2067,
     "rank": 2067,
-    "topPct": 91.0,
+    "topPct": 91,
     "rarity": "N"
   },
   {
@@ -66436,7 +66436,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cabstract",
     "id": 2068,
     "rank": 2068,
-    "topPct": 91.0,
+    "topPct": 91,
     "rarity": "N"
   },
   {
@@ -67139,7 +67139,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Cehin",
     "id": 2090,
     "rank": 2090,
-    "topPct": 92.0,
+    "topPct": 92,
     "rarity": "N"
   },
   {
@@ -67171,7 +67171,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Celentia",
     "id": 2091,
     "rank": 2091,
-    "topPct": 92.0,
+    "topPct": 92,
     "rarity": "N"
   },
   {
@@ -67836,7 +67836,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chomdax",
     "id": 2112,
     "rank": 2112,
-    "topPct": 93.0,
+    "topPct": 93,
     "rarity": "N"
   },
   {
@@ -67867,7 +67867,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chompy_(Carlos_Duarte)",
     "id": 2113,
     "rank": 2113,
-    "topPct": 93.0,
+    "topPct": 93,
     "rarity": "N"
   },
   {
@@ -67898,7 +67898,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chomu",
     "id": 2114,
     "rank": 2114,
-    "topPct": 93.0,
+    "topPct": 93,
     "rarity": "N"
   },
   {
@@ -68565,7 +68565,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Comp9",
     "id": 2135,
     "rank": 2135,
-    "topPct": 94.0,
+    "topPct": 94,
     "rarity": "N"
   },
   {
@@ -68598,7 +68598,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Confia",
     "id": 2136,
     "rank": 2136,
-    "topPct": 94.0,
+    "topPct": 94,
     "rarity": "N"
   },
   {
@@ -69295,7 +69295,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Curse_(Raí_Yamada)",
     "id": 2158,
     "rank": 2158,
-    "topPct": 95.0,
+    "topPct": 95,
     "rarity": "N"
   },
   {
@@ -69327,7 +69327,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Curtains",
     "id": 2159,
     "rank": 2159,
-    "topPct": 95.0,
+    "topPct": 95,
     "rarity": "N"
   },
   {
@@ -69995,7 +69995,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Dawg",
     "id": 2180,
     "rank": 2180,
-    "topPct": 96.0,
+    "topPct": 96,
     "rarity": "N"
   },
   {
@@ -70027,7 +70027,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Daydream_(Kyler_Irwin)",
     "id": 2181,
     "rank": 2181,
-    "topPct": 96.0,
+    "topPct": 96,
     "rarity": "N"
   },
   {
@@ -70059,7 +70059,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/DCard",
     "id": 2182,
     "rank": 2182,
-    "topPct": 96.0,
+    "topPct": 96,
     "rarity": "N"
   },
   {
@@ -70725,7 +70725,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/1Zeus",
     "id": 2203,
     "rank": 2203,
-    "topPct": 97.0,
+    "topPct": 97,
     "rarity": "N"
   },
   {
@@ -70757,7 +70757,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/3n",
     "id": 2204,
     "rank": 2204,
-    "topPct": 97.0,
+    "topPct": 97,
     "rarity": "N"
   },
   {
@@ -71458,7 +71458,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Aryze",
     "id": 2226,
     "rank": 2226,
-    "topPct": 98.0,
+    "topPct": 98,
     "rarity": "N"
   },
   {
@@ -71490,7 +71490,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Asato",
     "id": 2227,
     "rank": 2227,
-    "topPct": 98.0,
+    "topPct": 98,
     "rarity": "N"
   },
   {
@@ -72192,7 +72192,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chibolo",
     "id": 2249,
     "rank": 2249,
-    "topPct": 99.0,
+    "topPct": 99,
     "rarity": "N"
   },
   {
@@ -72224,7 +72224,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Closer_(Pedro_de_Paula)",
     "id": 2250,
     "rank": 2250,
-    "topPct": 99.0,
+    "topPct": 99,
     "rarity": "N"
   },
   {
@@ -72892,7 +72892,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Chosen_(Breno_Ribeiro)",
     "id": 2271,
     "rank": 2271,
-    "topPct": 100.0,
+    "topPct": 100,
     "rarity": "N"
   },
   {
@@ -72923,7 +72923,7 @@
     "wikiUrl": "https://lol.fandom.com/wiki/Devost",
     "id": 2272,
     "rank": 2272,
-    "topPct": 100.0,
+    "topPct": 100,
     "rarity": "N"
   }
 ]

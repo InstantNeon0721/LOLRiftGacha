@@ -1,5 +1,7 @@
 import { computeStats } from './meta';
+import { resolveRarity } from './rarity';
 import { ROSTER_GENERATED } from './roster.generated';
+import { withS16Titles } from './s16';
 import type { Player, PlayerStats } from './types';
 
 /**
@@ -960,10 +962,17 @@ const legendNames = new Set(LEGENDS.map((p) => nameKey(p.name)));
 /** 外部名单里与手工传奇表同名的条目跳过，避免核心卡被低配数据覆盖。 */
 const EXTRA_PLAYERS = ROSTER_GENERATED.filter((p) => !legendNames.has(nameKey(p.name)));
 
-/** 全量选手：手工传奇 + 外部名单，按 OVR 降序。 */
-export const PLAYERS: Player[] = [...LEGENDS, ...EXTRA_PLAYERS].sort(
-  (a, b) => b.ovr - a.ovr || a.name.localeCompare(b.name),
-);
+/**
+ * 全量选手：手工传奇 + 外部名单，按 OVR 降序。
+ * 稀有度在这里统一按荣誉重新判定，避免旧数据/外部 JSON 里的 rarity 覆盖规则：
+ * S 冠 = UR，MSI 冠 = SSR，其余按 OVR（60/57）分 SR/R/N。
+ */
+export const PLAYERS: Player[] = [...LEGENDS, ...EXTRA_PLAYERS]
+  .map((player) => {
+    const withS16 = withS16Titles(player);
+    return { ...withS16, rarity: resolveRarity(withS16) };
+  })
+  .sort((a, b) => b.ovr - a.ovr || a.name.localeCompare(b.name));
 
 /** id -> 选手，O(1) 查询 */
 export const PLAYER_BY_ID: ReadonlyMap<string, Player> = new Map(PLAYERS.map((p) => [p.id, p]));

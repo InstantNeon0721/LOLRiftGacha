@@ -20,51 +20,22 @@ function displayYear(player: Player): number {
   return player.status === 'active' ? 2026 : 2024;
 }
 
-// 只给 2026 已知阵容补 S16，避免把退役的 T1/GEN 名宿也算成 2026 四强/亚军。
-const S16_BY_PLAYER: Record<string, string> = {
-  bin: 'S16 世界冠军',
-  knight: 'S16 世界冠军',
-  elk: 'S16 世界冠军',
-  on: 'S16 世界冠军',
-  xun: 'S16 世界冠军',
-  chovy: 'S16 世界亚军',
-  ruler: 'S16 世界亚军',
-  canyon: 'S16 世界亚军',
-  kiin: 'S16 世界亚军',
-  lehends: 'S16 世界亚军',
-  faker: 'S16 世界四强',
-  oner: 'S16 世界四强',
-  gumayusi: 'S16 世界四强',
-  keria: 'S16 世界四强',
-};
-
-/** 名单数据停在 2025，补上 2026 世界赛结果；已有 S16 记录时不重复。 */
-function titlesWithS16(player: Player): string[] {
-  const honor = S16_BY_PLAYER[player.id];
-  if (!honor || player.titles.some((t) => /S16/.test(t))) return player.titles;
-  const extra = player.id === 'knight' ? ['S16 决赛 FMVP'] : [];
-  return [honor, ...extra, ...player.titles];
-}
-
-export const PLAYER_VERSIONS: PlayerVersion[] = PLAYERS.map((player) => {
-  const titles = titlesWithS16(player);
-  return {
-    id: player.id,
-    playerId: player.id,
-    year: displayYear({ ...player, titles }),
-    team: player.team,
-    region: player.region,
-    role: player.role,
-    rarity: player.rarity,
-    ovr: player.ovr,
-    status: player.status,
-    era: player.era,
-    titles,
-    champs: player.champs,
-    stats: getStats(player.id),
-    isPeak: true,
-  };
-});
+export const PLAYER_VERSIONS: PlayerVersion[] = PLAYERS.map((player) => ({
+  id: player.id,
+  playerId: player.id,
+  year: displayYear(player),
+  team: player.team,
+  region: player.region,
+  role: player.role,
+  rarity: player.rarity,
+  ovr: player.ovr,
+  status: player.status,
+  era: player.era,
+  titles: player.titles,
+  champs: player.champs,
+  stats: getStats(player.id),
+  isPeak: true,
+}));
 
 export const VERSION_BY_ID = new Map(PLAYER_VERSIONS.map((v) => [v.id, v]));
 export const PLAYER_VERSION_COUNT = PLAYER_VERSIONS.length;

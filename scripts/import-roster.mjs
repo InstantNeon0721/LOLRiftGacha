@@ -11,6 +11,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { countByRarity, rarityOf } from './rarity.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const src = path.join(root, 'players.json');
@@ -95,7 +96,7 @@ for (const card of raw) {
     role: card.role,
     team: clean(card.team),
     era: displayEra(year, status),
-    rarity: card.rarity,
+    rarity: rarityOf(card),
     ovr: card.ovr,
     status,
     champs: (card.champs ?? []).map(clean).filter(Boolean),
@@ -113,7 +114,8 @@ fs.writeFileSync(
   'utf8',
 );
 
+const counts = countByRarity(rows);
 console.log(`wrote ${rows.length} players -> ${path.relative(root, out)}`);
 console.log(
-  `rarity ${['UR', 'SSR', 'SR', 'R', 'N'].map((r) => `${r}:${rows.filter((p) => p.rarity === r).length}`).join(' ')}`,
+  `rarity ${['UR', 'SSR', 'SR', 'R', 'N'].map((r) => `${r}:${counts[r]}`).join(' ')}`,
 );
