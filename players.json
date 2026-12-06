@@ -115,7 +115,8 @@
     "id": 3,
     "rank": 3,
     "topPct": 0.1,
-    "rarity": "UR"
+    "rarity": "UR",
+    "comment": "S6 世界冠军打野，MSI 2016 与 Bengi 轮换登场；稳健控图，是 SKT 王朝背后的隐形拼图。"
   },
   {
     "name": "Bin",
@@ -151,7 +152,8 @@
     "id": 4,
     "rank": 4,
     "topPct": 0.2,
-    "rarity": "SSR"
+    "rarity": "SSR",
+    "comment": "S16 世界冠军上单，青钢影、武器大师单带无解；从 S10 亚军到冠军，兑现天赋。"
   },
   {
     "name": "BrokenBlade",
@@ -327,7 +329,8 @@
     "id": 9,
     "rank": 9,
     "topPct": 0.4,
-    "rarity": "SSR"
+    "rarity": "SSR",
+    "comment": "MSI 2023 冠军上单，酒桶、奥恩抗压开团；JDG 最稳的蓝领上路。"
   },
   {
     "name": "Bwipo",

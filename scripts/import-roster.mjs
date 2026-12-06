@@ -18,6 +18,7 @@ const src = path.join(root, 'players.json');
 const out = path.join(root, 'src/data/roster.generated.ts');
 
 const raw = JSON.parse(fs.readFileSync(src, 'utf8'));
+const comments = JSON.parse(fs.readFileSync(path.join(root, 'data/player_comments.json'), 'utf8'));
 
 const COUNTRY = {
   '': '', Albania: 'AL', Andorra: 'AD', Argentina: 'AR', Australia: 'AU', Austria: 'AT',
@@ -87,6 +88,8 @@ for (const card of raw) {
   used.add(id);
   const status = card.status === '退役' ? 'retired' : 'active';
   const year = displayYear(card, status);
+  const rarity = rarityOf(card);
+  const wantsComment = rarity === 'UR' || (rarity === 'SSR' && card.region === 'LPL');
   rows.push({
     id: `g-${id}`,
     name,
@@ -96,12 +99,13 @@ for (const card of raw) {
     role: card.role,
     team: clean(card.team),
     era: displayEra(year, status),
-    rarity: rarityOf(card),
+    rarity,
     ovr: card.ovr,
     status,
     champs: (card.champs ?? []).map(clean).filter(Boolean),
     titles: (card.titles ?? []).map(clean).filter(Boolean),
     tags: (card.tags ?? []).map(clean).filter(Boolean),
+    comment: wantsComment ? comments[name] : undefined,
     stats: card.stats,
     wikiUrl: clean(card.wikiUrl),
   });

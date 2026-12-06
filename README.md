@@ -44,11 +44,12 @@ RiftGacha 是一个**手机优先、纯前端、无后端、无账号、无内�
 - **选手卡**：全库编号、NEW、Wiki 外链、分享、收藏、OVR、星级、战队/赛区/位置/状态、六维雷达、球探标签、招牌英雄、全池排名与荣誉。
 - **图鉴三视图**：已收录 / 已收藏 / 全库图鉴；三列全息小卡（UR 彩虹渐变）、搜索 + 赛区/位置/稀有度/系列/年份/排序组合筛选；未拥有卡以 SCOUT DRAFT 卡背显示。
 - **全息详情页**：大卡展示 OVR、星级、生涯三格数据、六维雷达（每项带稀有度徽章）、球探标签；“主要赛事前三战绩”浮层展示荣誉、简介与相关阵容。
+- **传奇评语**：51 位 UR 与 11 位 LPL 赛区 SSR 拥有独立球探评语，展示在开包卡面与图鉴详情；其余选手不渲染评语区块，不留空白占位。
 - **重复卡工坊**：N×10 → 精炼补给包、R×10 → 稀有全明星包（保底 R）、SR×10 → 紫晶明星包（保底 SR）、SSR×5 → 黄金传奇包（保底 SSR）。
 - **奖杯**：全部、快达成、收藏、阵容羁绊、选手全集、里程碑、欧非运气、彩蛋八类；成就与羁绊均奖励经验与金币。
 - **市场**：周期补给倒计时、每 6 小时免费基础包×5、Lv.10 等级限定包、15 种卡包直购。
 - **本地优先**：localStorage 自动存档、gzip + base64url 压缩分享码、JSON 导出/导入、一键清档；没有任何网络请求。
-- **零运行时依赖**：TypeScript + 原生 DOM + WebAudio；构建后 JS 约 1.01 MB（gzip 约 153 KB），CSS 约 62 KB（gzip 约 13 KB）。全量名单不再拆分加载。
+- **零运行时依赖**：TypeScript + 原生 DOM + WebAudio；构建后 JS 约 1.02 MB（gzip 约 157 KB），CSS 约 62 KB（gzip 约 13 KB）。全量名单不再拆分加载。
 
 ## 快速开始
 
@@ -123,7 +124,8 @@ pnpm build
 - `src/data/players.ts` 合并手工 115 位传奇与导入名单，按姓名去重（手工卡优先），并按 OVR 排序；
 - `src/data/versions.ts` 保留 `PlayerVersion` 适配层：当前一位选手只生成一张卡（`id = playerId`），抽卡/图鉴/收藏/详情仍按 `versionId` 工作；
 - `src/data/rarity.ts` 统一按荣誉重算稀有度，`src/data/s16.ts` 只给已知 2026 阵容补 S16 名次；`scripts/rarity.mjs` 是同一规则的数据脚本版本；
-- `scripts/normalize-rarity.mjs` 会重算并写回根目录 `players.json`；`scripts/fetch-lol-players.py` 重新抓取时也会用同一套正赛冠军正则。当前五档：UR 51 / SSR 22 / SR 297 / R 794 / N 1208。抽样：Faker、Knight、Canyon = UR；Uzi、Chovy、Caps = SSR；Bjergsen = SR。
+- `scripts/normalize-rarity.mjs` 会重算并写回根目录 `players.json`；`scripts/fetch-lol-players.py` 重新抓取时也会用同一套正赛冠军正则。当前五档：UR 51 / SSR 22 / SR 297 / R 794 / N 1208。抽样：Faker、Knight、Canyon = UR；Uzi、Chovy、Caps = SSR；Bjergsen = SR；
+- `data/player_comments.json` 是独立评语配置（按选手 name 索引，62 条，覆盖 100% 的 UR 与 LPL SSR）；`scripts/apply-comments.mjs` 把评语注入 `players.json`，`import-roster.mjs` 与 `fetch-lol-players.py` 重新生成数据时也会自动回填，不会被抓取覆盖。
 
 手工选手单条结构：
 

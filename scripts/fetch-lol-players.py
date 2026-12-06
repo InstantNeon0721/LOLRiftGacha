@@ -300,7 +300,18 @@ def main():
         c["rarity"] = rarity_of(c)
 
     counts = {r: sum(1 for c in cards if c["rarity"] == r) for r in ("UR", "SSR", "SR", "R", "N")}
-    output_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "players.json")
+
+    # 评语独立维护，重新抓取时按 name 回填，避免覆盖。
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    comments_path = os.path.join(root, "data", "player_comments.json")
+    if os.path.exists(comments_path):
+        with open(comments_path, encoding="utf-8") as f:
+            comments = json.load(f)
+        for c in cards:
+            if c.get("name") in comments:
+                c["comment"] = comments[c["name"]]
+
+    output_path = os.path.join(root, "players.json")
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(cards, f, ensure_ascii=False, indent=2)
 

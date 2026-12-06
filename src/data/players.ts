@@ -1,3 +1,4 @@
+import PLAYER_COMMENTS from '../../data/player_comments.json';
 import { computeStats } from './meta';
 import { resolveRarity } from './rarity';
 import { ROSTER_GENERATED } from './roster.generated';
@@ -970,7 +971,12 @@ const EXTRA_PLAYERS = ROSTER_GENERATED.filter((p) => !legendNames.has(nameKey(p.
 export const PLAYERS: Player[] = [...LEGENDS, ...EXTRA_PLAYERS]
   .map((player) => {
     const withS16 = withS16Titles(player);
-    return { ...withS16, rarity: resolveRarity(withS16) };
+    const rarity = resolveRarity(withS16);
+    const wantsComment = rarity === 'UR' || (rarity === 'SSR' && withS16.region === 'LPL');
+    const comment = wantsComment
+      ? (PLAYER_COMMENTS as Record<string, string>)[withS16.name] ?? withS16.comment
+      : undefined;
+    return { ...withS16, comment, rarity };
   })
   .sort((a, b) => b.ovr - a.ovr || a.name.localeCompare(b.name));
 

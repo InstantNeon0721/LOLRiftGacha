@@ -29,7 +29,8 @@ pnpm build
 选手数据有两个入口：
 
 - 批量名单：编辑根目录 `players.json`，运行 `node scripts/normalize-rarity.mjs` 重算稀有度，再运行 `node scripts/import-roster.mjs` 生成 `src/data/roster.generated.ts`；也可参考 `scripts/fetch-lol-players.py` 从 Leaguepedia 重新抓取（需要 Python requests）；
-- 手工传奇：编辑 `src/data/players.ts` 中的 `LEGENDS`，用于补充原 JSON 缺失的知名选手。
+- 手工传奇：编辑 `src/data/players.ts` 中的 `LEGENDS`，用于补充原 JSON 缺失的知名选手；
+- 传奇评语：编辑 `data/player_comments.json`（key 为选手 name），然后运行 `node scripts/apply-comments.mjs` 与 `node scripts/import-roster.mjs`；评语只应覆盖 UR 与 LPL SSR。
 
 新增手工数据时请保持以下约束：
 

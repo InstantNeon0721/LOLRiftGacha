@@ -33,6 +33,7 @@ export const PLAYER_VERSIONS: PlayerVersion[] = PLAYERS.map((player) => ({
   era: player.era,
   titles: player.titles,
   champs: player.champs,
+  comment: player.comment,
   stats: getStats(player.id),
   isPeak: true,
 }));

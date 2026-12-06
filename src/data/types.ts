@@ -46,6 +46,8 @@ export interface Player {
   tags: string[];
   /** 一句话介绍，可选 */
   bio?: string;
+  /** 传奇评语 / 球探点评，仅重点选手维护 */
+  comment?: string;
   /** 对六维评分的定点微调（覆盖模型计算值） */
   mods?: Partial<PlayerStats>;
   /** 外部数据直接给出的六维（优先于模型计算） */
@@ -72,6 +74,8 @@ export interface PlayerVersion {
   /** 该赛季取得的荣誉 */
   titles: string[];
   champs: string[];
+  /** 传奇评语 / 球探点评，可选 */
+  comment?: string;
   /** 该赛季六维 */
   stats: PlayerStats;
   /** 是否生涯巅峰赛季 */

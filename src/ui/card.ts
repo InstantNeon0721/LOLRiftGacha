@@ -298,6 +298,7 @@ export function showcaseHTML(version: PlayerVersion, opts: { isNew?: boolean } =
       </div>
       <div class="one-tags">${tags.map((t) => `<span>${t}</span>`).join('')}</div>
       <div class="one-champs">${champText(version)}</div>
+      ${version.comment ? `<div class="one-comment"><span>传奇评语</span><p>${version.comment}</p></div>` : ''}
     </div>
   </article>`;
 }
